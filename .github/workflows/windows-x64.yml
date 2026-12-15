@@ -1,6 +1,9 @@
 name: Windows x64
 on:
   workflow_dispatch:
+  push:
+    branches: [expressive]
+    paths: ['.github/workflows/windows-x64.yml']
 permissions:
   contents: read
 concurrency:
