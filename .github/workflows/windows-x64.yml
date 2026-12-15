@@ -33,12 +33,26 @@ jobs:
         run: |
           $root = Join-Path $env:GITHUB_WORKSPACE 'source'
           $lib = Join-Path $root 'Telegram/lib_ui'
+          $rev = git -C $lib rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $rev -ne '947266b0ffbc8624c20eac787cf7095fe4927530') {
+            throw "Unexpected lib_ui revision: $rev"
+          }
+          $files = @('ui/colors.palette', 'ui/widgets/widgets.style')
+          git -C $lib ls-files --eol -- @files
+          # Apply the committed LF patch to Git's index, not a CRLF worktree.
           $patch = Join-Path $root 'packaging/expressive/lib-ui.patch'
-          if ((git -C $lib rev-parse HEAD).Trim() -ne '947266b0ffbc8624c20eac787cf7095fe4927530') { throw 'Unexpected lib_ui revision' }
-          git -C $lib apply --check --whitespace=error-all $patch
+          git -C $lib apply --cached --check --whitespace=error-all --verbose $patch
           if ($LASTEXITCODE -ne 0) { throw 'Toolkit patch check failed' }
-          git -C $lib apply --whitespace=error-all $patch
+          git -C $lib apply --cached --whitespace=error-all $patch
           if ($LASTEXITCODE -ne 0) { throw 'Toolkit patch failed' }
+          $changed = @(git -C $lib diff --cached --name-only)
+          if ($LASTEXITCODE -ne 0 -or @(Compare-Object $files $changed).Count -ne 0) {
+            throw 'Toolkit patch did not change exactly the two pinned style files'
+          }
+          git -C $lib checkout-index --force -- @files
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check out patched toolkit styles' }
+          git -C $lib diff --cached --check
+          if ($LASTEXITCODE -ne 0) { throw 'Toolkit patch whitespace check failed' }
       - name: Reserve disk space and initialize upstream dependency directories
         run: |
           # These are unused preinstalled SDKs on this GitHub-hosted, disposable runner.

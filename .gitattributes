@@ -19,4 +19,4 @@ Telegram/Resources/zxcvbn/*.txt text eol=lf
 *.bin binary
 
 # Unified diff context keeps its leading marker, including on blank lines.
-packaging/expressive/*.patch -whitespace
+packaging/expressive/*.patch text eol=lf -whitespace
