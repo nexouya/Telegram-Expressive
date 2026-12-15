@@ -351,8 +351,14 @@ NotificationsCount::NotificationsCount(
 
 	_sampleOpacities.resize(kMaxNotificationsCount);
 
-	prepareNotificationSampleSmall();
-	prepareNotificationSampleLarge();
+	const auto refreshSamples = [=] {
+		_notificationSampleSmall = prepareNotificationSampleSmall(false);
+		_notificationSampleSelected = prepareNotificationSampleSmall(true);
+		prepareNotificationSampleLarge();
+		update();
+	};
+	refreshSamples();
+	style::PaletteChanged() | rpl::on_next(refreshSamples, lifetime());
 }
 
 void NotificationsCount::paintEvent(QPaintEvent *e) {
@@ -387,7 +393,7 @@ void NotificationsCount::paintEvent(QPaintEvent *e) {
 					sampleLeft,
 					sampleTop,
 					width(),
-					_notificationSampleSmall);
+					_notificationSampleSelected);
 				sampleTop += (isTop ? 1 : -1) * (st::notificationSampleSize.height() + st::notificationsSampleMargin);
 			}
 			p.setOpacity(1.);
@@ -441,18 +447,29 @@ int NotificationsCount::resizeGetHeight(int newWidth) {
 	return st::notificationsBoxMonitor.height();
 }
 
-void NotificationsCount::prepareNotificationSampleSmall() {
+QPixmap NotificationsCount::prepareNotificationSampleSmall(bool selected) {
 	auto width = st::notificationSampleSize.width();
 	auto height = st::notificationSampleSize.height();
 	auto sampleImage = QImage(
 		QSize(width, height) * style::DevicePixelRatio(),
 		QImage::Format_ARGB32_Premultiplied);
 	sampleImage.setDevicePixelRatio(style::DevicePixelRatio());
-	sampleImage.fill(st::notificationBg->c);
+	sampleImage.fill(Qt::transparent);
 	{
 		auto p = QPainter(&sampleImage);
 		auto hq = PainterHighQualityEnabler(p);
 
+		const auto halfStroke = st::lineWidth / 2.;
+		const auto radius = st::notificationSampleRadius;
+		auto pen = st::windowBgActive->p;
+		pen.setWidth(st::lineWidth);
+		p.setPen(selected ? pen : QPen(Qt::NoPen));
+		p.setBrush(selected ? st::windowBgOver : st::notificationBg);
+		p.drawRoundedRect(
+			QRectF(0, 0, width, height).adjusted(
+				halfStroke, halfStroke, -halfStroke, -halfStroke),
+			radius,
+			radius);
 		p.setPen(Qt::NoPen);
 
 		auto padding = height / 8;
@@ -477,8 +494,7 @@ void NotificationsCount::prepareNotificationSampleSmall() {
 		auto closeLeft = width - 2 * padding;
 		p.fillRect(style::rtlrect(closeLeft, padding, padding, padding, width), st::notificationSampleCloseFg);
 	}
-	_notificationSampleSmall = Ui::PixmapFromImage(std::move(sampleImage));
-	_notificationSampleSmall.setDevicePixelRatio(style::DevicePixelRatio());
+	return Ui::PixmapFromImage(std::move(sampleImage));
 }
 
 void NotificationsCount::prepareNotificationSampleUserpic() {
@@ -510,22 +526,38 @@ void NotificationsCount::prepareNotificationSampleLarge() {
 		p.fillRect(0, st::notifyBorderWidth, st::notifyBorderWidth, h - st::notifyBorderWidth, st::notifyBorder->b);
 
 		prepareNotificationSampleUserpic();
-		p.drawPixmap(st::notifyPhotoPos.x(), st::notifyPhotoPos.y(), _notificationSampleUserpic);
+		Ui::DrawPixmapLeft(
+			p,
+			st::notifyPhotoPos.x(),
+			st::notifyPhotoPos.y(),
+			w,
+			_notificationSampleUserpic);
 
 		int itemWidth = w - st::notifyPhotoPos.x() - st::notifyPhotoSize - st::notifyTextLeft - st::notifyClosePos.x() - st::notifyClose.width;
 
-		auto rectForName = style::rtlrect(st::notifyPhotoPos.x() + st::notifyPhotoSize + st::notifyTextLeft, st::notifyTextTop, itemWidth, st::msgNameFont->height, w);
+		const auto textLeft = st::notifyPhotoPos.x()
+			+ st::notifyPhotoSize + st::notifyTextLeft;
+		const auto rectForName = style::rtlrect(
+			textLeft, st::notifyTextTop, itemWidth, st::msgNameFont->height, w);
+		const auto rectForText = style::rtlrect(
+			textLeft,
+			st::notifyItemTop + st::msgNameFont->height,
+			itemWidth,
+			st::dialogsTextFont->height,
+			w);
+		const auto align = Qt::AlignVCenter | Qt::AlignAbsolute
+			| (rtl() ? Qt::AlignRight : Qt::AlignLeft);
+		const auto flags = int(align) | Qt::TextSingleLine;
 
-		auto notifyText = st::dialogsTextFont->elided(tr::lng_notification_sample(tr::now), itemWidth);
 		p.setFont(st::dialogsTextFont);
 		p.setPen(st::dialogsTextFgService);
-		p.drawText(st::notifyPhotoPos.x() + st::notifyPhotoSize + st::notifyTextLeft, st::notifyItemTop + st::msgNameFont->height + st::dialogsTextFont->ascent, notifyText);
+		p.drawText(rectForText, flags, st::dialogsTextFont->elided(
+			tr::lng_notification_sample(tr::now), itemWidth));
 
 		p.setPen(st::dialogsNameFg);
 		p.setFont(st::msgNameFont);
-
-		auto notifyTitle = st::msgNameFont->elided(u"Telegram Desktop"_q, rectForName.width());
-		p.drawText(rectForName.left(), rectForName.top() + st::msgNameFont->ascent, notifyTitle);
+		p.drawText(rectForName, flags, st::msgNameFont->elided(
+			u"Telegram Desktop"_q, itemWidth));
 
 		st::notifyClose.icon.paint(p, w - st::notifyClosePos.x() - st::notifyClose.width + st::notifyClose.iconPosition.x(), st::notifyClosePos.y() + st::notifyClose.iconPosition.y(), w);
 	}

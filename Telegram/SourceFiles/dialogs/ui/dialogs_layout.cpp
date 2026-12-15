@@ -49,6 +49,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_widgets.h"
 #include "styles/style_window.h"
 
+#include <QtGui/QPainterPath>
+
 namespace Dialogs::Ui {
 
 const char kOptionDialogsMuteIcon[] = "dialogs-mute-icon";
@@ -477,11 +479,6 @@ void PaintRow(
 	const auto thread = entry->asThread();
 	const auto sublist = entry->asSublist();
 
-	auto bg = context.active
-		? st::dialogsBgActive
-		: context.selected
-		? st::dialogsBgOver
-		: context.currentBg;
 	auto swipeTranslation = 0.;
 	auto swipeMirrored = false;
 	if (history
@@ -496,13 +493,12 @@ void PaintRow(
 	if (swipeTranslation) {
 		p.translate(swipeMirrored ? swipeTranslation : -swipeTranslation, 0);
 	}
-	p.fillRect(geometry, bg);
-	if (!(flags & Flag::TopicJumpRipple)) {
-		auto ripple = context.active
-			? st::dialogsRippleBgActive
-			: st::dialogsRippleBg;
-		row->paintRipple(p, 0, 0, context.width, &ripple->c);
-	}
+	RowPainter::PaintBackground(
+		p,
+		*row,
+		geometry,
+		context,
+		!(flags & Flag::TopicJumpRipple));
 
 	if (flags & Flag::SavedMessages) {
 		EmptyUserpic::PaintSavedMessages(
@@ -1158,6 +1154,62 @@ const style::VerifiedBadge &VerifiedStyle(const PaintContext &context) {
 		: context.selected
 		? st::dialogsVerifiedColorsOver
 		: st::dialogsVerifiedColors;
+}
+
+void RowPainter::PaintBackground(
+		QPainter &p,
+		const BasicRow &row,
+		QRect geometry,
+		const PaintContext &context,
+		bool showRipple) {
+	const auto highlighted = context.active || context.selected;
+	const auto ripple = showRipple && row.hasRipple();
+	if (!highlighted && !ripple) {
+		p.fillRect(geometry, context.currentBg);
+		return;
+	}
+	const auto bg = context.active
+		? st::dialogsBgActive
+		: context.selected
+		? st::dialogsBgOver
+		: context.currentBg;
+	const auto surface = geometry.marginsRemoved(st::dialogsRowSurfacePadding);
+	const auto radius = context.active
+		? st::dialogsRowActiveRadius
+		: st::dialogsRowHoverRadius;
+	// Drag and swipe animations own the full rectangular strip. In normal
+	// painting the inset is visual only: the whole row remains interactive.
+	const auto rounded = !context.reordering
+		&& !context.quickActionContext
+		&& !context.topicsExpanded
+		&& (surface.width() >= 2 * radius)
+		&& (surface.height() >= 2 * radius);
+	if (rounded) {
+		p.fillRect(geometry, context.currentBg);
+		p.save();
+		p.setRenderHint(QPainter::Antialiasing);
+		if (highlighted) {
+			p.setPen(Qt::NoPen);
+			p.setBrush(bg);
+			p.drawRoundedRect(QRectF(surface), radius, radius);
+		}
+		if (ripple) {
+			auto path = QPainterPath();
+			path.addRoundedRect(QRectF(surface), radius, radius);
+			p.setClipPath(path, Qt::IntersectClip);
+		}
+	} else {
+		p.fillRect(geometry, bg);
+	}
+	if (ripple) {
+		const auto color = context.active
+			? st::dialogsRippleBgActive
+			: st::dialogsRippleBg;
+		row.paintRipple(p, 0, 0, context.width, &color->c);
+	}
+	if (rounded) {
+		p.restore();
+	}
 }
 
 void RowPainter::Paint(

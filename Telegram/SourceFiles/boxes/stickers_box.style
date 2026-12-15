@@ -12,13 +12,15 @@ contactsNameStyle: TextStyle(defaultTextStyle) {
 }
 groupStickersRemove: defaultMultiSelectSearchCancel;
 groupStickersRemovePosition: point(6px, 6px);
-groupStickersFieldPadding: margins(8px, 6px, 8px, 6px);
+groupStickersFieldPadding: margins(24px, 8px, 24px, 8px);
 groupStickersField: InputField(defaultMultiSelectSearchField) {
 	placeholderFont: boxTextFont;
 	style: boxTextStyle;
 	placeholderMargins: margins(0px, 0px, 0px, 0px);
-	textMargins: margins(0px, 7px, 0px, 0px);
-	textBg: boxBg;
-	heightMin: 32px;
+	textMargins: margins(12px, 10px, 12px, 10px);
+	textBg: filterInputInactiveBg;
+	borderFgActive: activeLineFg;
+	borderActive: 2px;
+	heightMin: 40px;
 }
 groupStickersSubTitleHeight: 48px;

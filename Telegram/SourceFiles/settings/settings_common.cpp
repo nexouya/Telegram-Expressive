@@ -14,6 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/animations.h"
 #include "ui/effects/premium_graphics.h"
 #include "ui/effects/premium_star_particles.h"
+#include "ui/effects/ripple_animation.h"
 #include "ui/text/text_entity.h"
 #include "ui/widgets/fields/input_field.h"
 #include "ui/widgets/buttons.h"
@@ -38,6 +39,66 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 namespace Settings {
 namespace {
+
+void DrawSectionRow(QPainter &p, QSize size) {
+	const auto area = QRect(QPoint(), size).marginsRemoved(st::settingsRowInsets);
+	if (!area.isEmpty()) {
+		p.drawRoundedRect(area, st::settingsRowRadius, st::settingsRowRadius);
+	}
+}
+
+class SectionButton final : public Ui::SettingsButton {
+public:
+	SectionButton(
+		QWidget *parent,
+		rpl::producer<QString> text,
+		const style::SettingsButton &st,
+		IconDescriptor &&descriptor)
+	: Ui::SettingsButton(parent, std::move(text), st) {
+		setAllowTextLines();
+		if (descriptor) {
+			if (descriptor.type == IconType::Rounded
+				&& !descriptor.background
+				&& !descriptor.backgroundBrush) {
+				_iconSize = descriptor.icon->size();
+			}
+			AddButtonIcon(this, st, std::move(descriptor));
+		}
+	}
+
+protected:
+	QImage prepareRippleMask() const override {
+		return SectionRowRippleMask(size());
+	}
+
+	void paintEvent(QPaintEvent *) override {
+		auto p = QPainter(this);
+		const auto over = (isOver() || isDown()) && !isDisabled();
+		PaintSectionRow(p, size(), over);
+		if (!_iconSize.isEmpty()) {
+			const auto icon = myrtlrect(
+				st().iconLeft,
+				(height() - _iconSize.height()) / 2,
+				_iconSize.width(),
+				_iconSize.height());
+			const auto area = icon.marginsAdded(st::settingsRowIconInsets);
+			auto hq = PainterHighQualityEnabler(p);
+			p.setPen(Qt::NoPen);
+			p.setBrush(over ? st::windowBg : st::lightButtonBgOver);
+			p.drawRoundedRect(
+				area,
+				st::settingsRowIconRadius,
+				st::settingsRowIconRadius);
+		}
+		paintRipple(p, 0, 0);
+		paintText(p, over, width());
+		paintToggle(p, width());
+	}
+
+private:
+	QSize _iconSize;
+
+};
 
 [[nodiscard]] HighlightArgs MaybeFillFromRipple(
 		not_null<QWidget*> target,
@@ -472,6 +533,31 @@ void AddButtonIcon(
 		auto p = QPainter(&icon->widget);
 		icon->icon.paint(p, 0, 0);
 	}, icon->widget.lifetime());
+}
+
+void PaintSectionRow(QPainter &p, QSize size, bool over) {
+	auto hq = PainterHighQualityEnabler(p);
+	p.setPen(Qt::NoPen);
+	p.setBrush(over ? st::lightButtonBgOver : st::windowBgOver);
+	DrawSectionRow(p, size);
+}
+
+QImage SectionRowRippleMask(QSize size) {
+	return Ui::RippleAnimation::MaskByDrawer(size, false, [=](QPainter &p) {
+		DrawSectionRow(p, size);
+	});
+}
+
+object_ptr<Button> CreateSectionButton(
+		not_null<QWidget*> parent,
+		rpl::producer<QString> text,
+		const style::SettingsButton &st,
+		IconDescriptor &&descriptor) {
+	return object_ptr<SectionButton>(
+		parent,
+		std::move(text),
+		st,
+		std::move(descriptor));
 }
 
 object_ptr<Button> CreateButtonWithIcon(

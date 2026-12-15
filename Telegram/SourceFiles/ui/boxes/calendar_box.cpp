@@ -849,18 +849,15 @@ void CalendarBox::Inner::paintRows(QPainter &p, QRect clip) {
 			auto hq = PainterHighQualityEnabler(p);
 			p.setPen(Qt::NoPen);
 			p.setBrush(st::activeButtonBg);
-			p.drawRoundedRect(
-				(x
-					+ (selectedFrom - index) * _st.cellSize.width()
-					+ innerSkipLeft
-					- st::lineWidth),
+			const auto selected = myrtlrect(
+				x + (selectedFrom - index) * _st.cellSize.width()
+					+ innerSkipLeft - st::lineWidth,
 				y + innerSkipTop - st::lineWidth,
-				((selectedInRow - 1) * _st.cellSize.width()
-					+ 2 * st::lineWidth
-					+ _st.cellInner),
-				_st.cellInner + 2 * st::lineWidth,
-				(_st.cellInner / 2.) + st::lineWidth,
-				(_st.cellInner / 2.) + st::lineWidth);
+				(selectedInRow - 1) * _st.cellSize.width()
+					+ 2 * st::lineWidth + _st.cellInner,
+				_st.cellInner + 2 * st::lineWidth);
+			const auto radius = selected.height() / 2.;
+			p.drawRoundedRect(QRectF(selected), radius, radius);
 			p.setBrush(Qt::NoBrush);
 		}
 		for (auto col = 0; col != kDaysInWeek; ++col, ++index, x += _st.cellSize.width()) {
@@ -918,7 +915,10 @@ void CalendarBox::Inner::paintRows(QPainter &p, QRect clip) {
 				auto hq = PainterHighQualityEnabler(p);
 				p.setPen(Qt::NoPen);
 				p.setBrush(grayedOut ? st::windowBgOver : st::dialogsBgActive);
-				p.drawEllipse(myrtlrect(innerLeft, innerTop, _st.cellInner, _st.cellInner));
+				const auto day = myrtlrect(
+					innerLeft, innerTop, _st.cellInner, _st.cellInner);
+				const auto radius = _st.cellInner / 3.;
+				p.drawRoundedRect(QRectF(day), radius, radius);
 				p.setBrush(Qt::NoBrush);
 			}
 			const auto it = _ripples.find(index);

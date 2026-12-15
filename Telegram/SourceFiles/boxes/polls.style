@@ -184,7 +184,7 @@ createPollField: InputField(defaultInputField) {
 	borderActive: 0px;
 	duration: 100;
 }
-createPollFieldPadding: margins(22px, 5px, 22px, 5px);
+createPollFieldPadding: margins(24px, 8px, 24px, 8px);
 createPollOptionField: InputField(createPollField) {
 	textMargins: margins(22px, 11px, 40px, 11px);
 	placeholderMargins: margins(2px, 0px, 2px, 0px);
@@ -228,8 +228,8 @@ createPollWarning: FlatLabel(defaultFlatLabel) {
 	}
 }
 createPollWarningPosition: point(16px, 6px);
-createPollCheckboxMargin: margins(22px, 10px, 22px, 10px);
-createPollFieldTitlePadding: margins(22px, 7px, 10px, 6px);
+createPollCheckboxMargin: margins(24px, 12px, 24px, 12px);
+createPollFieldTitlePadding: margins(24px, 12px, 12px, 8px);
 
 createPollLinkUrlField: InputField(dialogsFilter) {
 	textBgActive: filterInputInactiveBg;
@@ -256,7 +256,7 @@ pollResultsQuestion: FlatLabel(defaultFlatLabel) {
 pollResultsVotesCount: FlatLabel(defaultFlatLabel) {
 	textFg: windowSubTextFg;
 }
-pollResultsHeaderPadding: margins(22px, 22px, 22px, 8px);
+pollResultsHeaderPadding: margins(24px, 24px, 24px, 12px);
 pollResultsShowMore: SettingsButton(defaultSettingsButton) {
 	textFg: lightButtonFg;
 	textFgOver: lightButtonFgOver;
@@ -266,7 +266,7 @@ pollResultsShowMore: SettingsButton(defaultSettingsButton) {
 	style: semiboldTextStyle;
 
 	height: 20px;
-	padding: margins(71px, 10px, 8px, 8px);
+	padding: margins(78px, 14px, 16px, 14px);
 
 	ripple: defaultRippleAnimation;
 }

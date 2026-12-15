@@ -7,15 +7,15 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "boxes/boxes.style";
 
-aiComposeStyleTabsBg: boxBg;
+aiComposeStyleTabsBg: filterInputInactiveBg;
 aiComposeStyleTabsHeight: 64px;
-aiComposeStyleTabsRadius: 14px;
+aiComposeStyleTabsRadius: 20px;
 aiComposeStyleTabsSkip: 4px;
 aiComposeStyleButtonBgActive: aiComposeButtonBgActive;
 aiComposeStyleLabelFg: aiComposeButtonFg;
 aiComposeStyleLabelFgActive: aiComposeButtonFgActive;
-aiComposeStyleEmojiTop: 5px;
-aiComposeStyleLabelTop: 30px;
+aiComposeStyleEmojiTop: 4px;
+aiComposeStyleLabelTop: 32px;
 aiComposeStyleLabelFont: font(12px semibold);
 aiComposeStyleTabsScroll: ScrollArea(defaultScrollArea) {
 	barHidden: true;

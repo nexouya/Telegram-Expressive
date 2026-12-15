@@ -29,6 +29,44 @@ constexpr auto kDayBaseFile = ":/gui/day-custom-base.tdesktop-theme"_cs;
 constexpr auto kNightBaseFile = ":/gui/night-custom-base.tdesktop-theme"_cs;
 
 const auto kColorizeIgnoredKeys = base::flat_set<QLatin1String>{ {
+	// Neutral ink, media overlays and signal colors are not accent fills.
+	qstr("windowBg"),
+	qstr("windowFg"),
+	qstr("windowBoldFg"),
+	qstr("windowBoldFgOver"),
+	qstr("windowSubTextFg"),
+	qstr("windowSubTextFgOver"),
+	qstr("placeholderFg"),
+	qstr("placeholderFgActive"),
+	qstr("dialogsNameFgActive"),
+	qstr("dialogsDateFgActive"),
+	qstr("dialogsTextFgActive"),
+	qstr("dialogsTextFgServiceActive"),
+	qstr("dialogsDraftFgActive"),
+	qstr("dialogsDateFg"),
+	qstr("dialogsTextFg"),
+	qstr("dialogsDateFgOver"),
+	qstr("dialogsTextFgOver"),
+	qstr("menuIconFg"),
+	qstr("menuIconFgOver"),
+	qstr("mediaviewControlFg"),
+	qstr("mediaviewCaptionFg"),
+	qstr("mediaviewTextLinkFg"),
+	qstr("mediaviewPlaybackIconFg"),
+	qstr("mediaviewPlaybackIconFgOver"),
+	qstr("groupCallMemberMutedIcon"),
+	qstr("groupCallActiveFg"),
+	qstr("groupCallLive2"),
+	// Selection is a semantic container and keeps the same contrast
+	// against quote, code and identity ink across accent choices.
+	qstr("groupCallMuted2"),
+	qstr("msgInBgSelected"),
+	qstr("msgOutBgSelected"),
+	qstr("historyLinkOutFgSelected"),
+	qstr("msgOutMonoFgSelected"),
+	qstr("msgInMonoFgSelected"),
+	qstr("callIconFgActive"),
+	qstr("callAnswerBg"),
 	qstr("boxTextFgGood"),
 	qstr("boxTextFgError"),
 	qstr("callIconFg"),
@@ -232,40 +270,34 @@ style::colorizer ColorizerFrom(
 		&result.was.value);
 	switch (scheme.type) {
 	case EmbeddedType::Default:
-		result.lightnessMax = 160;
-		break;
 	case EmbeddedType::DayBlue:
+		// In Classic this also prevents the fallback white button ink
+		// from overriding the dark ink of a tonal selected chat.
+		result.ignoreKeys.emplace(qstr("windowFgActive"));
 		result.lightnessMax = 160;
 		break;
 	case EmbeddedType::Night:
+	case EmbeddedType::NightGreen: {
+		const auto fill = result.was;
+		const auto onDark = cColor("f3fff9");
 		result.keepContrast = base::flat_map<QLatin1String, Pair>{ {
-			//{ qstr("windowFgActive"), Pair{ cColor("5288c1"), cColor("17212b") } }, // windowBgActive
-			{ qstr("activeButtonFg"), Pair{ cColor("2f6ea5"), cColor("17212b") } }, // activeButtonBg
-			{ qstr("profileVerifiedCheckFg"), Pair{ cColor("5288c1"), cColor("17212b") } }, // profileVerifiedCheckBg
-			{ qstr("overviewCheckFgActive"), Pair{ cColor("5288c1"), cColor("17212b") } }, // overviewCheckBgActive
-			{ qstr("historyFileInIconFg"), Pair{ cColor("3f96d0"), cColor("182533") } }, // msgFileInBg, msgInBg
-			{ qstr("historyFileInIconFgSelected"), Pair{ cColor("6ab4f4"), cColor("2e70a5") } }, // msgFileInBgSelected, msgInBgSelected
-			{ qstr("historyFileInRadialFg"), Pair{ cColor("3f96d0"), cColor("182533") } }, // msgFileInBg, msgInBg
-			{ qstr("historyFileInRadialFgSelected"), Pair{ cColor("6ab4f4"), cColor("2e70a5") } }, // msgFileInBgSelected, msgInBgSelected
-			{ qstr("historyFileOutIconFg"), Pair{ cColor("4c9ce2"), cColor("2b5278") } }, // msgFileOutBg, msgOutBg
-			{ qstr("historyFileOutIconFgSelected"), Pair{ cColor("58abf3"), cColor("2e70a5") } }, // msgFileOutBgSelected, msgOutBgSelected
-			{ qstr("historyFileOutRadialFg"), Pair{ cColor("4c9ce2"), cColor("2b5278") } }, // msgFileOutBg, msgOutBg
-			{ qstr("historyFileOutRadialFgSelected"), Pair{ cColor("58abf3"), cColor("2e70a5") } }, // msgFileOutBgSelected, msgOutBgSelected
+			{ qstr("windowFgActive"), Pair{ fill, onDark } },
+			{ qstr("activeButtonFg"), Pair{ fill, onDark } },
+			{ qstr("activeButtonFgOver"), Pair{ fill, onDark } },
+			{ qstr("profileVerifiedCheckFg"), Pair{ fill, onDark } },
+			{ qstr("overviewCheckFgActive"), Pair{ fill, onDark } },
+			{ qstr("dialogsUnreadFg"), Pair{ fill, onDark } },
+			{ qstr("historyFileInIconFg"), Pair{ fill, onDark } },
+			{ qstr("historyFileInRadialFg"), Pair{ fill, onDark } },
+			{ qstr("historyFileOutIconFg"), Pair{ fill, onDark } },
+			{ qstr("historyFileOutRadialFg"), Pair{ fill, onDark } },
+			{ qstr("historyFileInIconFgSelected"), Pair{ fill, onDark } },
+			{ qstr("historyFileInRadialFgSelected"), Pair{ fill, onDark } },
+			{ qstr("historyFileOutIconFgSelected"), Pair{ fill, onDark } },
+			{ qstr("historyFileOutRadialFgSelected"), Pair{ fill, onDark } },
 		} };
 		result.lightnessMin = 64;
-		break;
-	case EmbeddedType::NightGreen:
-		result.keepContrast = base::flat_map<QLatin1String, Pair>{ {
-			//{ qstr("windowFgActive"), Pair{ cColor("3fc1b0"), cColor("282e33") } }, // windowBgActive, windowBg
-			{ qstr("activeButtonFg"), Pair{ cColor("2da192"), cColor("282e33") } }, // activeButtonBg, windowBg
-			{ qstr("profileVerifiedCheckFg"), Pair{ cColor("3fc1b0"), cColor("282e33") } }, // profileVerifiedCheckBg, windowBg
-			{ qstr("overviewCheckFgActive"), Pair{ cColor("3fc1b0"), cColor("282e33") } }, // overviewCheckBgActive
-			// callIconFg is used not only over callAnswerBg,
-			// so this contrast-forcing breaks other buttons.
-			//{ qstr("callIconFg"), Pair{ cColor("5ad1c1"), cColor("1b1f23") } }, // callAnswerBg, callBgOpaque
-		} };
-		result.lightnessMin = 64;
-		break;
+	} break;
 	}
 	ApplyColorizerAccent(result, color);
 	return result;
@@ -352,47 +384,47 @@ std::vector<EmbeddedScheme> EmbeddedThemes() {
 	return {
 		EmbeddedScheme{
 			EmbeddedType::Default,
-			qColor("9bd494"),
-			qColor("eaffdc"),
+			qColor("d1e6e0"),
+			qColor("bcf4de"),
 			qColor("ffffff"),
-			qColor("eaffdc"),
-			qColor("ffffff"),
+			qColor("537168"),
+			qColor("006a55"),
 			name(tr::lng_settings_theme_classic),
 			QString(),
-			qColor("40a7e3")
+			qColor("006a55")
 		},
 		EmbeddedScheme{
 			EmbeddedType::DayBlue,
-			qColor("7ec4ea"),
-			qColor("d7f0ff"),
+			qColor("cce4eb"),
+			qColor("bcf4f3"),
 			qColor("ffffff"),
-			qColor("d7f0ff"),
-			qColor("ffffff"),
+			qColor("4e6c72"),
+			qColor("005366"),
 			name(tr::lng_settings_theme_day),
 			":/gui/day-blue.tdesktop-theme",
-			qColor("40a7e3")
+			qColor("005366")
 		},
 		EmbeddedScheme{
 			EmbeddedType::Night,
-			qColor("485761"),
-			qColor("5ca7d4"),
-			qColor("6b808d"),
-			qColor("6b808d"),
-			qColor("5ca7d4"),
+			qColor("0e1c1a"),
+			qColor("164f45"),
+			qColor("20312d"),
+			qColor("91aca2"),
+			qColor("83e8cb"),
 			name(tr::lng_settings_theme_tinted),
 			":/gui/night.tdesktop-theme",
-			qColor("5288c1")
+			qColor("83e8cb")
 		},
 		EmbeddedScheme{
 			EmbeddedType::NightGreen,
-			qColor("485761"),
-			qColor("6b808d"),
-			qColor("6b808d"),
-			qColor("6b808d"),
-			qColor("75bfb5"),
+			qColor("0e1415"),
+			qColor("204746"),
+			qColor("202626"),
+			qColor("91a5a2"),
+			qColor("9ae8dd"),
 			name(tr::lng_settings_theme_night),
 			":/gui/night-green.tdesktop-theme",
-			qColor("3fc1b0")
+			qColor("9ae8dd")
 		},
 	};
 }
@@ -402,49 +434,29 @@ std::vector<QColor> DefaultAccentColors(EmbeddedType type) {
 		return style::ColorFromHex(hex);
 	};
 	switch (type) {
+	case EmbeddedType::Default:
 	case EmbeddedType::DayBlue:
 		return {
-			qColor("45bce7"),
-			qColor("52b440"),
-			qColor("d46c99"),
-			qColor("df8a49"),
-			qColor("9978c8"),
-			qColor("c55245"),
-			qColor("687b98"),
-			qColor("dea922"),
-		};
-	case EmbeddedType::Default:
-		return {
-			qColor("45bce7"),
-			qColor("52b440"),
-			qColor("d46c99"),
-			qColor("df8a49"),
-			qColor("9978c8"),
-			qColor("c55245"),
-			qColor("687b98"),
-			qColor("dea922"),
+			qColor("0d516e"),
+			qColor("346627"),
+			qColor("6e2c48"),
+			qColor("6e390a"),
+			qColor("4b346e"),
+			qColor("6e201d"),
+			qColor("41586d"),
+			qColor("6e5200"),
 		};
 	case EmbeddedType::Night:
-		return {
-			qColor("58bfe8"),
-			qColor("466f42"),
-			qColor("aa6084"),
-			qColor("a46d3c"),
-			qColor("917bbd"),
-			qColor("ab5149"),
-			qColor("697b97"),
-			qColor("9b834b"),
-		};
 	case EmbeddedType::NightGreen:
 		return {
-			qColor("60a8e7"),
-			qColor("4e9c57"),
-			qColor("ca7896"),
-			qColor("cc925c"),
-			qColor("a58ed2"),
-			qColor("d27570"),
-			qColor("7b8799"),
-			qColor("cbac67"),
+			qColor("89d1ff"),
+			qColor("ade8a6"),
+			qColor("ffbbd6"),
+			qColor("ffc48f"),
+			qColor("d4bcff"),
+			qColor("ffb4ab"),
+			qColor("bfd4e0"),
+			qColor("efd387"),
 		};
 	}
 	Unexpected("Type in Window::Theme::AccentColors.");

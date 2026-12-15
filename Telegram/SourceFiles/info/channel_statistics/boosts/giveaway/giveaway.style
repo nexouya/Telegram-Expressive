@@ -49,7 +49,7 @@ giveawayGiftCodeGiftOption: PremiumOption(premiumGiftOption) {
 giveawayGiftCodeStartButton: RoundButton(defaultActiveButton) {
 	height: 42px;
 	textTop: 12px;
-	radius: 6px;
+	fullRadius: true;
 }
 giveawayGiftCodeQuantitySubtitle: FlatLabel(defaultFlatLabel) {
 	style: TextStyle(semiboldTextStyle) {
@@ -162,6 +162,7 @@ giveawayGiftCodeFooter: FlatLabel(defaultFlatLabel) {
 }
 giveawayGiftCodeFooterMargin: margins(0px, 9px, 0px, 4px);
 giveawayGiftCodeBoxButton: RoundButton(defaultActiveButton) {
+	fullRadius: true;
 	height: 42px;
 	textTop: 12px;
 	style: semiboldTextStyle;

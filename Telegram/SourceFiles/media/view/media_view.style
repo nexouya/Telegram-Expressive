@@ -19,7 +19,7 @@ using "chat_helpers/chat_helpers.style";
 mediaviewOverDuration: 150;
 
 mediaviewPlayback: MediaSlider {
-	width: 3px;
+	width: 4px;
 	activeFg: mediaviewPlaybackActive;
 	inactiveFg: mediaviewPlaybackInactive;
 	activeFgOver: mediaviewPlaybackActiveOver;
@@ -92,7 +92,7 @@ mediaviewFullScreenOutIcon: icon {{ "player/player_minimize", mediaviewPlaybackI
 mediaviewFullScreenOutIconOver: icon {{ "player/player_minimize", mediaviewPlaybackIconFgOver }};
 
 mediaviewVolumeWidth: 75px;
-mediaviewControllerRadius: 9px;
+mediaviewControllerRadius: 14px;
 
 mediaviewVolumeIcon0: icon {{ "player/player_volume_off", mediaviewPlaybackIconFg }};
 mediaviewVolumeIcon0Over: icon {{ "player/player_volume_off", mediaviewPlaybackIconFgOver }};
@@ -180,7 +180,7 @@ mediaviewMenu: Menu(menuWithIcons) {
 	itemBg: groupCallMenuBg;
 	itemBgOver: groupCallMenuBgOver;
 	itemFg: groupCallMembersFg;
-	itemFgOver: groupCallMembersFg;
+	itemFgOver: groupCallActiveFg;
 	itemFgDisabled: groupCallMemberNotJoinedStatus;
 	itemFgShortcut: groupCallMemberNotJoinedStatus;
 	itemFgShortcutOver: groupCallMemberNotJoinedStatus;
@@ -200,6 +200,7 @@ mediaviewPanelAnimation: PanelAnimation(defaultPanelAnimation) {
 	fadeBg: groupCallMenuBg;
 }
 mediaviewPopupMenu: PopupMenu(defaultPopupMenu) {
+	radius: groupCallMenuRadius;
 	shadowFallback: groupCallMenuBg;
 	menu: mediaviewMenu;
 	animation: mediaviewPanelAnimation;
@@ -224,7 +225,7 @@ mediaviewSaveMsgShowing: 200;
 mediaviewSaveMsgShown: 2000;
 mediaviewSaveMsgHiding: 2500;
 mediaviewSaveMsgStyle: TextStyle(defaultTextStyle) {
-	font: font(16px);
+	font: font(16px semibold);
 }
 mediaviewChapterPadding: margins(20px, 12px, 20px, 12px);
 mediaviewChapterFont: font(15px semibold);
@@ -260,7 +261,7 @@ mediaviewTextPalette: TextPalette(defaultTextPalette) {
 
 mediaviewCaptionStyle: historyTextStyle;
 
-mediaviewThickFont: semiboldFont;
+mediaviewThickFont: font(14px semibold);
 mediaviewFont: normalFont;
 mediaviewTextStyle: defaultTextStyle;
 
@@ -272,7 +273,7 @@ mediaviewTextTop: 26px;
 
 mediaviewControlSize: 90px;
 mediaviewIconSize: size(46px, 54px);
-mediaviewIconOver: 36px;
+mediaviewIconOver: 40px;
 
 mediaviewTtlSkip: 16px;
 mediaviewTtlTooltipSkip: 8px;
@@ -285,9 +286,9 @@ mediaviewFadeDuration: 150;
 mediaviewDeltaFromLastAction: 5px;
 mediaviewSwipeDistance: 80px;
 
-mediaviewCaptionPadding: margins(11px, 6px, 11px, 6px);
-mediaviewCaptionMargin: size(11px, 11px);
-mediaviewCaptionRadius: 6px;
+mediaviewCaptionPadding: margins(14px, 8px, 14px, 8px);
+mediaviewCaptionMargin: size(12px, 12px);
+mediaviewCaptionRadius: 12px;
 
 mediaviewGroupPadding: margins(0px, 14px, 0px, 14px);
 mediaviewGroupHeight: 80px;
@@ -437,12 +438,16 @@ themePreviewLoadingFont: font(16px);
 themePreviewLoadingFg: windowSubTextFg;
 themePreviewApplyButton: RoundButton(defaultActiveButton) {
 	height: 38px;
+	radius: 18px;
+	textTop: 9px;
 	style: TextStyle(semiboldTextStyle) {
 		font: font(15px semibold);
 	}
 }
 themePreviewCancelButton: RoundButton(defaultLightButton) {
 	height: 38px;
+	radius: 18px;
+	textTop: 9px;
 	style: TextStyle(semiboldTextStyle) {
 		font: font(15px semibold);
 	}
@@ -456,8 +461,8 @@ pipBorderSkip: 20px;
 pipBorderSnapArea: 16px;
 pipResizeArea: 10px;
 pipControlSkip: 6px;
-pipPlaybackWidth: 2px;
-pipPlaybackWide: 4px;
+pipPlaybackWidth: 3px;
+pipPlaybackWide: 5px;
 pipPlaybackSkip: 4px;
 pipPlaybackTextSkip: 6px;
 pipPlaybackFont: font(11px);
@@ -479,18 +484,18 @@ pipVolumeIcon2Over: icon {{ "player/player_volume_on", mediaviewPipControlsFgOve
 storiesMaxSize: size(540px, 960px);
 storiesSiblingWidthMin: 200px; // Try making sibling not less than this.
 storiesMaxNameFontSize: 17px;
-storiesRadius: 8px;
+storiesRadius: 16px;
 storiesControlSize: 64px;
 storiesLeft: icon {{ "stories/next-flip_horizontal", mediaviewControlFg }};
 storiesRight: icon {{ "stories/next", mediaviewControlFg }};
-storiesSliderWidth: 2px;
-storiesSliderMargin: margins(8px, 7px, 8px, 6px);
-storiesSliderSkip: 4px;
-storiesSliderOutsideSkip: 4px;
-storiesHeaderMargin: margins(12px, 4px, 12px, 8px);
+storiesSliderWidth: 3px;
+storiesSliderMargin: margins(6px, 8px, 6px, 4px);
+storiesSliderSkip: 2px;
+storiesSliderOutsideSkip: 2px;
+storiesHeaderMargin: margins(10px, 4px, 12px, 6px);
 storiesHeaderPhoto: UserpicButton(defaultUserpicButton) {
-	size: size(28px, 28px);
-	photoSize: 28px;
+	size: size(32px, 32px);
+	photoSize: 32px;
 }
 storiesHeaderName: FlatLabel(defaultFlatLabel) {
 	textFg: mediaviewControlFg;
@@ -507,7 +512,7 @@ storiesHeaderDate: FlatLabel(defaultFlatLabel) {
 	minWidth: 10px;
 	maxHeight: 20px;
 }
-storiesHeaderDatePosition: point(50px, 17px);
+storiesHeaderDatePosition: point(50px, 19px);
 storiesHeaderRepostWidthMin: 40px;
 storiesShadowTop: icon{{ "mediaview/shadow_bottom-flip_vertical", windowShadowFg }};
 storiesShadowBottom: mediaviewShadowBottom;
@@ -528,6 +533,7 @@ storiesComposeWhiteText: groupCallMembersFg;
 storiesComposeGrayText: groupCallMemberNotJoinedStatus;
 storiesComposeGrayIcon: groupCallMemberInactiveIcon;
 storiesComposeBlue: groupCallActiveFg;
+storiesComposeOnAccent: callIconFgActive;
 storiesComposeRippleLight: RippleAnimation(defaultRippleAnimation) {
 	color: storiesComposeBgOver;
 }
@@ -538,17 +544,17 @@ storiesAttach: IconButton(historyAttach) {
 	width: 42px;
 	height: 42px;
 	icon: icon {{ "chat/input_attach", storiesComposeGrayIcon }};
-	iconOver: icon {{ "chat/input_attach", storiesComposeGrayIcon }};
+	iconOver: icon {{ "chat/input_attach", storiesComposeBlue }};
 	rippleAreaPosition: point(1px, 1px);
 	ripple: storiesComposeRippleLight;
 }
 storiesLike: IconButton(storiesAttach) {
 	icon: icon {{ "chat/input_like", storiesComposeGrayIcon }};
-	iconOver: icon {{ "chat/input_like", storiesComposeGrayIcon }};
+	iconOver: icon {{ "chat/input_like", storiesComposeBlue }};
 }
 storiesEditStars: IconButton(storiesAttach) {
 	icon: icon{{ "chat/input_paid", storiesComposeGrayIcon }};
-	iconOver: icon{{ "chat/input_paid", storiesComposeGrayIcon }};
+	iconOver: icon{{ "chat/input_paid", storiesComposeBlue }};
 }
 storiesRemoveSet: IconButton(stickerPanRemoveSet) {
 	icon: icon {{ "simple_close", storiesComposeGrayIcon }};
@@ -568,7 +574,7 @@ storiesMenu: Menu(defaultMenu) {
 	itemBg: groupCallMenuBg;
 	itemBgOver: groupCallMenuBgOver;
 	itemFg: groupCallMembersFg;
-	itemFgOver: groupCallMembersFg;
+	itemFgOver: groupCallActiveFg;
 	itemFgDisabled: groupCallMemberNotJoinedStatus;
 	itemFgShortcut: groupCallMemberNotJoinedStatus;
 	itemFgShortcutOver: groupCallMemberNotJoinedStatus;
@@ -583,6 +589,7 @@ storiesMenu: Menu(defaultMenu) {
 }
 storiesMenuAnimation: mediaviewPanelAnimation;
 storiesPopupMenu: PopupMenu(defaultPopupMenu) {
+	radius: groupCallMenuRadius;
 	shadowFallback: groupCallMenuBg;
 	menu: storiesMenu;
 	animation: storiesMenuAnimation;
@@ -596,8 +603,8 @@ storiesMusicMenuTitle: FlatLabel(historyHasCustomEmoji) {
 	textFg: groupCallMemberNotJoinedStatus;
 }
 storiesMenuWithIconsAttention: Menu(storiesMenuWithIcons) {
-	itemFg: attentionButtonFg;
-	itemFgOver: attentionButtonFgOver;
+	itemFg: groupCallMemberMutedIcon;
+	itemFgOver: groupCallMemberMutedIcon;
 }
 
 storiesBoxLabel: FlatLabel(boxLabel) {
@@ -605,13 +612,13 @@ storiesBoxLabel: FlatLabel(boxLabel) {
 }
 storiesAttachEmojiInner: IconButton(storiesAttach) {
 	icon: icon {{ "chat/input_smile_face", storiesComposeGrayIcon }};
-	iconOver: icon {{ "chat/input_smile_face", storiesComposeGrayIcon }};
+	iconOver: icon {{ "chat/input_smile_face", storiesComposeBlue }};
 }
 storiesAttachEmoji: EmojiButton(historyAttachEmoji) {
 	inner: storiesAttachEmojiInner;
 	bg: storiesComposeBg;
 	lineFg: storiesComposeGrayIcon;
-	lineFgOver: storiesComposeGrayIcon;
+	lineFgOver: storiesComposeBlue;
 }
 storiesComposePremium: PremiumLimits(defaultPremiumLimits) {
 	boxLabel: storiesBoxLabel;
@@ -634,17 +641,17 @@ storiesEmojiTabbedSearch: TabbedSearch(defaultTabbedSearch) {
 	}
 	search: IconButton(defaultTabbedSearchButton) {
 		icon: icon{{ "emoji/emoji_search_input", storiesComposeGrayIcon }};
-		iconOver: icon{{ "emoji/emoji_search_input", storiesComposeGrayIcon }};
+		iconOver: icon{{ "emoji/emoji_search_input", storiesComposeBlue }};
 		ripple: storiesComposeRipple;
 	}
 	back: IconButton(defaultTabbedSearchBack) {
 		icon: icon{{ "emoji/emoji_back", storiesComposeGrayIcon }};
-		iconOver: icon{{ "emoji/emoji_back", storiesComposeGrayIcon }};
+		iconOver: icon{{ "emoji/emoji_back", storiesComposeBlue }};
 		ripple: storiesComposeRipple;
 	}
 	cancel: CrossButton(defaultTabbedSearchCancel) {
 		crossFg: storiesComposeGrayIcon;
-		crossFgOver: storiesComposeGrayIcon;
+		crossFgOver: storiesComposeWhiteText;
 		ripple: emptyRippleAnimation;
 	}
 }
@@ -766,6 +773,8 @@ storiesBoxInputField: InputField(defaultComposeFilesField) {
 	placeholderFgActive: storiesComposeBlue;
 	borderFg: storiesComposeGrayText;
 	borderFgActive: storiesComposeBlue;
+	borderFgError: groupCallMemberMutedIcon;
+	placeholderFgError: groupCallMemberMutedIcon;
 	menu: storiesPopupMenu;
 }
 storiesChooseSendAs: ChooseSendAs(defaultChooseSendAs) {
@@ -787,7 +796,7 @@ storiesComposeControls: ComposeControls(defaultComposeControls) {
 	bg: storiesComposeBg;
 	radius: storiesComposeRadius;
 	padding: margins(1px, 8px, 1px, 6px);
-	field: InputField(historyComposeField) {
+	field: InputField(historyComposeFieldBase) {
 		textMargins: margins(2px, 0px, 2px, 0px);
 		textFg: storiesComposeWhiteText;
 		textBg: storiesComposeBg;
@@ -903,7 +912,7 @@ storiesComposeControls: ComposeControls(defaultComposeControls) {
 			menu: PopupMenu(storiesPopupMenuWithIcons) {
 				maxHeight: 400px;
 			}
-			field: InputField(historyComposeField) {
+			field: InputField(historyComposeFieldBase) {
 				textFg: storiesComposeWhiteText;
 				textBg: storiesComposeBg;
 				menu: storiesPopupMenu;
@@ -950,7 +959,7 @@ storiesComposeControls: ComposeControls(defaultComposeControls) {
 		check: Check(defaultCheck) {
 			untoggledFg: groupCallMemberNotJoinedStatus;
 			toggledFg: groupCallActiveFg;
-			icon: icon {{ "default_checkbox_check", groupCallMembersFg, point(4px, 7px) }};
+			icon: icon {{ "default_checkbox_check", storiesComposeOnAccent, point(4px, 7px) }};
 		}
 		checkbox: Checkbox(defaultBoxCheckbox) {
 			textFg: groupCallMembersFg;
@@ -986,9 +995,9 @@ storiesComposeControls: ComposeControls(defaultComposeControls) {
 			}};
 		}
 		iconBg: storiesComposeBlue;
-		iconPlay: icon {{ "history_file_play", storiesComposeWhiteText }};
-		iconImage: icon {{ "history_file_image", storiesComposeWhiteText }};
-		iconDocument: icon {{ "history_file_document", storiesComposeWhiteText }};
+		iconPlay: icon {{ "history_file_play", storiesComposeOnAccent }};
+		iconImage: icon {{ "history_file_image", storiesComposeOnAccent }};
+		iconDocument: icon {{ "history_file_document", storiesComposeOnAccent }};
 		nameFg: storiesComposeWhiteText;
 		statusFg: storiesComposeGrayText;
 	}
@@ -1002,8 +1011,8 @@ storiesComposeControls: ComposeControls(defaultComposeControls) {
 		placeholderFgError: groupCallMemberNotJoinedStatus;
 
 		borderFg: inputBorderFg;
-		borderFgActive: groupCallMemberInactiveStatus;
-		borderFgError: activeLineFgError;
+		borderFgActive: storiesComposeBlue;
+		borderFgError: groupCallMemberMutedIcon;
 
 		menu: storiesPopupMenu;
 	}
@@ -1045,7 +1054,7 @@ storiesViewsMenu: PopupMenu(storiesPopupMenuWithIcons) {
 		widthMin: 240px;
 		widthMax: 240px;
 	}
-	radius: 7px;
+	radius: groupCallMenuRadius;
 }
 storiesRecentViewsSkip: 8px;
 storiesWhoViewed: WhoRead(defaultWhoRead) {
@@ -1116,6 +1125,7 @@ storiesUnsupportedLabel: FlatLabel(defaultFlatLabel) {
 storiesUnsupportedUpdate: RoundButton(defaultActiveButton) {
 	width: -102px;
 	height: 42px;
+	radius: 20px;
 	textTop: 12px;
 }
 storiesUnsupportedTop: 24px;
@@ -1205,11 +1215,11 @@ storiesVolumeButtonPosition: point(10px, 0px);
 storiesVolumeSize: 75px;
 storiesVolumeBottom: 20px;
 storiesVolumeSlider: MediaSlider {
-	width: 3px;
-	activeFg: mediaviewPlaybackActiveOver;
-	inactiveFg: mediaviewPlaybackActive;
+	width: 4px;
+	activeFg: mediaviewPlaybackActive;
+	inactiveFg: mediaviewPlaybackInactiveOver;
 	activeFgOver: mediaviewPlaybackActiveOver;
-	inactiveFgOver: mediaviewPlaybackActive;
+	inactiveFgOver: mediaviewPlaybackInactiveOver;
 	activeFgDisabled: mediaviewPlaybackActiveOver;
 	inactiveFgDisabled: mediaviewPlaybackActive;
 	receivedTillFg: mediaviewPlaybackActive;
@@ -1230,15 +1240,16 @@ storiesStealthBox: Box(defaultBox) {
 	buttonHeight: 42px;
 	button: RoundButton(defaultBoxButton) {
 		height: 42px;
+		radius: 20px;
 		textTop: 12px;
 		style: semiboldTextStyle;
 
-		textFg: storiesComposeWhiteText;
-		textFgOver: storiesComposeWhiteText;
-		numbersTextFg: storiesComposeWhiteText;
-		numbersTextFgOver: storiesComposeWhiteText;
+		textFg: storiesComposeOnAccent;
+		textFgOver: storiesComposeOnAccent;
+		numbersTextFg: storiesComposeOnAccent;
+		numbersTextFgOver: storiesComposeOnAccent;
 		textBg: storiesComposeBlue;
-		textBgOver: storiesComposeBlue;
+		textBgOver: mediaviewTextLinkFg;
 
 		ripple: universalRippleAnimation;
 	}
@@ -1273,12 +1284,12 @@ storiesStealthStyle: StealthBoxStyle {
 	dark: true;
 	buttonLabel: FlatLabel(defaultFlatLabel) {
 		style: semiboldTextStyle;
-		textFg: storiesComposeWhiteText;
+		textFg: storiesComposeOnAccent;
 		align: align(top);
 		minWidth: 20px;
 		maxHeight: 20px;
 	}
-	lockIcon: icon {{ "dialogs/dialogs_lock_on", storiesComposeWhiteText }};
+	lockIcon: icon {{ "dialogs/dialogs_lock_on", storiesComposeOnAccent }};
 	boxClose: storiesStealthBoxClose;
 	about: FlatLabel(defaultFlatLabel) {
 		textFg: storiesComposeGrayText;
@@ -1292,7 +1303,7 @@ storiesStealthStyle: StealthBoxStyle {
 	}
 	featurePastIcon: icon{{ "stories/stealth_5m", storiesComposeBlue }};
 	featureNextIcon: icon{{ "stories/stealth_25m", storiesComposeBlue }};
-	logoIcon: icon{{ "stories/stealth_logo", storiesComposeWhiteText }};
+	logoIcon: icon{{ "stories/stealth_logo", storiesComposeOnAccent }};
 	logoBg: storiesComposeBlue;
 }
 
@@ -1356,12 +1367,12 @@ storiesSendStoryBoxStyle: SendStoryBoxStyle {
 			textTop: 12px;
 			style: semiboldTextStyle;
 
-			textFg: storiesComposeWhiteText;
-			textFgOver: storiesComposeWhiteText;
-			numbersTextFg: storiesComposeWhiteText;
-			numbersTextFgOver: storiesComposeWhiteText;
+			textFg: storiesComposeOnAccent;
+			textFgOver: storiesComposeOnAccent;
+			numbersTextFg: storiesComposeOnAccent;
+			numbersTextFgOver: storiesComposeOnAccent;
 			textBg: storiesComposeBlue;
-			textBgOver: storiesComposeBlue;
+			textBgOver: mediaviewTextLinkFg;
 
 			ripple: universalRippleAnimation;
 		}

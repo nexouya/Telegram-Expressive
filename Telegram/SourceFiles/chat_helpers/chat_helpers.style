@@ -387,6 +387,7 @@ stickersRowEdit: RoundButton(defaultLightButton) {
 	style: TextStyle(defaultTextStyle) { font: stickersHeaderBadgeFont; }
 	width: -12px;
 	height: 15px;
+	radius: 7px;
 	textTop: 1px;
 	textFg: windowSubTextFg;
 	textFgOver: windowFg;
@@ -1080,6 +1081,10 @@ defaultMessageBar: MessageBar {
 	duration: 160;
 }
 
+// A single row height keeps the field, recording controls and channel
+// actions aligned without making the side controls any wider.
+historyComposeHeight: 56px;
+historyComposeControlWidth: 44px;
 historyComposeButton: FlatButton {
 	color: windowActiveTextFg;
 	overColor: windowActiveTextFg;
@@ -1088,9 +1093,9 @@ historyComposeButton: FlatButton {
 	overBgColor: historyComposeButtonBgOver;
 
 	width: -32px;
-	height: 46px;
+	height: historyComposeHeight;
 
-	textTop: 14px;
+	textTop: 19px;
 
 	font: semiboldFont;
 	overFont: semiboldFont;
@@ -1101,12 +1106,12 @@ historyComposeButton: FlatButton {
 }
 historyGiftToChannel: IconButton(defaultIconButton) {
 	width: 46px;
-	height: 46px;
+	height: historyComposeHeight;
 
 	icon: icon{{ "menu/gift_premium", windowActiveTextFg }};
 	iconOver: icon{{ "menu/gift_premium", windowActiveTextFg }};
 
-	rippleAreaPosition: point(3px, 3px);
+	rippleAreaPosition: point(3px, 8px);
 	rippleAreaSize: 40px;
 	ripple: universalRippleAnimation;
 }
@@ -1192,24 +1197,24 @@ paysStatusLabel: FlatLabel(historyBusinessBotStatus) {
 historyReplyCancelIcon: icon {{ "box_button_close", historyReplyCancelFg }};
 historyReplyCancelIconOver: icon {{ "box_button_close", historyReplyCancelFgOver }};
 
-historyReplySkip: 53px;
+historyReplySkip: 56px;
 historyReplyNameFg: windowActiveTextFg;
-historyReplyHeight: 49px;
-historyReplyIconPosition: point(7px, 7px);
+historyReplyHeight: 52px;
+historyReplyIconPosition: point(8px, 10px);
 historyReplyIcon: icon {{ "chat/input_reply_settings", historyReplyIconFg }};
 historyLinkIcon: icon {{ "chat/input_link_settings", historyReplyIconFg }};
 historyQuoteIcon: icon {{ "chat/input_reply_quote", historyReplyIconFg }};
 historyForwardIcon: icon {{ "chat/input_forward", historyReplyIconFg }};
 historyEditIcon: icon {{ "chat/input_edit", historyReplyIconFg }};
 historyReplyCancel: IconButton {
-	width: 49px;
-	height: 49px;
+	width: 48px;
+	height: historyReplyHeight;
 
 	icon: historyReplyCancelIcon;
 	iconOver: historyReplyCancelIconOver;
 	iconPosition: point(-1px, -1px);
 
-	rippleAreaPosition: point(4px, 4px);
+	rippleAreaPosition: point(4px, 6px);
 	rippleAreaSize: 40px;
 	ripple: defaultRippleAnimationBgOver;
 }
@@ -1331,15 +1336,15 @@ historyStashBubbleTravel: 4px;
 historyUnreadThingsSkip: 4px;
 
 historyQuoteStyle: QuoteStyle(defaultQuoteStyle) {
-	padding: margins(10px, 2px, 4px, 2px);
-	verticalSkip: 4px;
+	padding: margins(12px, 4px, 8px, 4px);
+	verticalSkip: 6px;
 	outline: 3px;
 	outlineShift: 2px;
-	radius: 5px;
+	radius: 8px;
 }
 historyTextStyle: TextStyle(defaultTextStyle) {
 	blockquote: QuoteStyle(historyQuoteStyle) {
-		padding: margins(10px, 2px, 20px, 2px);
+		padding: margins(12px, 4px, 22px, 4px);
 		icon: icon{{ "chat/mini_quote", windowFg }};
 		iconPosition: point(4px, 4px);
 		expand: icon{{ "intro_country_dropdown", windowFg }};
@@ -1348,14 +1353,15 @@ historyTextStyle: TextStyle(defaultTextStyle) {
 		collapsePosition: point(6px, 4px);
 	}
 	pre: QuoteStyle(historyQuoteStyle) {
-		header: 20px;
-		headerPosition: point(10px, 2px);
+		header: 24px;
+		headerPosition: point(12px, 4px);
 		scrollable: true;
 		icon: icon{{ "chat/mini_copy", windowFg }};
-		iconPosition: point(4px, 2px);
+		iconPosition: point(6px, 4px);
 	}
 }
-historyComposeField: InputField(defaultInputField) {
+// Story overlays draw their own dark surround.
+historyComposeFieldBase: InputField(defaultInputField) {
 	style: historyTextStyle;
 	textMargins: margins(0px, 0px, 0px, 0px);
 	textAlign: align(left);
@@ -1375,20 +1381,33 @@ historyComposeField: InputField(defaultInputField) {
 	borderActive: 0px;
 	duration: 100;
 }
+historyComposeField: InputField(historyComposeFieldBase) {
+	textMargins: margins(10px, 6px, 10px, 6px);
+	placeholderMargins: margins(0px, 0px, 0px, 0px);
+	textFg: windowFg;
+	textBg: filterInputInactiveBg;
+	textBgActive: filterInputInactiveBg;
+	heightMin: 40px;
+	borderRadius: 20px;
+	border: 1px;
+	borderActive: 1px;
+	borderFg: filterInputInactiveBg;
+	borderFgActive: activeLineFg;
+	duration: 150;
+}
 historyComposeFieldMaxHeight: 224px;
 historyComposeFieldFadeHeight: 6px;
 historySendRight: 2px;
-historySendPadding: 9px;
-// historyMinHeight: 56px;
+historySendPadding: 8px;
 
 historyAttach: IconButton(defaultIconButton) {
-	width: 44px;
-	height: 46px;
+	width: historyComposeControlWidth;
+	height: historyComposeHeight;
 
 	icon: icon {{ "chat/input_attach", historyComposeIconFg }};
 	iconOver: icon {{ "chat/input_attach", historyComposeIconFgOver }};
 
-	rippleAreaPosition: point(2px, 3px);
+	rippleAreaPosition: point(2px, 8px);
 	rippleAreaSize: 40px;
 	ripple: defaultRippleAnimationBgOver;
 }
@@ -1400,7 +1419,7 @@ historyMessagesTTL: IconButtonWithText {
 	}
 	textFg: historyComposeIconFg;
 	textFgOver: historyComposeIconFgOver;
-	textPadding: margins(21px, 20px, 3px, 7px);
+	textPadding: margins(21px, 25px, 3px, 12px);
 	textAlign: align(left);
 
 	font: font(10px semibold);
@@ -1480,9 +1499,9 @@ boxAttachEmojiTop: 20px;
 
 historySendIcon: icon {{ "chat/input_send", historySendIconFg }};
 historySendIconOver: icon {{ "chat/input_send", historySendIconFgOver }};
-historySendSize: size(44px, 46px);
+historySendSize: size(historyComposeControlWidth, historyComposeHeight);
 historyScheduleIcon: icon {{ "chat/input_schedule", historyComposeAreaBg }};
-historyScheduleIconPosition: point(7px, 8px);
+historyScheduleIconPosition: point(7px, 13px);
 historyEditSaveIcon: icon {{ "chat/input_save", historySendIconFg }};
 historyEditSaveIconOver: icon {{ "chat/input_save", historySendIconFgOver }};
 
@@ -1498,7 +1517,7 @@ historyMessagesTTLLabel: FlatLabel(defaultFlatLabel) {
 
 historyCharsLimitationLabel: FlatLabel(defaultFlatLabel) {
 	// The same as a width of the historySendSize.
-	minWidth: 44px;
+	minWidth: historyComposeControlWidth;
 	align: align(center);
 	textFg: attentionButtonFg;
 }
@@ -1532,9 +1551,9 @@ historyRecordLockArrow: icon {{ "voice_lock/voice_arrow", historyToDownFg }};
 historyRecordDelete: IconButton(historyAttach) {
 	icon: icon {{ "voice_lock/recorded_delete", historyComposeIconFg }};
 	iconOver: icon {{ "voice_lock/recorded_delete", historyComposeIconFgOver }};
-	iconPosition: point(10px, 11px);
+	iconPosition: point(-1px, -1px);
 }
-historyRecordWaveformBgMargins: margins(5px, 8px, 5px, 9px);
+historyRecordWaveformBgMargins: margins(6px, 10px, 6px, 10px);
 
 historyRecordTooltip: ImportantTooltip(defaultImportantTooltip) {
 	padding: margins(4px, 4px, 4px, 4px);
@@ -1648,20 +1667,21 @@ defaultRecordBar: RecordBar {
 }
 
 historySend: SendButton {
-	sendIconPosition: point(10px, 11px);
+	sendIconPosition: point(10px, 16px);
+	sendIconFillPadding: 8px;
 	inner: IconButton(historyAttach) {
-		icon: historySendIcon;
-		iconOver: historySendIconOver;
+		icon: icon {{ "chat/input_send_round", windowFgActive }};
+		iconOver: icon {{ "chat/input_send_round", windowFgActive }};
 	}
 	stars: RoundButton(defaultActiveButton) {
-		height: 28px;
+		height: 36px;
 		padding: margins(0px, 0px, 6px, 0px);
-		textTop: 5px;
+		textTop: 9px;
 		width: -8px;
 	}
 	recordSize: size(26px, 26px);
 	sendDisabledFg: historyComposeIconFg;
-	sendIconFg: historySendIconFg;
+	sendIconFg: windowFgActive;
 	stopSize: size(14px, 14px);
 	stopRadius: 3px;
 }
@@ -1745,8 +1765,8 @@ defaultRestrictionLabel: FlatLabel(defaultFlatLabel) {
 	align: align(top);
 }
 defaultSendAsButton: SendAsButton {
-	width: 44px;
-	height: 46px;
+	width: historyComposeControlWidth;
+	height: historyComposeHeight;
 	size: 28px;
 	activeBg: activeButtonBg;
 	activeFg: activeButtonFg;

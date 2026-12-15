@@ -10,12 +10,12 @@ using "ui/boxes/choose_date_time.style";
 
 passcodePadding: margins(0px, 0px, 0px, 5px);
 passcodeTextLine: 28px;
-passcodeLittleSkip: 5px;
-passcodeAboutSkip: 7px;
-passcodeSkip: 23px;
-autolockWidth: 256px;
+passcodeLittleSkip: 10px;
+passcodeAboutSkip: 10px;
+passcodeSkip: 26px;
+autolockWidth: 300px;
 autolockButton: Checkbox(defaultBoxCheckbox) {
-	width: 200px;
+	width: 228px;
 }
 passcodeTextStyle: TextStyle(defaultTextStyle) {
 	lineHeight: 20px;
@@ -31,9 +31,9 @@ scheduleTimeSeparator: FlatLabel(defaultFlatLabel) {
 }
 scheduleTimeSeparatorPadding: margins(2px, 0px, 2px, 0px);
 autolockDateField: InputField(scheduleDateField) {
-	heightMin: 22px;
+	heightMin: 32px;
 }
 autolockTimeField: InputField(scheduleTimeField) {
-	heightMin: 20px;
+	heightMin: 32px;
 }
-autolockTimeWidth: 52px;
+autolockTimeWidth: 76px;

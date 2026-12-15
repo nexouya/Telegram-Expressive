@@ -121,12 +121,14 @@ void DetailedSettingsButton::onStateChanged(
 	update();
 }
 
-void DetailedSettingsButton::paintEvent(QPaintEvent *e) {
+QImage DetailedSettingsButton::prepareRippleMask() const {
+	return Settings::SectionRowRippleMask(size());
+}
+
+void DetailedSettingsButton::paintEvent(QPaintEvent *) {
 	auto p = QPainter(this);
-	const auto over = isOver() || isDown();
-	p.fillRect(
-		e->rect(),
-		over ? _style.button.textBgOver : _style.button.textBg);
+	const auto over = (isOver() || isDown()) && !isDisabled();
+	Settings::PaintSectionRow(p, size(), over);
 	paintRipple(p, 0, 0);
 
 	paintIcon(p);

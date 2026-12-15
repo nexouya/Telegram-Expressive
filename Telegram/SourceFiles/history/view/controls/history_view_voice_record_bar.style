@@ -8,18 +8,18 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 using "chat_helpers/chat_helpers.style";
 using "media/player/media_player.style";
 
-historyRecordVoiceOnceBg: icon {{ "voice_lock/audio_once_bg", historySendIconFg }};
+historyRecordVoiceOnceBg: icon {{ "voice_lock/audio_once_bg", historyRecordVoiceFgActive }};
 historyRecordVoiceOnceFg: icon {{ "voice_lock/audio_once_number", windowFgActive }};
 historyRecordVoiceOnceInactive: icon {{ "chat/audio_once", windowSubTextFg }};
 historyRecordSignalRadius: 5px;
-historyRecordFont: font(13px);
+historyRecordFont: font(13px semibold);
 historyRecordDurationSkip: 12px;
 historyRecordTextStyle: TextStyle(defaultTextStyle) {
 	font: historyRecordFont;
 }
 historyRecordTextWidthForWrap: 210px;
-historyRecordTextLeft: 15px;
-historyRecordTextRight: 25px;
+historyRecordTextLeft: 16px;
+historyRecordTextRight: 24px;
 historyRecordLockShowDuration: historyToDownDuration;
 historyRecordLockSize: size(75px, 133px);
 historyRecordLockIconSize: size(14px, 17px);
@@ -33,7 +33,7 @@ historyRecordLockMargin: margins(4px, 4px, 4px, 4px);
 historyRecordLockInput: icon {{ "voice_lock/input_mic_s", historyToDownFg }};
 historyRecordLockRound: icon {{ "voice_lock/input_round_s", historyToDownFg }};
 historyRecordLockRippleMargin: margins(6px, 6px, 6px, 6px);
-historyRecordWaveformBgRadius: 7px;
+historyRecordWaveformBgRadius: 12px;
 historyRecordWaveformOutsideAlpha: 0.6;
 historyRecordWaveformInactiveAlpha: 0.7;
 historyRecordCenterControlHeight: 18px;

@@ -26,7 +26,7 @@ rightsToggle: Toggle(defaultToggle) {
 	duration: universalDuration;
 }
 rightsButton: SettingsButton(defaultSettingsButton) {
-	padding: margins(22px, 8px, 22px, 8px);
+	padding: margins(24px, 14px, 24px, 14px);
 
 	toggle: rightsToggle;
 	toggleOver: rightsToggle;
@@ -38,8 +38,8 @@ rightsButtonNameLabel: FlatLabel(defaultFlatLabel) {
 	maxHeight: 20px;
 }
 rightsDividerMargin: margins(0px, 0px, 0px, 20px);
-rightsHeaderMargin: margins(22px, 13px, 22px, 7px);
-rightsToggleMargin: margins(22px, 8px, 22px, 8px);
+rightsHeaderMargin: margins(24px, 16px, 24px, 8px);
+rightsToggleMargin: margins(24px, 12px, 24px, 12px);
 rightsPhotoButton: UserpicButton(defaultUserpicButton) {
 	size: size(60px, 60px);
 	photoSize: 60px;
@@ -141,8 +141,8 @@ botInfoField: InputField(defaultInputField) {
 	placeholderShift: -50px;
 	duration: 100;
 }
-botInfoFieldPadding: margins(22px, 0px, 22px, 6px);
-botInfoTitlePadding: margins(22px, 13px, 22px, 3px);
+botInfoFieldPadding: margins(24px, 0px, 24px, 8px);
+botInfoTitlePadding: margins(24px, 16px, 24px, 4px);
 botInfoFieldButtonPosition: point(-3px, 1px);
 botInfoFieldButtonSize: 30px;
 botInfoFieldReset: IconButton(defaultIconButton) {
@@ -164,7 +164,7 @@ botInfoLanguageTextSkip: 4px;
 botInfoLanguageTextMaxWidth: 140px;
 botInfoLanguageIcon: icon {{ "settings/language", windowSubTextFg }};
 botInfoLanguageArrow: icon {{ "intro_country_dropdown", windowSubTextFg }};
-botInfoLanguageMenu: PopupMenu(popupMenuWithIcons) {
+botInfoLanguageMenu: PopupMenu(boxOptionsMenu) {
 	maxHeight: 400px;
 }
 botInfoCaptionPadding: margins(22px, 0px, 22px, 10px);

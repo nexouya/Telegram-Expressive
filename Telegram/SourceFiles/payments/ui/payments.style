@@ -12,6 +12,7 @@ using "info/info.style";
 paymentsPanelSize: size(392px, 600px);
 
 paymentsPanelButton: RoundButton(defaultBoxButton) {
+	fullRadius: true;
 	width: -36px;
 	height: 36px;
 	style: TextStyle(defaultTextStyle) {
@@ -19,6 +20,7 @@ paymentsPanelButton: RoundButton(defaultBoxButton) {
 	}
 }
 paymentsPanelSubmit: RoundButton(defaultActiveButton) {
+	fullRadius: true;
 	width: -36px;
 	height: 36px;
 	style: TextStyle(defaultTextStyle) {
@@ -61,6 +63,7 @@ paymentsPricePadding: margins(28px, 6px, 28px, 5px);
 
 paymentsTipSkip: 8px;
 paymentsTipButton: RoundButton(defaultLightButton) {
+	fullRadius: true;
 	textFg: paymentsTipActive;
 	textFgOver: paymentsTipActive;
 	textBgOver: transparent;

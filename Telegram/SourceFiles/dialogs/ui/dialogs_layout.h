@@ -79,6 +79,7 @@ struct PaintContext {
 	bool narrow = false;
 	bool displayUnreadInfo = false;
 	bool insideCommunity = false;
+	bool reordering = false;
 };
 
 extern const char kOptionDialogsMuteIcon[];
@@ -93,6 +94,12 @@ extern const char kOptionDialogsMuteIcon[];
 
 class RowPainter {
 public:
+	static void PaintBackground(
+		QPainter &p,
+		const BasicRow &row,
+		QRect geometry,
+		const PaintContext &context,
+		bool showRipple);
 	static void Paint(
 		QPainter &p,
 		not_null<const Row*> row,

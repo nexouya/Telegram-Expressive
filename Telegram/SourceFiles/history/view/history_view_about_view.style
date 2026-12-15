@@ -7,16 +7,16 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "ui/chat/chat.style";
 
-premiumRequiredWidth: 186px;
+premiumRequiredWidth: 208px;
 premiumRequiredIcon: icon{{ "chat/large_lockedchat", msgServiceFg }};
 directMessagesIcon: icon{{ "chat/large_messages", msgServiceFg }};
-starsPerMessageWidth: 226px;
-chatIntroWidth: 224px;
-chatIntroTitleMargin: margins(11px, 16px, 11px, 4px);
-chatIntroMargin: margins(11px, 0px, 11px, 0px);
-chatIntroStickerPadding: margins(10px, 8px, 10px, 16px);
-newPeerTitleMargin: margins(11px, 16px, 11px, 6px);
-newPeerSubtitleMargin: margins(11px, 0px, 11px, 16px);
+starsPerMessageWidth: 248px;
+chatIntroWidth: 248px;
+chatIntroTitleMargin: margins(16px, 16px, 16px, 4px);
+chatIntroMargin: margins(16px, 0px, 16px, 0px);
+chatIntroStickerPadding: margins(12px, 8px, 12px, 16px);
+newPeerTitleMargin: margins(16px, 16px, 16px, 8px);
+newPeerSubtitleMargin: margins(16px, 0px, 16px, 16px);
 newPeerNonOfficial: IconEmoji {
 	icon: icon{{ "chat/mini_info_alert", windowFg }};
 	padding: margins(0px, 2px, 0px, 0px);
@@ -31,8 +31,8 @@ newPeerUserpicsPadding: margins(0px, 3px, 0px, 0px);
 newPeerWidth: 320px;
 newBotThreadDown: icon {{ "history_down_arrow", msgServiceFg }};
 newBotThreadTopSkip: 24px;
-newThreadAboutMaxWidth: 180px;
+newThreadAboutMaxWidth: 208px;
 newThreadAboutIconSkip: chatIntroTitleMargin.top;
-newThreadAboutIconOuter: 60px;
+newThreadAboutIconOuter: 64px;
 newThreadAboutIcon: icon{{ "chat/new_thread-40x40", windowFgActive }};
 managedBotCodeIcon: icon{{ "chat/code_tags", windowFg }};

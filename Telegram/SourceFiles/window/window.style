@@ -18,18 +18,20 @@ windowBigDefaultWidth: 1024px;
 windowBigDefaultHeight: 768px;
 
 windowTitleMenu: Menu(menuWithIcons) {
-	itemPadding: margins(54px, 8px, 60px, 8px);
+	itemPadding: margins(56px, 12px, 60px, 12px);
 	itemToggleShift: 43px;
 }
 windowTitlePopup: PopupMenu(popupMenuWithIcons) {
 	menu: windowTitleMenu;
+	radius: 16px;
+	scrollPadding: margins(0px, 10px, 0px, 10px);
 }
 
 windowShellMinWidth: 240px;
 windowShellMinHeight: 160px;
 windowShellLoading: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) {
-	size: size(32px, 32px);
-	color: windowSubTextFg;
+	size: size(36px, 36px);
+	color: windowBgActive;
 	thickness: 3px;
 }
 windowShellUnavailableLabel: FlatLabel(defaultFlatLabel) {
@@ -37,7 +39,7 @@ windowShellUnavailableLabel: FlatLabel(defaultFlatLabel) {
 	align: align(top);
 	minWidth: 160px;
 }
-windowShellUnavailablePadding: margins(24px, 24px, 24px, 24px);
+windowShellUnavailablePadding: margins(28px, 28px, 28px, 28px);
 
 columnMinimalWidthLeft: 260px;
 columnMaximalWidthLeft: 540px;
@@ -109,7 +111,7 @@ titleUnreadCounterTop: 6px;
 titleSubWidgetLeft: icon {{ "fade_horizontal", titleBgActive }};
 titleSubWidgetRight: icon {{ "fade_horizontal-flip_horizontal", titleBgActive }};
 titleSubWidgetStyle: TextStyle(defaultTextStyle) {
-	font: font(10px semibold);
+	font: font(11px semibold);
 	linkUnderline: kLinkUnderlineNever;
 }
 
@@ -119,12 +121,12 @@ mainMenuUserpic: UserpicButton(defaultUserpicButton) {
 }
 mainMenuButton: SettingsButton(defaultSettingsButton) {
 	style: semiboldTextStyle;
-	padding: margins(61px, 11px, 20px, 9px);
-	toggleSkip: 19px;
-	iconLeft: 21px;
+	padding: margins(70px, 15px, 26px, 13px);
+	toggleSkip: 26px;
+	iconLeft: 28px;
 }
 mainMenuAddAccountButton: SettingsButton(mainMenuButton) {
-	iconLeft: 23px;
+	iconLeft: 28px;
 }
 
 mainMenuAccountSize: 26px;
@@ -234,37 +236,40 @@ createThemeLink: InputField(defaultInputField) {
 	heightMin: 34px;
 }
 
-windowFiltersWidth: 72px;
+windowFiltersWidth: 80px;
+windowFiltersActiveInset: margins(6px, 3px, 6px, 3px);
+windowFiltersActiveRadius: 20px;
 windowFiltersButton: SideBarButton(defaultSideBarButton) {
-	textTop: 40px;
-	textSkip: 6px;
-	minHeight: 62px;
+	textBgActive: transparent;
+	textTop: 44px;
+	textSkip: 8px;
+	minHeight: 68px;
 	minTextWidth: 48px;
 	style: TextStyle(defaultTextStyle) {
-		font: font(11px semibold);
+		font: font(12px semibold);
 	}
 	badgeStyle: TextStyle(defaultTextStyle) {
 		font: font(12px semibold);
 	}
-	badgeSkip: 4px;
-	badgeHeight: 17px;
+	badgeSkip: 5px;
+	badgeHeight: 18px;
 	badgeStroke: 2px;
-	badgePosition: point(3px, 7px);
-	iconPosition: point(-1px, 6px);
+	badgePosition: point(5px, 6px);
+	iconPosition: point(-1px, 8px);
 }
 windowFiltersButtonTextOnly: SideBarButton(windowFiltersButton) {
-	textTop: 15px;
-	minHeight: 44px;
-	badgePosition: point(15px, 1px);
+	textTop: 17px;
+	minHeight: 50px;
+	badgePosition: point(15px, 3px);
 }
 windowFiltersButtonIconsOnly: SideBarButton(windowFiltersButton) {
 	iconPosition: point(-1px, -1px);
-	minHeight: 54px;
+	minHeight: 58px;
 }
 windowFiltersMainMenu: SideBarButton(windowFiltersButton) {
 	icon: icon {{ "dialogs/dialogs_menu", sideBarIconFg }};
 	iconPosition: point(-1px, -1px);
-	minHeight: 54px;
+	minHeight: 64px;
 }
 windowFiltersMainMenuUnread: icon {
 	{ "dialogs/dialogs_menu_unread", sideBarIconFg },
@@ -352,7 +357,7 @@ maxWidthSharedMediaWindow: 419px;
 
 chatSwitchMargins: margins(16px, 16px, 16px, 16px);
 chatSwitchPadding: margins(12px, 12px, 12px, 12px);
-chatSwitchSize: size(72px, 104px);
+chatSwitchSize: size(80px, 112px);
 chatSwitchUserpic: UserpicButton(defaultUserpicButton) {
 	size: size(56px, 56px);
 	photoSize: 56px;
@@ -365,17 +370,18 @@ chatSwitchUserpicSmall: UserpicButton(defaultUserpicButton) {
 	size: size(24px, 24px);
 	photoSize: 24px;
 }
-chatSwitchUserpicTop: 8px;
+chatSwitchUserpicTop: 10px;
 chatSwitchNameLabel: FlatLabel(defaultFlatLabel) {
 	style: TextStyle(defaultTextStyle) {
-		font: font(11px);
+		font: font(12px semibold);
 	}
 	align: align(top);
 	minWidth: 56px;
 	maxHeight: 36px;
 }
 chatSwitchNameSkip: 6px;
-chatSwitchSelectLine: 3px;
+chatSwitchSelectLine: 2px;
+chatSwitchSelectRadius: 22px;
 
 lockSetupEmailLabelMaxWidth: 256px + 24px + 24px;
 lockSetupEmailTitle: FlatLabel(defaultFlatLabel) {

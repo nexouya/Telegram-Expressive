@@ -7,23 +7,25 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "boxes/boxes.style";
 
-passcodeHeaderFont: font(19px);
+passcodeHeaderFont: font(20px semibold);
+passcodeFieldWidth: 252px;
 passcodeHeaderHeight: 80px;
 passcodeInput: InputField(introPhone) {
-	textMargins: margins(1px, 27px, 1px, 6px);
+	width: passcodeFieldWidth;
+	textMargins: margins(4px, 27px, 42px, 6px);
 }
 passcodeSubmit: RoundButton(introNextButton) {
-	width: 225px;
+	width: passcodeFieldWidth;
 }
 passcodeSubmitSkip: 40px;
 passcodeSystemUnlock: IconButton(defaultIconButton) {
-	width: 32px;
-	height: 36px;
+	width: 40px;
+	height: 40px;
 	icon: icon{{ "menu/passcode_winhello", lightButtonFg }};
 	iconOver: icon{{ "menu/passcode_winhello", lightButtonFg }};
-	iconPosition: point(4px, 4px);
-	rippleAreaSize: 32px;
-	rippleAreaPosition: point(0px, 0px);
+	iconPosition: point(-1px, -1px);
+	rippleAreaSize: 36px;
+	rippleAreaPosition: point(2px, 2px);
 	ripple: RippleAnimation(defaultRippleAnimation) {
 		color: lightButtonBgOver;
 	}

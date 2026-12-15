@@ -35,6 +35,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "settings/sections/settings_main.h"
 #include "settings/sections/settings_premium_common.h"
 #include "settings/settings_builder.h"
+#include "settings/settings_common.h"
 #include "settings/settings_common_session.h"
 #include "ui/controls/swipe_handler.h"
 #include "ui/controls/swipe_handler_data.h"
@@ -1107,7 +1108,7 @@ void SetupSubscriptionOptions(
 		content,
 		radioGroup,
 		SubscriptionOptionsForRows(apiPremium->subscriptionOptions()),
-		st::premiumSubscriptionOption,
+		st::settingsPremiumPlanOption,
 		true);
 
 	Ui::AddSkip(content, st::settingsPremiumOptionsPadding.bottom());
@@ -1409,7 +1410,7 @@ base::weak_qptr<Ui::RpWidget> Premium::createPinnedToTop(
 		};
 		return Ui::CreateChild<Ui::Premium::TopBar>(
 			parent.get(),
-			st::defaultPremiumCover,
+			st::settingsPremiumSectionCover,
 			Ui::Premium::TopBarDescriptor{
 				.clickContextOther = clickContextOther,
 				.title = std::move(title),
@@ -1437,7 +1438,7 @@ base::weak_qptr<Ui::RpWidget> Premium::createPinnedToTop(
 	const auto calculateMaximumHeight = [=] {
 		return (isEmojiStatus || isPremiumGift)
 			? st::settingsPremiumUserHeight + TopTransitionSkip()
-			: st::settingsPremiumTopHeight;
+			: st::settingsPremiumSectionHeight;
 	};
 
 	content->setMaximumHeight(calculateMaximumHeight());
@@ -1924,15 +1925,23 @@ PremiumSummaryRow AddPremiumSummaryRow(
 		rpl::producer<QString> title,
 		rpl::producer<QString> about,
 		bool newBadge) {
-	const auto &stLabel = st::defaultFlatLabel;
+	const auto &stLabel = st::settingsPremiumFeatureTitle;
 	const auto iconSize = st::settingsPremiumIconDouble.size();
-	const auto &titlePadding = st::settingsPremiumRowTitlePadding;
-	const auto &descriptionPadding = st::settingsPremiumRowAboutPadding;
+	const auto &titlePadding = st::settingsPremiumFeatureTitlePadding;
+	const auto &descriptionPadding = st::settingsPremiumFeatureAboutPadding;
 
-	const auto labelAscent = stLabel.style.font->ascent;
-	const auto button = Ui::CreateChild<Ui::SettingsButton>(
-		content.get(),
-		rpl::single(QString()));
+	const auto button = CreateSectionButton(
+		content,
+		rpl::single(QString()),
+		st::settingsPremiumFeatureButton,
+		{}).release();
+	button->show();
+	rpl::duplicate(title) | rpl::on_next([=](const QString &name) {
+		button->setAccessibleName(name);
+	}, button->lifetime());
+	rpl::duplicate(about) | rpl::on_next([=](const QString &text) {
+		button->setAccessibleDescription(text);
+	}, button->lifetime());
 
 	const auto label = content->add(
 		object_ptr<Ui::FlatLabel>(
@@ -1945,7 +1954,7 @@ PremiumSummaryRow AddPremiumSummaryRow(
 		object_ptr<Ui::FlatLabel>(
 			content,
 			std::move(about),
-			st::boxDividerLabel),
+			st::settingsPremiumFeatureAbout),
 		descriptionPadding);
 	description->setAttribute(Qt::WA_TransparentForMouseEvents);
 
@@ -1960,9 +1969,11 @@ PremiumSummaryRow AddPremiumSummaryRow(
 		dummy->resize(s.width(), iconSize.height());
 	}, dummy->lifetime());
 
-	label->geometryValue(
-	) | rpl::on_next([=](const QRect &r) {
-		dummy->moveToLeft(0, r.y() + (r.height() - labelAscent));
+	rpl::combine(
+		button->topValue(),
+		button->heightValue()
+	) | rpl::on_next([=](int top, int height) {
+		dummy->moveToLeft(0, top + (height - iconSize.height()) / 2);
 	}, dummy->lifetime());
 
 	rpl::combine(
@@ -1997,10 +2008,10 @@ PremiumSummaryRow AddPremiumSummaryRow(
 	arrow->setAttribute(Qt::WA_TransparentForMouseEvents);
 	button->sizeValue(
 	) | rpl::on_next([=](const QSize &s) {
-		const auto &point = st::settingsPremiumArrowShift;
 		arrow->moveToRight(
-			-point.x(),
-			point.y() + (s.height() - arrow->height()) / 2);
+			st::settingsPremiumArrowShift.x()
+				+ st::settingsPremiumFeatureArrowInset,
+			(s.height() - arrow->height()) / 2);
 	}, arrow->lifetime());
 
 	return { .button = button, .icon = dummy };
@@ -2010,17 +2021,26 @@ void AddPremiumSummaryIcons(
 		not_null<Ui::VerticalLayout*> content,
 		const std::vector<Ui::AbstractButton*> &iconContainers,
 		const std::vector<const style::icon*> &icons) {
-	const auto &stDefault = st::settingsButton;
+	const auto &stDefault = st::settingsPremiumFeatureButton;
 	const auto iconSize = st::settingsPremiumIconDouble.size();
-	const auto &descriptionPadding = st::settingsPremiumRowAboutPadding;
+	const auto &descriptionPadding = st::settingsPremiumFeatureAboutPadding;
 
 	content->resizeToWidth(content->height());
 
-	Assert(iconContainers.size() > 2);
+	// Promo ordering can hide every feature, e.g. during first load.
+	// An empty list has no first or last badge to colorize.
+	Expects(iconContainers.size() == icons.size());
+	if (iconContainers.empty()) {
+		return;
+	}
 	const auto from = iconContainers.front()->y();
 	const auto to = iconContainers.back()->y() + iconSize.height();
 	auto gradient = QLinearGradient(0, 0, 0, to - from);
-	gradient.setStops(Ui::Premium::FullHeightGradientStops());
+	gradient.setStops({
+		{ 0., st::premiumButtonBg1->c },
+		{ 0.5, st::premiumButtonBg2->c },
+		{ 1., st::premiumButtonBg3->c },
+	});
 	for (auto i = 0; i < int(icons.size()); i++) {
 		const auto &iconContainer = iconContainers[i];
 
@@ -2055,14 +2075,15 @@ void SetupPinnedSubscribeButton(
 		not_null<Ui::GradientButton*> button,
 		not_null<::Main::Session*> session,
 		rpl::producer<> showFinished) {
+	button->setFullRadius(true);
 	std::move(showFinished) | rpl::take(1) | rpl::on_next([=] {
 		button->startGlareAnimation();
 	}, button->lifetime());
 
 	parent->widthValue(
 	) | rpl::on_next([=](int width) {
-		const auto padding = st::settingsPremiumButtonPadding;
-		button->resizeToWidth(width - padding.left() - padding.right());
+		const auto padding = st::settingsPremiumActionPadding;
+		button->resizeToWidth(std::max(1, width - padding.left() - padding.right()));
 	}, button->lifetime());
 
 	rpl::combine(
@@ -2073,7 +2094,7 @@ void SetupPinnedSubscribeButton(
 			int buttonHeight,
 			bool premium,
 			bool premiumPossible) {
-		const auto padding = st::settingsPremiumButtonPadding;
+		const auto padding = st::settingsPremiumActionPadding;
 		const auto finalHeight = !premiumPossible
 			? 0
 			: !premium

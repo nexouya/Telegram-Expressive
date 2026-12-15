@@ -90,10 +90,10 @@ overviewSmallDownload: icon {{ "history_audio_download", historyFileInIconFg }};
 overviewSmallDownloadSelected: icon {{ "history_audio_download", historyFileInIconFgSelected }};
 overviewFileLayout: OverviewFileLayout {
 	maxWidth: 520px;
-	songPadding: margins(17px, 7px, 10px, 6px);
+	songPadding: margins(16px, 8px, 12px, 8px);
 	songThumbSize: 36px;
-	songNameTop: 7px;
-	songStatusTop: 25px;
+	songNameTop: 8px;
+	songStatusTop: 26px;
 	songIconBg: msgFileInBg;
 	songOverBg: msgFileInBgOver;
 	songPause: overviewSongPause;
@@ -123,13 +123,13 @@ overviewFileLayout: OverviewFileLayout {
 
 linksMaxWidth: 520px;
 linksLetterFg: windowFgActive;
-linksLetterFont: font(24px);
-linksMargin: margins(0px, 7px, 0px, 5px);
+linksLetterFont: font(24px semibold);
+linksMargin: margins(0px, 8px, 0px, 8px);
 linksTextFg: windowFg;
 linksTextTop: 6px;
 linksBorder: 1px;
 linksBorderFg: shadowFg;
-linksPhotoSize: 46px;
+linksPhotoSize: 48px;
 linksPhotoPadding: 12px;
 
 overviewLinkIvIcon: IconEmoji {
@@ -137,9 +137,9 @@ overviewLinkIvIcon: IconEmoji {
 	padding: margins(0px, 5px, 2px, 0px);
 }
 
-overviewVideoStatusMargin: 3px;
-overviewVideoStatusPadding: point(6px, 0px);
-overviewVideoStatusRadius: 4px;
+overviewVideoStatusMargin: 4px;
+overviewVideoStatusPadding: point(6px, 2px);
+overviewVideoStatusRadius: 8px;
 overviewVideoPlay: icon {{ "overview_video_play", historyFileThumbIconFg }};
 overviewVideoPlaySelected: icon {{ "overview_video_play", historyFileThumbIconFgSelected }};
 overviewVideoDownload: icon {{ "overview_video_download", historyFileThumbIconFg }};

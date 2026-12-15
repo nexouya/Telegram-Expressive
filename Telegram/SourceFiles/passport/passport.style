@@ -46,6 +46,7 @@ passportPasswordUserpic: UserpicButton(defaultUserpicButton) {
 	photoPosition: point(0px, 0px);
 }
 passportPasswordSubmit: RoundButton(defaultActiveButton) {
+	fullRadius: true;
 	width: 200px;
 	height: 44px;
 	textTop: 12px;

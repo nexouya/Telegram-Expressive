@@ -105,6 +105,7 @@ walletChatCardBottom: 11px;
 walletChatCardCommentSkip: 2px;
 
 walletSendButton: RoundButton(defaultActiveButton) {
+	fullRadius: true;
 	height: 40px;
 	textTop: 11px;
 	fullRadius: true;
@@ -728,6 +729,7 @@ walletReceiveAboutLabel: FlatLabel(walletPhraseTextLabel) {
 }
 walletReceiveAboutMargin: margins(24px, 12px, 24px, 0px);
 walletReceiveBuyButton: RoundButton(defaultLightButton) {
+	fullRadius: true;
 	height: 42px;
 	textTop: 12px;
 	style: semiboldTextStyle;

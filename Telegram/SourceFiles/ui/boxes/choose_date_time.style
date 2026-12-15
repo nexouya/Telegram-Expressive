@@ -18,7 +18,7 @@ defaultCalendarColors: CalendarColors {
 
 	iconButtonRippleColorDisabled: boxBg;
 
-	rippleColor: windowBgOver;
+	rippleColor: lightButtonBgRipple;
 	rippleColorHighlighted: dialogsRippleBgActive;
 	rippleGrayedOutColor: windowBgRipple;
 
@@ -47,12 +47,12 @@ scheduleRepeatDropdownArrow: IconEmoji {
 	icon: icon {{ "arrows_select", windowSubTextFg }};
 	padding: margins(6px, 5px, 0px, 0px);
 }
-scheduleRepeatHeight: 28px;
-scheduleRepeatRadius: 14px;
-scheduleRepeatTextPadding: 12px;
+scheduleRepeatHeight: 36px;
+scheduleRepeatRadius: 18px;
+scheduleRepeatTextPadding: 16px;
 scheduleRepeatLabel: FlatLabel(defaultFlatLabel) {
 	style: TextStyle(defaultTextStyle) {
-		font: font(13px);
+		font: font(13px semibold);
 	}
-	textFg: windowBoldFg;
+	textFg: windowActiveTextFg;
 }

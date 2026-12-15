@@ -36,6 +36,7 @@ public:
 
 protected:
 	void onStateChanged(State was, StateChangeSource source) override;
+	QImage prepareRippleMask() const override;
 	void paintEvent(QPaintEvent *e) override;
 	int resizeGetHeight(int newWidth) override;
 

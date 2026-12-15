@@ -16,27 +16,29 @@ dialogsMenuToggleUnreadMuted: icon {
 	{ "dialogs/dialogs_menu_unread_dot", dialogsMenuIconFg },
 };
 dialogsLock: IconButton {
-	width: 36px;
-	height: 38px;
+	width: dialogsControlSize;
+	height: dialogsControlSize;
 
 	icon: icon {{ "dialogs/dialogs_lock_off", dialogsMenuIconFg }};
 	iconOver: icon {{ "dialogs/dialogs_lock_off", dialogsMenuIconFgOver }};
 	iconPosition: point(-1px, -1px);
 
-	ripple: emptyRippleAnimation;
+	rippleAreaPosition: point(2px, 2px);
+	rippleAreaSize: 40px;
+	ripple: defaultRippleAnimationBgOver;
 }
 dialogsUnlockIcon: icon {{ "dialogs/dialogs_lock_on", dialogsMenuIconFg }};
 dialogsUnlockIconOver: icon {{ "dialogs/dialogs_lock_on", dialogsMenuIconFgOver }};
 dialogsAddStory: IconButton {
-	width: 26px;
-	height: 26px;
+	width: 36px;
+	height: 36px;
 
 	icon: icon {{ "profile/add_story-18x18", dialogsMenuIconFg }};
 	iconOver: icon {{ "profile/add_story-18x18", dialogsMenuIconFgOver }};
 	iconPosition: point(-1px, -1px);
 
 	rippleAreaPosition: point(0px, 0px);
-	rippleAreaSize: 26px;
+	rippleAreaSize: 36px;
 	ripple: defaultRippleAnimation;
 }
 dialogsAddStoryRight: 4px;
@@ -44,7 +46,7 @@ dialogsAddStoryMenuSkip: 4px;
 dialogsSearchForNarrowFilters: IconButton(dialogsMenuToggle) {
 	icon: icon {{ "top_bar_search", menuIconFg }};
 	iconOver: icon {{ "top_bar_search", menuIconFgOver }};
-	iconPosition: point(4px, 4px);
+	iconPosition: point(-1px, -1px);
 }
 dialogsInstallUpdate: icon {{ "install_update", activeButtonFg }};
 dialogsInstallUpdateOver: icon {{ "install_update", activeButtonFgOver }};
@@ -62,8 +64,8 @@ dialogsLoadMoreButton: FlatButton(dialogsUpdateButton) {
 		color: lightButtonBgRipple;
 	}
 
-	height: 36px;
-	textTop: 9px;
+	height: dialogsControlSize;
+	textTop: 13px;
 	font: semiboldFont;
 	overFont: semiboldFont;
 }
@@ -73,8 +75,8 @@ dialogsLoadMoreLoading: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) 
 	thickness: 3px;
 	size: size(12px, 12px);
 }
-dialogsCommunityRequestsBubbleHeight: 44px;
-dialogsCommunityRequestsBubbleIconMargin: 9px;
-dialogsCommunityRequestsBubbleTextSkip: 48px;
-dialogsCommunityRequestsBubbleRightInset: 9px;
-dialogsCommunityRequestsBubbleRadius: 11px;
+dialogsCommunityRequestsBubbleHeight: 48px;
+dialogsCommunityRequestsBubbleIconMargin: 11px;
+dialogsCommunityRequestsBubbleTextSkip: 52px;
+dialogsCommunityRequestsBubbleRightInset: 12px;
+dialogsCommunityRequestsBubbleRadius: 20px;

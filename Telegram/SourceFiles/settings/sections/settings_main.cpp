@@ -77,6 +77,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/popup_menu.h"
 #include "ui/wrap/slide_wrap.h"
 #include "ui/basic_click_handlers.h"
+#include "ui/painter.h"
 #include "ui/power_saving.h"
 #include "ui/rect.h"
 #include "ui/vertical_list.h"
@@ -116,6 +117,7 @@ private:
 	void setupChildGeometry();
 	void initViewers();
 	void updatePhoneText();
+	[[nodiscard]] int textWidth(int newWidth, int left) const;
 	void refreshNameGeometry(int newWidth);
 	void refreshPhoneGeometry(int newWidth);
 	void refreshUsernameGeometry(int newWidth);
@@ -165,9 +167,28 @@ Cover::Cover(
 	Ui::UserpicButton::Role::OpenPhoto,
 	Ui::UserpicButton::Source::PeerPhoto,
 	st::infoProfileCover.photo)
-, _name(this, st::infoProfileCover.name)
-, _phone(this, st::defaultFlatLabel, st::popupMenuWithIcons)
+, _name(this, st::settingsCoverName)
+, _phone(this, st::settingsCoverPhone, st::popupMenuWithIcons)
 , _username(this, st::infoProfileMegagroupCover.status) {
+	paintOn([=](QPainter &p) {
+		const auto panel = rect().marginsRemoved(st::settingsCoverInsets);
+		if (panel.isEmpty()) {
+			return;
+		}
+		auto hq = PainterHighQualityEnabler(p);
+		p.setPen(Qt::NoPen);
+		p.setBrush(st::lightButtonBgOver);
+		p.drawRoundedRect(
+			panel,
+			st::settingsCoverRadius,
+			st::settingsCoverRadius);
+		p.setBrush(st::windowBg);
+		p.drawEllipse(_userpic->geometry().marginsAdded(st::settingsCoverRing));
+		if (_qrButton && !_qrButton->isHidden()) {
+			p.drawEllipse(_qrButton->geometry());
+		}
+	});
+
 	_user->updateFull();
 
 	_name->setSelectable(true);
@@ -299,20 +320,21 @@ void Cover::initViewers() {
 	});
 }
 
+int Cover::textWidth(int newWidth, int left) const {
+	const auto right = st::settingsCoverQrSkip
+		+ st::infoProfileLabeledButtonQr.width
+		+ st::settingsCoverTextGap;
+	return std::max(1, newWidth - left - right);
+}
+
 void Cover::refreshNameGeometry(int newWidth) {
 	const auto nameLeft = st::settingsNameLeft;
 	const auto nameTop = st::settingsNameTop;
-	const auto qrButtonWidth = (_qrButton && !_qrButton->isHidden())
-		? (_qrButton->width() + st::infoProfileCover.rightSkip)
-		: 0;
-	auto nameWidth = newWidth
-		- nameLeft
-		- st::infoProfileCover.rightSkip
-		- qrButtonWidth;
+	auto nameWidth = textWidth(newWidth, nameLeft);
 	if (const auto width = _badge.widget() ? _badge.widget()->width() : 0) {
 		nameWidth -= st::infoVerifiedCheckPosition.x() + width;
 	}
-	_name->resizeToNaturalWidth(nameWidth);
+	_name->resizeToNaturalWidth(std::max(1, nameWidth));
 	_name->moveToLeft(nameLeft, nameTop, newWidth);
 	const auto badgeLeft = nameLeft + _name->width();
 	const auto badgeTop = nameTop;
@@ -333,19 +355,14 @@ void Cover::updatePhoneText() {
 void Cover::refreshPhoneGeometry(int newWidth) {
 	const auto phoneLeft = st::settingsPhoneLeft;
 	const auto phoneTop = st::settingsPhoneTop;
-	const auto phoneWidth = newWidth
-		- phoneLeft
-		- st::infoProfileCover.rightSkip;
-	_phone->resizeToWidth(phoneWidth);
+	_phone->resizeToWidth(textWidth(newWidth, phoneLeft));
 	_phone->moveToLeft(phoneLeft, phoneTop, newWidth);
 }
 
 void Cover::refreshUsernameGeometry(int newWidth) {
 	const auto usernameLeft = st::settingsUsernameLeft;
 	const auto usernameTop = st::settingsUsernameTop;
-	const auto usernameRight = st::infoProfileCover.rightSkip;
-	const auto usernameWidth = newWidth - usernameLeft - usernameRight;
-	_username->resizeToWidth(usernameWidth);
+	_username->resizeToWidth(textWidth(newWidth, usernameLeft));
 	_username->moveToLeft(usernameLeft, usernameTop, newWidth);
 }
 
@@ -354,9 +371,7 @@ void Cover::refreshQrButtonGeometry(int newWidth) {
 		return;
 	}
 	const auto buttonTop = (height() - _qrButton->height()) / 2;
-	const auto buttonRight = st::infoProfileCover.rightSkip;
-	const auto inset = st::infoProfileLabeledButtonQrInset;
-	_qrButton->moveToRight(buttonRight - inset, buttonTop, newWidth);
+	_qrButton->moveToRight(st::settingsCoverQrSkip, buttonTop, newWidth);
 }
 
 void BuildSectionButtons(SectionBuilder &builder) {

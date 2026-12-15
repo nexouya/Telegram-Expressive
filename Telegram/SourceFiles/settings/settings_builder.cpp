@@ -416,7 +416,7 @@ Ui::SettingsButton *SectionBuilder::addButton(ButtonArgs &&args) {
 		&& context->previewControlId() == args.id;
 	auto iconForSearch = IconDescriptor{ args.icon.icon };
 	const auto factory = [&](not_null<Ui::VerticalLayout*> container) {
-		auto button = CreateButtonWithIcon(
+		auto button = CreateSectionButton(
 			args.container ? args.container : container.get(),
 			rpl::duplicate(args.title),
 			st,
@@ -467,7 +467,7 @@ void SectionBuilder::addDivider() {
 		if (ctx.highlights) {
 			ctx.highlights->subsectionTitle.clear();
 		}
-		Ui::AddDivider(ctx.container);
+		Ui::AddSkip(ctx.container, st::settingsSectionGap);
 	}, [](const SearchContext &) {
 	});
 }
@@ -582,9 +582,11 @@ Ui::Checkbox *SectionBuilder::addCheckbox(CheckboxArgs &&args) {
 
 void SectionBuilder::addSubsectionTitle(SubsectionTitleArgs &&args) {
 	v::match(_context, [&](WidgetContext &ctx) {
-		const auto title = AddSubsectionTitle(
+		const auto title = Ui::AddSubsectionTitle(
 			ctx.container,
-			rpl::duplicate(args.title));
+			rpl::duplicate(args.title),
+			st::settingsSectionTitlePadding,
+			&st::settingsSectionTitle);
 		if (!ctx.previewControlId().isEmpty()) {
 			ctx.highlights->subsectionTitle = title->accessibilityName();
 		}

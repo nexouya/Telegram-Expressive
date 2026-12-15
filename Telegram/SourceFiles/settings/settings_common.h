@@ -285,6 +285,13 @@ void AddButtonIcon(
 	not_null<Ui::AbstractButton*> button,
 	const style::SettingsButton &st,
 	IconDescriptor &&descriptor);
+void PaintSectionRow(QPainter &p, QSize size, bool over);
+[[nodiscard]] QImage SectionRowRippleMask(QSize size);
+[[nodiscard]] object_ptr<Button> CreateSectionButton(
+	not_null<QWidget*> parent,
+	rpl::producer<QString> text,
+	const style::SettingsButton &st,
+	IconDescriptor &&descriptor);
 object_ptr<Button> CreateButtonWithIcon(
 	not_null<QWidget*> parent,
 	rpl::producer<QString> text,

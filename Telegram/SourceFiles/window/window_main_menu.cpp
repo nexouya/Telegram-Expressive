@@ -50,6 +50,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/snowflakes.h"
 #include "ui/effects/toggle_arrow.h"
 #include "ui/text/text_options.h"
+#include "ui/widgets/buttons.h"
 #include "ui/widgets/menu/menu_add_action_callback_factory.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/scroll_area.h"
@@ -115,6 +116,34 @@ constexpr auto kPlayStatusLimit = 2;
 			? tr::lng_menu_change_status
 			: tr::lng_menu_set_status)(makeLink);
 	}) | rpl::flatten_latest();
+}
+
+[[nodiscard]] object_ptr<Ui::SettingsButton> CreateDrawerAction(
+		not_null<QWidget*> parent,
+		rpl::producer<QString> text,
+		Settings::IconDescriptor &&descriptor) {
+	auto result = Settings::CreateButtonWithIcon(
+		parent,
+		std::move(text),
+		st::mainMenuActionButton,
+		std::move(descriptor));
+	const auto button = result.data();
+	// Only the hover background is transparent. The native button still
+	// handles text, toggles, the press ripple and the full input region.
+	button->paintOn([=](QPainter &p) {
+		if (!button->isOver() && !button->isDown()) {
+			return;
+		}
+		auto hq = PainterHighQualityEnabler(p);
+		p.fillRect(button->rect(), st::mainMenuBg);
+		p.setPen(Qt::NoPen);
+		p.setBrush(st::windowBgOver);
+		p.drawRoundedRect(
+			button->rect().marginsRemoved(st::mainMenuActionInset),
+			st::mainMenuActionRadius,
+			st::mainMenuActionRadius);
+	});
+	return result;
 }
 
 } // namespace
@@ -196,15 +225,19 @@ MainMenu::ToggleAccountsButton::ToggleAccountsButton(
 void MainMenu::ToggleAccountsButton::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
 
+	const auto center = QPoint(width(), height()) - st::mainMenuTogglePosition;
 	const auto path = Ui::ToggleUpDownArrowPath(
-		0. + width() - st::mainMenuTogglePosition.x(),
-		0. + height() - st::mainMenuTogglePosition.y(),
+		center.x(),
+		center.y(),
 		st::mainMenuToggleSize,
 		st::mainMenuToggleFourStrokes,
 		_toggledAnimation.value(_toggled ? 1. : 0.));
 
 	auto hq = PainterHighQualityEnabler(p);
-	p.fillPath(path, st::windowSubTextFg);
+	p.setPen(Qt::NoPen);
+	p.setBrush(st::mainMenuBg);
+	p.drawEllipse(center, st::mainMenuToggleRadius, st::mainMenuToggleRadius);
+	p.fillPath(path, st::windowBoldFg);
 
 	paintUnreadBadge(p);
 }
@@ -518,11 +551,10 @@ void MainMenu::setupArchive() {
 	const auto inner = wrap->entity();
 	wrap->toggle(checkArchive(), anim::type::instant);
 
-	const auto button = AddButtonWithIcon(
+	const auto button = inner->add(CreateDrawerAction(
 		inner,
 		tr::lng_archived_name(),
-		st::mainMenuButton,
-		{ &st::menuIconArchiveOpen });
+		{ &st::menuIconArchiveOpen }));
 	inner->add(
 		object_ptr<Ui::PlainShadow>(inner),
 		{ 0, st::mainMenuSkip, 0, st::mainMenuSkip });
@@ -657,11 +689,10 @@ void MainMenu::setupMenu() {
 	const auto addAction = [&](
 			rpl::producer<QString> text,
 			IconDescriptor &&descriptor) {
-		return AddButtonWithIcon(
+		return _menu->add(CreateDrawerAction(
 			_menu,
 			std::move(text),
-			st::mainMenuButton,
-			std::move(descriptor));
+			std::move(descriptor)));
 	};
 	const auto addBadgedAction = [&](
 			rpl::producer<QString> text,
@@ -672,15 +703,14 @@ void MainMenu::setupMenu() {
 		const auto result = _menu->add(
 			object_ptr<Ui::SlideWrap<Ui::SettingsButton>>(
 				_menu,
-				CreateButtonWithIcon(
+				CreateDrawerAction(
 					_menu,
 					rpl::duplicate(text),
-					st::mainMenuButton,
 					std::move(descriptor))));
 		Ui::NewBadge::AddAfterButtonText(
 			result->entity(),
 			std::move(text),
-			st::mainMenuButton,
+			st::mainMenuActionButton,
 			firstPublicReleaseDateWithBadge,
 			badgeExtraDays);
 		result->toggleOn(std::move(shown));
@@ -689,10 +719,9 @@ void MainMenu::setupMenu() {
 	};
 	if (!_controller->session().supportMode()) {
 		_menu->add(
-			CreateButtonWithIcon(
+			CreateDrawerAction(
 				_menu,
 				tr::lng_menu_my_profile(),
-				st::mainMenuButton,
 				{ &st::menuIconProfile })
 		)->setClickedCallback([=] {
 			controller->showSection(
@@ -865,7 +894,9 @@ void MainMenu::updateControlsGeometry() {
 		st::mainMenuUserpicLeft,
 		st::mainMenuUserpicTop);
 	if (_resetScaleButton) {
-		_resetScaleButton->moveToRight(0, 0);
+		_resetScaleButton->moveToRight(
+			st::mainMenuCoverInset.right(),
+			st::mainMenuCoverInset.top());
 	}
 	_setEmojiStatus->moveToLeft(
 		st::mainMenuCoverStatusLeft,
@@ -951,6 +982,25 @@ void MainMenu::paintEvent(QPaintEvent *e) {
 }
 
 void MainMenu::drawName(QPainter &p) {
+	{
+		const auto cover = QRect(0, 0, width(), st::mainMenuCoverHeight)
+			.marginsRemoved(st::mainMenuCoverInset);
+		const auto radius = st::mainMenuCoverRadius;
+		const auto halo = st::mainMenuUserpicHalo;
+		auto hq = PainterHighQualityEnabler(p);
+		p.save();
+		p.setPen(Qt::NoPen);
+		p.setBrush(st::windowBgOver);
+		p.drawRoundedRect(cover, radius, radius);
+		p.setOpacity(0.08);
+		p.setBrush(st::windowBgActive);
+		p.drawRoundedRect(cover, radius, radius);
+		p.setOpacity(0.18);
+		p.drawEllipse(_userpicButton->geometry().adjusted(
+			-halo, -halo, halo, halo));
+		p.restore();
+	}
+
 	const auto widthText = width()
 		- st::mainMenuCoverNameLeft
 		- _toggleAccounts->rightSkip();

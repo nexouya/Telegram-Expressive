@@ -17,11 +17,11 @@ connectionUserInputField: InputField(defaultInputField) {
 }
 connectionPasswordInputField: InputField(defaultInputField) {
 }
-proxyUsePadding: margins(22px, 6px, 22px, 5px);
-proxyTryIPv6Padding: margins(22px, 8px, 22px, 5px);
-proxyRowPadding: margins(22px, 8px, 8px, 8px);
+proxyUsePadding: margins(24px, 12px, 24px, 8px);
+proxyTryIPv6Padding: margins(24px, 8px, 24px, 12px);
+proxyRowPadding: margins(24px, 12px, 8px, 12px);
 proxyRowIconSkip: 32px;
-proxyRowSkip: 2px;
+proxyRowSkip: 4px;
 proxyRowSelectingSkipRight: 22px;
 proxyRowCheck: RoundCheckbox(defaultPeerListCheck) {
 	border: overviewCheckBgActive;
@@ -45,7 +45,7 @@ proxyEditTitle: FlatLabel(defaultFlatLabel) {
 	textFg: boxTitleFg;
 }
 proxyEditTitlePadding: margins(22px, 16px, 22px, 0px);
-proxyEditTypePadding: margins(22px, 4px, 22px, 8px);
+proxyEditTypePadding: margins(24px, 8px, 24px, 12px);
 proxyEditInputPadding: margins(22px, 0px, 22px, 0px);
 proxyEditSkip: 16px;
 proxyEmptyListLabel: FlatLabel(defaultFlatLabel) {
@@ -85,8 +85,8 @@ proxyApplyBoxSponsorLabel: FlatLabel(defaultFlatLabel) {
 }
 proxyApplyBoxSponsorMargin: margins(13px, 8px, 13px, 8px);
 proxyApplyBox: Box(defaultBox) {
-	buttonPadding: margins(22px, 11px, 22px, 22px);
-	buttonHeight: 38px;
+	buttonPadding: margins(24px, 12px, 24px, 20px);
+	buttonHeight: boxActionHeight;
 	buttonWide: true;
 	button: proxyApplyBoxButton;
 	shadowIgnoreTopSkip: true;

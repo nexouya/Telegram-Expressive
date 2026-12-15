@@ -8,22 +8,22 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 using "boxes/boxes.style";
 using "ui/widgets/peer_picker_cell.style";
 
-shareRowsTop: 12px;
-shareRowHeight: 108px;
-sharePhotoTop: 6px;
+shareRowsTop: 16px;
+shareRowHeight: 116px;
+sharePhotoTop: 8px;
 shareBoxList: PeerList(defaultPeerList) {
 	bg: boxBg;
 	item: shareBoxListItem;
 }
-shareNameTop: 6px;
+shareNameTop: 8px;
 shareColumnSkip: 6px;
 shareActivateDuration: 150;
 shareScrollDuration: 300;
 shareComment: InputField(defaultInputField) {
 	style: defaultTextStyle;
-	textMargins: margins(8px, 8px, 8px, 6px);
-	heightMin: 36px;
-	heightMax: 72px;
+	textMargins: margins(12px, 12px, 12px, 10px);
+	heightMin: 44px;
+	heightMax: 88px;
 	placeholderFg: placeholderFg;
 	placeholderFgActive: placeholderFgActive;
 	placeholderFgError: placeholderFgActive;
@@ -33,7 +33,7 @@ shareComment: InputField(defaultInputField) {
 	border: 0px;
 	borderActive: 0px;
 }
-shareCommentPadding: margins(5px, 5px, 5px, 5px);
+shareCommentPadding: margins(8px, 4px, 8px, 8px);
 
 shareStoryRepostIconSize: 34px;
 
@@ -51,4 +51,4 @@ sharePickerCell: PeerPickerCell {
 }
 shareCommunityColumnWidth: 72px;
 shareCommunityListRowHeight: 60px;
-shareCommunityGridRowHeight: 100px;
+shareCommunityGridRowHeight: 112px;

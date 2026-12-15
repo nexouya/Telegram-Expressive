@@ -17,10 +17,10 @@ botPreviewText: FlatLabel(collectionEmptyText) {
 botPreviewButton: RoundButton(collectionEmptyButton) {
 	fullRadius: true;
 }
-botPreviewEmptyMargin: margins(24px, 56px, 24px, 8px);
-botPreviewTextMargin: margins(24px, 0px, 24px, 8px);
-botPreviewFooterMargin: margins(24px, 16px, 24px, 8px);
-botPreviewButtonMargin: margins(24px, 8px, 24px, 16px);
+botPreviewEmptyMargin: margins(24px, 48px, 24px, 12px);
+botPreviewTextMargin: margins(24px, 0px, 24px, 12px);
+botPreviewFooterMargin: margins(24px, 16px, 24px, 12px);
+botPreviewButtonMargin: margins(24px, 8px, 24px, 20px);
 botPreviewUploading: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) {
 	size: size(26px, 26px);
 	thickness: 2px;

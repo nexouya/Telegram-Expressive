@@ -11,18 +11,18 @@ using "ui/widgets/widgets.style";
 using "ui/menu_icons.style";
 using "chat_helpers/chat_helpers.style"; // GroupCallUserpics
 
-msgMaxWidth: 430px;
+msgMaxWidth: 480px;
 msgFont: font(fsize);
 msgNameFont: semiboldFont;
 msgNameStyle: semiboldTextStyle;
 msgServiceFont: semiboldFont;
 msgServiceNameFont: semiboldFont;
 msgServicePhotoWidth: 100px;
-msgDateFont: font(13px);
+msgDateFont: font(12px);
 msgMinWidth: 160px;
-msgPhotoSize: 33px;
-msgPhotoSkip: 40px;
-msgPadding: margins(11px, 8px, 11px, 8px);
+msgPhotoSize: 36px;
+msgPhotoSkip: 44px;
+msgPadding: margins(14px, 11px, 14px, 11px);
 msgTagBadgePadding: margins(5px, -1px, 5px, 0px);
 msgTagBadgeBoostSkip: 2px;
 
@@ -30,11 +30,11 @@ tagInfoIcon: icon {{ "chat/large_user_tag-48x48", windowFgActive }};
 tagInfoIconPadding: margins(8px, 8px, 8px, 8px);
 tagInfoPreviewHeight: 80px;
 tagInfoPreviewGap: 8px;
-tagInfoPreviewBubbleRadius: 8px;
+tagInfoPreviewBubbleRadius: 12px;
 tagInfoPreviewLineHeight: 6px;
 tagInfoPreviewLineSpacing: 4px;
 tagInfoPreviewBubblePadding: margins(10px, 8px, 10px, 8px);
-tagInfoPreviewRadius: 8px;
+tagInfoPreviewRadius: 16px;
 tagInfoPreviewBubbleRightMargin: 10px;
 tagInfoPreviewFadeWidth: 24px;
 tagInfoPreviewBadgeTop: 6px;
@@ -49,7 +49,7 @@ tagInfoAdminsOnlyLabel: FlatLabel(defaultFlatLabel) {
 	}
 }
 
-msgMargin: margins(16px, 6px, 56px, 2px);
+msgMargin: margins(16px, 8px, 56px, 3px);
 msgMarginTopAttached: 0px;
 msgShadow: 2px;
 msgSelectionOffset: 30px;
@@ -70,7 +70,7 @@ historyEditCoverRadial: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) 
 	thickness: 2px;
 	size: size(16px, 16px);
 }
-historyReplyPadding: margins(11px, 2px, 6px, 2px);
+historyReplyPadding: margins(12px, 4px, 8px, 4px);
 historyReplyUser: IconEmoji {
 	icon: icon {{ "chat/reply_type_user", windowFg }};
 	padding: margins(0px, 4px, 4px, 0px);
@@ -88,11 +88,11 @@ historyReplyForward: IconEmoji {
 	padding: margins(0px, 2px, 2px, 0px);
 }
 
-msgReplyPadding: margins(6px, 6px, 11px, 6px);
+msgReplyPadding: margins(8px, 8px, 12px, 8px);
 msgReplyBarPos: point(1px, 0px);
-msgReplyBarSize: size(2px, 36px);
-msgReplyBarSkip: 10px;
-msgServicePadding: margins(12px, 3px, 12px, 4px);
+msgReplyBarSize: size(3px, 36px);
+msgReplyBarSkip: 12px;
+msgServicePadding: margins(14px, 5px, 14px, 5px);
 msgServiceMargin: margins(10px, 10px, 10px, 2px);
 monoforumBarUserpicSkip: 2px;
 
@@ -105,7 +105,7 @@ msgDateImgPadding: point(8px, 2px);
 messageQuoteStyle: historyQuoteStyle;
 messageTextStyle: historyTextStyle;
 historyPagePreview: QuoteStyle(messageQuoteStyle) {
-	padding: margins(10px, 5px, 7px, 7px);
+	padding: margins(12px, 8px, 10px, 8px);
 }
 msgDateTextStyle: defaultTextStyle;
 serviceTextStyle: TextStyle(defaultTextStyle) {
@@ -152,8 +152,8 @@ fwdTextStyle: TextStyle(semiboldTextStyle) {
 	linkUnderline: kLinkUnderlineNever;
 }
 
-mediaCaptionSkip: 5px;
-mediaInBubbleSkip: 5px;
+mediaCaptionSkip: 8px;
+mediaInBubbleSkip: 8px;
 mediaUnreadSize: 7px;
 mediaUnreadSkip: 5px;
 mediaUnreadTop: 6px;
@@ -166,7 +166,7 @@ mediaInPaletteSelected: TextPalette(defaultTextPalette) {
 }
 
 minPhotoSize: 100px;
-maxMediaSize: 430px;
+maxMediaSize: msgMaxWidth;
 maxStickerSize: 224px;
 maxAnimatedEmojiSize: 112px;
 maxGifSize: 320px;
@@ -202,7 +202,7 @@ historyScroll: ScrollArea(defaultScrollArea) {
 
 historyResizeWidth: 6px;
 
-historyPaddingBottom: 8px;
+historyPaddingBottom: 12px;
 
 historyPremiumToast: Toast(defaultToast) {
 	minWidth: msgMinWidth;
@@ -253,8 +253,9 @@ historyBotMenuIconSize: 18px;
 historyBotMenuIconWidth: 36px;
 historyBotMenuButton: RoundButton(defaultActiveButton) {
 	width: -24px;
-	height: 30px;
-	textTop: 6px;
+	height: 40px;
+	textTop: 11px;
+	fullRadius: true;
 }
 
 topicButtonSkip: 3px;
@@ -279,10 +280,10 @@ msgBotKbPaymentIcon: icon {{ "inline_button_card", msgBotKbIconFg }};
 msgBotKbWebviewIcon: icon {{ "inline_button_web", msgBotKbIconFg }};
 msgBotKbCopyIcon: icon {{ "inline_button_copy", msgBotKbIconFg }};
 msgBotKbButton: BotKeyboardButton {
-	margin: 2px;
+	margin: 4px;
 	padding: 10px;
-	height: 36px;
-	textTop: 8px;
+	height: 40px;
+	textTop: 10px;
 	ripple: defaultRippleAnimation;
 }
 
@@ -292,10 +293,10 @@ botKbStyle: TextStyle(defaultTextStyle) {
 	font: font(15px semibold);
 }
 botKbButton: BotKeyboardButton {
-	margin: 10px;
+	margin: 8px;
 	padding: 10px;
-	height: 38px;
-	textTop: 9px;
+	height: 44px;
+	textTop: 12px;
 	ripple: RippleAnimation(defaultRippleAnimation) {
 		color: botKbDownBg;
 	}
@@ -323,8 +324,8 @@ historyInfoToast: Toast(defaultToast) {
 }
 historyInfoToastIcon: icon {{ "toast/info", toastFg }};
 
-bubbleRadiusSmall: roundRadiusLarge;
-bubbleRadiusLarge: 16px;
+bubbleRadiusSmall: 8px;
+bubbleRadiusLarge: 18px;
 
 historyPhotoLeft: 14px;
 historyPhotoBubbleMinWidth: 200px;
@@ -350,7 +351,7 @@ historyStatusFg: windowSubTextFg;
 historyStatusFgActive: windowActiveTextFg;
 historyStatusFgTyping: historyStatusFgActive;
 
-historyUnreadBarHeight: 32px;
+historyUnreadBarHeight: 36px;
 historyUnreadBarMargin: 8px;
 historyUnreadBarFont: semiboldFont;
 
@@ -376,8 +377,8 @@ HistoryFileLayout {
 	thumbSkip: pixels;
 }
 
-msgFileThumbRadiusSmall: 4px;
-msgFileThumbRadiusLarge: 12px;
+msgFileThumbRadiusSmall: 6px;
+msgFileThumbRadiusLarge: 16px;
 msgFileLayout: HistoryFileLayout {
 	padding: margins(12px, 8px, 10px, 8px);
 	nameTop: 12px;
@@ -440,7 +441,7 @@ msgVoicePlaybackMajorBlobMaxRadius: 29px;
 
 historyTranscribeSkip: 10px;
 historyTranscribeSize: size(28px, 22px);
-historyTranscribeRadius: 4px;
+historyTranscribeRadius: 8px;
 historyTranscribeLoadingSize: 24px;
 historyTranscribeLockPos: point(17px, 9px);
 historyTranscribeLockOverlayPos: point(19px, 11px);
@@ -467,8 +468,8 @@ historyVideoMessageSeekShadowOpacity: 0.16;
 historyAdminLogEmptyWidth: 260px;
 historyAdminLogEmptyPadding: margins(10px, 12px, 10px, 12px);
 historyAdminLogCancelSearch: CrossButton {
-	width: 40px;
-	height: 54px;
+	width: 44px;
+	height: 64px;
 
 	cross: CrossAnimation {
 		size: 32px;
@@ -478,13 +479,13 @@ historyAdminLogCancelSearch: CrossButton {
 	}
 	crossFg: menuIconFg;
 	crossFgOver: menuIconFgOver;
-	crossPosition: point(6px, 11px);
+	crossPosition: point(6px, 16px);
 
 	duration: 150;
 	loadingPeriod: 1000;
 	ripple: defaultRippleAnimationBgOver;
 }
-historyAdminLogSearchTop: 11px;
+historyAdminLogSearchTop: 16px;
 historyAdminLogSearchSlideDuration: 150;
 historyAdminLogTopBarLeft: 17px;
 historyAdminLogTopBarUserpicSkip: 35px;
@@ -548,18 +549,18 @@ historyViewButtonMargins: margins(10px, 5px, 10px, 10px);
 historyViewButtonTextStyle: semiboldTextStyle;
 
 historyPageButtonLine: 1px;
-historyPageButtonHeight: 36px;
-historyPageButtonPadding: margins(13px, 8px, 13px, 8px);
+historyPageButtonHeight: 40px;
+historyPageButtonPadding: margins(14px, 10px, 14px, 10px);
 
 historyPageEnlargeSize: 36px;
 historyPageEnlargeSkip: 4px;
-historyPageEnlargeRadius: 8px;
+historyPageEnlargeRadius: 12px;
 historyPageEnlargeRippleOpacity: 0.3;
 
-historyCommentsButtonHeight: 40px;
-historyCommentsSkipLeft: 9px;
-historyCommentsSkipText: 10px;
-historyCommentsSkipRight: 8px;
+historyCommentsButtonHeight: 44px;
+historyCommentsSkipLeft: 12px;
+historyCommentsSkipText: 12px;
+historyCommentsSkipRight: 12px;
 historyCommentsUserpics: GroupCallUserpics {
 	size: 25px;
 	shift: 6px;
@@ -675,21 +676,21 @@ reactionsTabs: MultiSelect(defaultMultiSelect) {
 }
 reactionsTabIconSkip: 3px;
 
-reactionInlinePadding: margins(5px, 2px, 7px, 2px);
+reactionInlinePadding: margins(6px, 4px, 8px, 4px);
 reactionInlineSize: 18px;
 reactionInlineImage: 32px;
 reactionInlineSkip: 3px;
 reactionInlineTagSkip: 6px;
-reactionInlineTagLeftRadius: 6px;
+reactionInlineTagLeftRadius: 10px;
 reactionInlineTagRightRadius: 3px;
 reactionInlineTagArrow: 5px;
 reactionInlineTagDot: 5px;
 reactionInlineTagDotSkip: 2px;
 reactionInlineEmptySkip: 2px;
 reactionInlineTagFont: font(12px);
-reactionInlineTagNamePosition: point(26px, 2px);
-reactionInlineTagPromoPosition: point(20px, 2px);
-reactionInlineBetween: 4px;
+reactionInlineTagNamePosition: point(27px, 4px);
+reactionInlineTagPromoPosition: point(21px, 4px);
+reactionInlineBetween: 6px;
 reactionInlineInBubbleLeft: -3px;
 reactionInlineUserpicsPadding: margins(1px, 1px, 1px, 1px);
 reactionInlineUserpics: GroupCallUserpics {
@@ -799,19 +800,19 @@ historyTranslateLabel: FlatLabel(defaultFlatLabel) {
 	minWidth: 80px;
 }
 historyTranslateIcon: icon{{ "menu/translate", windowActiveTextFg }};
-historyTranslateBarHeight: 36px;
+historyTranslateBarHeight: 44px;
 historyTranslateSettings: IconButton(defaultIconButton) {
-	width: 46px;
-	height: 36px;
+	width: 48px;
+	height: historyTranslateBarHeight;
 	icon: icon{{ "menu/customize", windowActiveTextFg }};
 	iconOver: icon{{ "menu/customize", windowActiveTextFg }};
-	rippleAreaPosition: point(6px, 2px);
-	rippleAreaSize: 32px;
+	rippleAreaPosition: point(4px, 2px);
+	rippleAreaSize: 40px;
 	ripple: RippleAnimation(defaultRippleAnimation) {
 		color: lightButtonBgOver;
 	}
 }
-historyTranslateMenuPosition: point(-6px, 30px);
+historyTranslateMenuPosition: point(-8px, 38px);
 historyTranslateCocoonLabel: FlatLabel(historyHasCustomEmoji) {
 	style: TextStyle(defaultTextStyle) {
 		font: font(12px);
@@ -992,15 +993,15 @@ previewMenu: PopupMenu(defaultPopupMenu) {
 	radius: boxRadius;
 }
 previewTop: PeerListItem(defaultPeerListItem) {
-	height: 52px;
-	photoPosition: point(10px, 6px);
-	namePosition: point(60px, 9px);
-	statusPosition: point(60px, 27px);
+	height: 64px;
+	photoPosition: point(12px, 12px);
+	namePosition: point(64px, 12px);
+	statusPosition: point(64px, 34px);
 	photoSize: 40px;
 }
 previewMarkRead: FlatButton(historyComposeButton) {
-	height: 39px;
-	textTop: 10px;
+	height: 44px;
+	textTop: 13px;
 }
 previewName: FlatLabel(defaultFlatLabel) {
 	style: semiboldTextStyle;
@@ -1154,7 +1155,7 @@ swipeBackSize: 150px;
 
 chatTabsToggle: IconButton(defaultIconButton) {
 	width: 64px;
-	height: 36px;
+	height: dialogsControlSize;
 	icon: icon {{ "top_bar_profile-flip_horizontal", menuIconFg }};
 	iconOver: icon {{ "top_bar_profile-flip_horizontal", menuIconFgOver }};
 	ripple: emptyRippleAnimation;
@@ -1170,15 +1171,15 @@ chatTabsScroll: ScrollArea(defaultScrollArea) {
 }
 chatTabsSlider: SettingsSlider(defaultSettingsSlider) {
 	padding: 0px;
-	height: 36px;
-	barTop: 33px;
+	height: dialogsControlSize;
+	barTop: 40px;
 	barSkip: 0px;
-	barStroke: 6px;
-	barRadius: 2px;
+	barStroke: 8px;
+	barRadius: 4px;
 	barFg: transparent;
 	barSnapToLabel: true;
 	strictSkip: 18px;
-	labelTop: 9px;
+	labelTop: 12px;
 	labelStyle: semiboldTextStyle;
 	labelFg: windowSubTextFg;
 	labelFgActive: lightButtonFg;

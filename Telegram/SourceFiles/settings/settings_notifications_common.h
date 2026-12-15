@@ -68,7 +68,7 @@ private:
 	QRect getScreenRect() const;
 	QRect getScreenRect(int width) const;
 	int getContentLeft() const;
-	void prepareNotificationSampleSmall();
+	[[nodiscard]] QPixmap prepareNotificationSampleSmall(bool selected);
 	void prepareNotificationSampleLarge();
 	void prepareNotificationSampleUserpic();
 
@@ -76,6 +76,7 @@ private:
 
 	QPixmap _notificationSampleUserpic;
 	QPixmap _notificationSampleSmall;
+	QPixmap _notificationSampleSelected;
 	QPixmap _notificationSampleLarge;
 	ScreenCorner _chosenCorner;
 	std::vector<Ui::Animations::Simple> _sampleOpacities;

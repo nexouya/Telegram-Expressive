@@ -1,0 +1,74 @@
+name: Windows x64
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: expressive-windows-x64
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/expressive'
+    runs-on: windows-2025
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CARGO_INCREMENTAL: '0'
+      GIT_AUTHOR_NAME: Nexouya
+      GIT_AUTHOR_EMAIL: 309708294+nexouya@users.noreply.github.com
+      GIT_COMMITTER_NAME: Nexouya
+      GIT_COMMITTER_EMAIL: 309708294+nexouya@users.noreply.github.com
+    steps:
+      - name: Configure Git on the disposable runner
+        run: git config --global core.autocrlf false
+      - name: Check out the exact Windows build revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          submodules: recursive
+          persist-credentials: false
+      - name: Apply the pinned toolkit patch
+        run: |
+          $root = Join-Path $env:GITHUB_WORKSPACE 'source'
+          $lib = Join-Path $root 'Telegram/lib_ui'
+          $patch = Join-Path $root 'packaging/expressive/lib-ui.patch'
+          if ((git -C $lib rev-parse HEAD).Trim() -ne '947266b0ffbc8624c20eac787cf7095fe4927530') { throw 'Unexpected lib_ui revision' }
+          git -C $lib apply --check --whitespace=error-all $patch
+          if ($LASTEXITCODE -ne 0) { throw 'Toolkit patch check failed' }
+          git -C $lib apply --whitespace=error-all $patch
+          if ($LASTEXITCODE -ne 0) { throw 'Toolkit patch failed' }
+      - name: Reserve disk space and initialize upstream dependency directories
+        run: |
+          # These are unused preinstalled SDKs on this GitHub-hosted, disposable runner.
+          foreach ($dir in @('C:\Android\android-sdk','C:\ghcup','C:\cabal','C:\vcpkg','C:\ProgramData\DockerDesktop')) {
+            if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue }
+          }
+          New-Item -ItemType Directory -Force (Join-Path $env:GITHUB_WORKSPACE 'Libraries'),(Join-Path $env:GITHUB_WORKSPACE 'ThirdParty') | Out-Null
+          Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free
+      - name: Build native Telegram Desktop for Windows x64
+        working-directory: source
+        shell: cmd
+        run: call packaging\expressive\build-windows-x64.cmd
+      - name: Verify executable architecture, collect checksums and stage output
+        working-directory: source
+        run: ./packaging/expressive/package-windows.ps1
+      - name: Upload Windows binaries for this run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Telegram-Expressive-Windows-x64
+          path: source/windows-x64-artifact/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Launch the exact Windows x64 executable in a fresh blocked-network profile
+        working-directory: source
+        run: ./packaging/expressive/smoke-windows.ps1
+      - name: Upload startup test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Windows-x64-startup-evidence
+          path: source/windows-x64-startup/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -17,3 +17,6 @@ Telegram/Resources/zxcvbn/*.txt text eol=lf
 
 # Raw float tables, such as the 3D diamond model data
 *.bin binary
+
+# Unified diff context keeps its leading marker, including on blank lines.
+packaging/expressive/*.patch -whitespace

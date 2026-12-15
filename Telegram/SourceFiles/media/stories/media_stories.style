@@ -33,6 +33,9 @@ storiesDiscardPromptText: FlatLabel(boxLabel) {
 	textFg: mediaviewMenuFg;
 }
 storiesDiscardPromptButton: RoundButton(defaultLightButton) {
+	radius: 16px;
+	textFg: groupCallActiveFg;
+	textFgOver: groupCallActiveFg;
 	textBg: mediaviewMenuBg;
 	textBgOver: mediaviewMenuBgOver;
 	ripple: RippleAnimation(defaultRippleAnimation) {
@@ -40,6 +43,9 @@ storiesDiscardPromptButton: RoundButton(defaultLightButton) {
 	}
 }
 storiesDiscardPromptAttention: RoundButton(attentionBoxButton) {
+	radius: 16px;
+	textFg: groupCallMemberMutedIcon;
+	textFgOver: groupCallMemberMutedIcon;
 	textBg: mediaviewMenuBg;
 	textBgOver: mediaviewMenuBgOver;
 	ripple: RippleAnimation(defaultRippleAnimation) {
@@ -54,6 +60,7 @@ storiesStealthStyleDefault: StealthBoxStyle {
 		buttonHeight: 42px;
 		button: RoundButton(defaultActiveButton) {
 			height: 42px;
+			radius: 20px;
 			textTop: 12px;
 			style: semiboldTextStyle;
 		}
@@ -71,7 +78,7 @@ storiesStealthStyleDefault: StealthBoxStyle {
 		minWidth: 20px;
 		maxHeight: 20px;
 	}
-	lockIcon: icon {{ "dialogs/dialogs_lock_on", windowFgActive }};
+	lockIcon: icon {{ "dialogs/dialogs_lock_on", activeButtonFg }};
 	boxClose: IconButton(defaultIconButton) {
 		width: boxTitleHeight;
 		height: boxTitleHeight;

@@ -93,6 +93,7 @@ mediaPlayerName: FlatLabel(defaultFlatLabel) {
 	maxHeight: 20px;
 }
 mediaPlayerTime: LabelSimple(defaultLabelSimple) {
+	font: font(12px semibold);
 	textFg: windowSubTextFg;
 }
 
@@ -143,16 +144,16 @@ mediaPlayerPlayIcon: MediaPlayerPlayIcon {
 
 	playPosition: point(7px, 4px);
 	playSize: size(12px, 16px);
-	playRadius: 1.5;
+	playRadius: 2.;
 
 	pausePosition: point(7px, 6px);
 	pauseSize: size(10px, 12px);
 	pauseBarWidth: 4px;
-	pauseRadius: 1.;
+	pauseRadius: 1.5;
 
 	cancelPosition: point(7px, 7px);
 	cancelSize: size(10px, 10px);
-	cancelRadius: 0.65;
+	cancelRadius: 1.5;
 
 	duration: 200;
 }
@@ -229,14 +230,14 @@ mediaPlayerSpeedButton: MediaSpeedButton {
 	padding: margins(0px, 6px, 0px, 0px);
 	font: font(11px bold);
 	fg: menuIconFg;
-	overFg: menuIconFgOver;
+	overFg: mediaPlayerActiveFg;
 	activeFg: mediaPlayerActiveFg;
 	icon: icon{{ "player/player_speed", menuIconFg }};
 	ripple: RippleAnimation(defaultRippleAnimation) {
 		color: windowBgOver;
 	}
 	rippleActiveColor: lightButtonBgOver;
-	rippleRadius: 4px;
+	rippleRadius: 10px;
 	menu: mediaPlayerSpeedMenu;
 	menuAlign: align(topright);
 	menuPosition: point(-2px, -1px);
@@ -293,7 +294,7 @@ touchBarIconPlayerPrevious: icon {{ "player/player_backward", windowFg }};
 mediaPlayerClose: IconButton(mediaPlayerRepeatButton) {
 	width: 39px;
 	icon: icon {{ "player/panel_close", menuIconFg }};
-	iconOver: icon {{ "player/panel_close", menuIconFgOver }};
+	iconOver: icon {{ "player/panel_close", windowFg }};
 	iconPosition: point(4px, 6px);
 
 	rippleAreaPosition: point(4px, 6px);
@@ -303,7 +304,7 @@ mediaPlayerClose: IconButton(mediaPlayerRepeatButton) {
 }
 mediaPlayerPlayback: FilledSlider {
 	fullWidth: 6px;
-	lineWidth: 2px;
+	lineWidth: 3px;
 	activeFg: mediaPlayerActiveFg;
 	inactiveFg: mediaPlayerInactiveFg;
 	disabledFg: mediaPlayerDisabledFg;
@@ -315,7 +316,10 @@ mediaPlayerPanelMarginBottom: 10px;
 mediaPlayerPanelWidth: 344px;
 
 mediaPlayerPanelPlaybackPadding: 8px;
-mediaPlayerPanelPlayback: defaultContinuousSlider;
+mediaPlayerPanelPlayback: MediaSlider(defaultContinuousSlider) {
+	width: 4px;
+	seekSize: size(12px, 12px);
+}
 
 mediaPlayerPanelVolumeWidth: 64px;
 

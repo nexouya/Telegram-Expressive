@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "settings/settings.style";
+using "ui/effects/premium.style";
 
 settingsIconChat: icon {{ "settings/chat", settingsIconFg }};
 settingsIconStickers: icon {{ "settings/stickers", settingsIconFg }};
@@ -37,3 +38,38 @@ settingsPremiumIconAiCompose: icon{
 settingsPremiumIconRich: icon {{ "settings/premium/rich", settingsIconFg }};
 settingsPremiumUserHeight: 205px;
 settingsPremiumUserTitlePadding: margins(0px, 16px, 0px, 6px);
+
+// Keep the native payment path and content; change only its presentation.
+settingsPremiumSectionHeight: 224px;
+settingsPremiumSectionCover: PremiumCover(defaultPremiumCover) {
+	starSize: size(92px, 88px);
+	titleFont: font(22px semibold);
+	titlePadding: margins(0px, 18px, 0px, 9px);
+}
+
+settingsPremiumFeatureButton: SettingsButton(settingsButton) {
+	iconLeft: 26px;
+}
+settingsPremiumFeatureTitle: FlatLabel(defaultFlatLabel) {
+	textFg: windowBoldFg;
+	style: semiboldTextStyle;
+}
+settingsPremiumFeatureAbout: FlatLabel(boxDividerLabel) {
+	textFg: windowSubTextFg;
+}
+settingsPremiumFeatureTitlePadding: margins(68px, 12px, 54px, 2px);
+settingsPremiumFeatureAboutPadding: margins(68px, 0px, 54px, 12px);
+settingsPremiumFeatureArrowInset: 8px;
+settingsPremiumActionPadding: margins(16px, 12px, 16px, 12px);
+
+settingsPremiumPlanOption: PremiumOption(premiumSubscriptionOption) {
+	rowPadding: margins(12px, 4px, 12px, 4px);
+	rowMargins: margins(14px, 0px, 12px, 0px);
+	rowHeight: 52px;
+	borderWidth: 2px;
+	borderRadius: 16px;
+	subtitleTop: 7px;
+	badgeHeight: 18px;
+	badgeRadius: 9px;
+	badgeMargins: margins(6px, 2px, 6px, 0px);
+}

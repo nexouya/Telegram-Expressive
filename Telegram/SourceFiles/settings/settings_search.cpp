@@ -105,7 +105,7 @@ void SetupCheckIcon(
 		const style::SettingsButton &st,
 		IconDescriptor &&icon,
 		Builder::SearchEntryCheckIcon checkIcon) {
-	auto buttonObj = CreateButtonWithIcon(
+	auto buttonObj = CreateSectionButton(
 		parent,
 		rpl::single(title),
 		st,

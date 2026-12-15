@@ -29,7 +29,7 @@ photoEditorBarAnimationDuration: 100;
 photoEditorButtonIconFg: mediaviewPipControlsFg;
 photoEditorButtonIconFgOver: mediaviewPipControlsFgOver;
 
-photoEditorButtonIconFgActive: lightButtonFg;
+photoEditorButtonIconFgActive: groupCallActiveFg;
 photoEditorButtonIconFgInactive: mediaviewPipPlaybackInactive;
 photoEditorEdgeButtonBg: shadowFg;
 photoEditorEdgeButtonMargins: margins(4px, 4px, 4px, 4px);
@@ -59,7 +59,9 @@ photoEditorRotateButton: IconButton(defaultIconButton) {
 
 	rippleAreaPosition: point(4px, 4px);
 	rippleAreaSize: 40px;
-	ripple: universalRippleAnimation;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: mediaviewPlaybackIconRipple;
+	}
 }
 photoEditorFlipButton: IconButton(photoEditorRotateButton) {
 	icon: icon {{ "photo_editor/flip", photoEditorButtonIconFg }};
@@ -144,7 +146,7 @@ photoEditorMenuSubmenuArrow: icon {{ "menu/submenu_arrow", groupCallMemberNotJoi
 photoEditorMenuCheck: Check(defaultCheck) {
 	untoggledFg: groupCallMemberNotJoinedStatus;
 	toggledFg: groupCallActiveFg;
-	icon: icon {{ "default_checkbox_check", groupCallMembersFg, point(4px, 7px) }};
+	icon: icon {{ "default_checkbox_check", callIconFgActive, point(4px, 7px) }};
 }
 photoEditorMenuCheckLabel: FlatLabel(defaultFlatLabel) {
 	style: TextStyle(defaultTextStyle) {
@@ -161,7 +163,7 @@ photoEditorMenuRoundCheck: RoundCheckbox(defaultRoundCheckbox) {
 	size: 20px;
 	border: groupCallActiveFg;
 	bgActive: groupCallActiveFg;
-	check: icon {{ "default_checkbox_check", groupCallMembersFg, point(3px, 6px) }};
+	check: icon {{ "default_checkbox_check", callIconFgActive, point(3px, 6px) }};
 }
 
 photoEditorCropRatioMenu: PopupMenu(mediaviewPopupMenu) {
@@ -188,10 +190,10 @@ photoEditorToolButtonIconSize: 20px;
 photoEditorToolButtonGap: 18px;
 photoEditorToolButtonHoverDuration: 350;
 photoEditorToolButtonSelectDuration: 120;
-photoEditorToolButtonSelectedFg: mediaviewCaptionFg;
+photoEditorToolButtonSelectedFg: groupCallActiveFg;
 photoEditorToolButtonSelectedWidth: 2px;
 photoEditorToolButtonSelectedPadding: 2px;
-photoEditorToolButtonSelectedOpacity: 0.35;
+photoEditorToolButtonSelectedOpacity: 0.28;
 photoEditorToolButtonSelectedExtra: 8px;
 
 photoEditorMarkerOpacity: 0.35;
@@ -238,7 +240,7 @@ photoEditorKeysMenu: PopupMenu(photoEditorCropRatioMenu) {
 photoEditorKeysTitleStyle: TextStyle(semiboldTextStyle) {
 	font: font(12px semibold);
 }
-photoEditorKeysTitleFg: groupCallMemberNotJoinedStatus;
+photoEditorKeysTitleFg: groupCallActiveFg;
 photoEditorKeysTitleSkip: 6px;
 photoEditorKeysRowSkip: 6px;
 photoEditorKeysCapStyle: TextStyle(semiboldTextStyle) {
@@ -248,10 +250,10 @@ photoEditorKeysCapHeight: 20px;
 photoEditorKeysCapMinWidth: 22px;
 photoEditorKeysCapMaxWidth: 120px;
 photoEditorKeysCapPadding: 6px;
-photoEditorKeysCapRadius: 4px;
+photoEditorKeysCapRadius: 7px;
 photoEditorKeysCapSkip: 4px;
 photoEditorKeysCapBg: groupCallMenuBgOver;
-photoEditorKeysCapBorder: groupCallMemberNotJoinedStatus;
+photoEditorKeysCapBorder: groupCallMemberInactiveIcon;
 photoEditorKeysCapFg: groupCallMembersFg;
 photoEditorKeysTextSkip: 12px;
 photoEditorKeysTextWidth: 360px;
@@ -303,8 +305,8 @@ videoTimelineTrimLabelSkip: 10px;
 videoTimelineDotSize: 5px;
 videoTimelineDotActiveSize: 9px;
 videoTimelineDotSkip: 2px;
-videoTimelineDotFg: callAnswerBg;
-videoTimelineRadius: 6px;
+videoTimelineDotFg: groupCallActiveFg;
+videoTimelineRadius: 9px;
 videoTimelineHandleWidth: 11px;
 videoTimelineHandleMinWidth: 4px;
 videoTimelineHandleGripWidth: 2px;
@@ -323,7 +325,7 @@ videoTimelineScrollHeight: 2px;
 videoTimelineScrollSkip: 3px;
 videoTimelineScrollMinWidth: 16px;
 videoTimelineOverviewSelectionHeight: 3px;
-videoTimelineOverviewFg: windowBgActive;
+videoTimelineOverviewFg: groupCallActiveFg;
 videoTimelineHintSkip: 4px;
 videoTimelineHintWidth: 18px;
 videoTimelineHintHeight: 20px;
@@ -360,9 +362,9 @@ videoQualitySliderLineGap: 4px;
 videoQualitySliderLabelSkip: 5px;
 videoQualitySliderSideSkip: 18px;
 videoQualitySliderFg: mediaviewPipPlaybackInactive;
-videoQualitySliderActiveFg: mediaviewControlFg;
+videoQualitySliderActiveFg: groupCallActiveFg;
 videoQualitySliderLabelFg: mediaviewCaptionFg;
-videoQualitySliderLabelActiveFg: mediaviewControlFg;
+videoQualitySliderLabelActiveFg: mediaviewTextLinkFg;
 videoQualitySliderStyle: TextStyle(defaultTextStyle) {
 	font: font(12px semibold);
 }
@@ -429,23 +431,23 @@ storyCaptionField: InputField(defaultInputField) {
 }
 storyCaptionEmoji: EmojiButton(storiesAttachEmoji) {
 	bg: transparent;
-	lineFgOver: storiesComposeWhiteText;
+	lineFgOver: storiesComposeBlue;
 	inner: IconButton(storiesAttachEmojiInner) {
 		icon: icon {{ "chat/input_smile_face", storiesComposeGrayIcon }};
-		iconOver: icon {{ "chat/input_smile_face", storiesComposeWhiteText }};
+		iconOver: icon {{ "chat/input_smile_face", storiesComposeBlue }};
 		rippleAreaPosition: point(0px, 0px);
 		rippleAreaSize: 42px;
 	}
 }
 storyCaptionRound: IconButton(storiesAttach) {
 	icon: icon {{ "chat/input_video", storiesComposeGrayIcon }};
-	iconOver: icon {{ "chat/input_video", storiesComposeWhiteText }};
+	iconOver: icon {{ "chat/input_video", storiesComposeBlue }};
 	rippleAreaPosition: point(0px, 0px);
 	rippleAreaSize: 42px;
 }
 storyRecordDotLeft: 21px;
 storyRecordDotRadius: 5px;
-storyRecordDotFg: attentionButtonFg;
+storyRecordDotFg: groupCallMemberMutedIcon;
 storyRecordTimerLeft: 33px;
 storyRecordFont: font(15px semibold);
 storyRecordTimerFg: storiesComposeWhiteText;
@@ -455,7 +457,7 @@ storyRecordButtonRadius: 20px;
 storyRecordButtonLevelRadius: 15px;
 storyRecordButtonMaxRadius: 27px;
 storyRecordButtonBg: storiesComposeBlue;
-storyRecordButtonFg: storiesComposeWhiteText;
+storyRecordButtonFg: storiesComposeOnAccent;
 storyRecordStopSize: 10px;
 storyRecordStopRadius: 3px;
 storyRecordMinorBlobMinRadius: 35px;
@@ -485,4 +487,4 @@ photoEditorEnhanceValueMinSize: 30px;
 photoEditorEnhanceValueMaxSize: 60px;
 photoEditorEnhanceShadowShift: 2px;
 photoEditorEnhanceShadow: mediaviewControlBg;
-photoEditorEnhanceFg: windowFgActive;
+photoEditorEnhanceFg: mediaviewControlFg;

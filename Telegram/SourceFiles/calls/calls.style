@@ -71,7 +71,7 @@ callBodyWithPreview: CallBodyLayout {
 	height: 185px;
 	photoTop: 21px;
 	photoSize: 100px;
-	nameTop: 132px;
+	nameTop: 131px;
 	statusTop: 163px;
 	participantsTop: 193px;
 	muteStroke: 3px;
@@ -113,7 +113,7 @@ callButton: IconButton {
 callButtonLabel: FlatLabel(defaultFlatLabel) {
 	textFg: callNameFg;
 	style: TextStyle(defaultTextStyle) {
-		font: font(11px);
+		font: font(11px semibold);
 	}
 	maxHeight: 16px;
 }
@@ -349,11 +349,11 @@ callConnectingRadial: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) {
 
 callName: FlatLabel(defaultFlatLabel) {
 	minWidth: 260px;
-	maxHeight: 30px;
+	maxHeight: 31px;
 	textFg: callNameFg;
 	align: align(top);
 	style: TextStyle(defaultTextStyle) {
-		font: font(21px semibold);
+		font: font(22px semibold);
 	}
 }
 callStatus: FlatLabel(defaultFlatLabel) {
@@ -488,7 +488,7 @@ callRateEndedIcon: icon {{ "calls/call_ended", callNameFg }};
 callRateEndedSkip: 4px;
 callRateCloseWidth: 358px;
 callRateCloseHeight: 52px;
-callRateCloseRadius: 8px;
+callRateCloseRadius: 20px;
 callRateCloseSkip: 24px;
 callRateCloseFont: font(18px semibold);
 callRateCloseRipple: RippleAnimation(defaultRippleAnimation) {
@@ -668,12 +668,15 @@ groupCallMenuShadow: Shadow(defaultEmptyShadow) {
 groupCallPanelAnimation: PanelAnimation(defaultPanelAnimation) {
 	fadeBg: groupCallMenuBg;
 }
+groupCallMenuRadius: 16px;
 groupCallPopupMenu: PopupMenu(defaultPopupMenu) {
+	radius: groupCallMenuRadius;
 	shadowFallback: groupCallMenuBg;
 	menu: groupCallMenu;
 	animation: groupCallPanelAnimation;
 }
 groupCallPopupMenuWithIcons: PopupMenu(popupMenuWithIcons) {
+	radius: groupCallMenuRadius;
 	shadowFallback: groupCallMenuBg;
 	menu: Menu(groupCallMenu, menuWithIcons) {
 		arrow: icon {{ "menu/submenu_arrow", groupCallMemberNotJoinedStatus }};
@@ -704,7 +707,7 @@ groupCallPopupMenuWithCover: PopupMenu(groupCallPopupMenu) {
 	}
 }
 groupCallMenuCover: ShortInfoCover(shortInfoCover) {
-	radius: roundRadiusSmall;
+	radius: groupCallMenuRadius;
 	size: groupCallMenuCoverSize;
 	namePosition: point(17px, 28px);
 	statusPosition: point(17px, 8px);
@@ -764,7 +767,7 @@ groupCallDropdownMenu: DropdownMenu(defaultDropdownMenu) {
 groupCallMembersListCheck: RoundCheckbox(defaultPeerListCheck) {
 	border: groupCallMembersBg;
 	bgActive: groupCallActiveFg;
-	check: icon {{ "default_checkbox_check", groupCallMembersFg, point(3px, 6px) }};
+	check: icon {{ "default_checkbox_check", callIconFgActive, point(3px, 6px) }};
 }
 groupCallMembersListCheckbox: RoundImageCheckbox(defaultPeerListCheckbox) {
 	selectFg: groupCallActiveFg;
@@ -833,8 +836,8 @@ groupCallMultiSelect: MultiSelect(defaultMultiSelect) {
 		textBg: groupCallMembersBgRipple;
 		textFg: groupCallMembersFg;
 		textActiveBg: groupCallActiveFg;
-		textActiveFg: groupCallMembersFg;
-		deleteFg: groupCallMembersFg;
+		textActiveFg: callIconFgActive;
+		deleteFg: callIconFgActive;
 	}
 	field: InputField(defaultMultiSelectSearchField) {
 		textFg: groupCallMembersFg;
@@ -846,7 +849,7 @@ groupCallMultiSelect: MultiSelect(defaultMultiSelect) {
 	fieldIcon: icon {{ "box_search", groupCallMemberNotJoinedStatus, point(10px, 9px) }};
 	fieldCancel: CrossButton(defaultMultiSelectSearchCancel) {
 		crossFg: groupCallMemberNotJoinedStatus;
-		crossFgOver: groupCallMemberNotJoinedStatus;
+		crossFgOver: groupCallMembersFg;
 		ripple: groupCallRipple;
 	}
 }
@@ -865,8 +868,8 @@ groupCallField: InputField(defaultInputField) {
 	heightMin: 32px;
 
 	borderFg: inputBorderFg;
-	borderFgActive: groupCallMemberInactiveStatus;
-	borderFgError: activeLineFgError;
+	borderFgActive: groupCallActiveFg;
+	borderFgError: groupCallMemberMutedIcon;
 
 	menu: groupCallPopupMenu;
 }
@@ -897,8 +900,8 @@ groupCallWideVideoTop: 24px;
 groupCallWideContentTop: groupCallWideVideoTop + 9px;
 
 groupCallAddMember: SettingsButton(defaultSettingsButton) {
-	textFg: groupCallMemberNotJoinedStatus;
-	textFgOver: groupCallMemberNotJoinedStatus;
+	textFg: groupCallActiveFg;
+	textFgOver: groupCallMembersFg;
 	textBg: groupCallMembersBg;
 	textBgOver: groupCallMembersBgOver;
 
@@ -910,8 +913,8 @@ groupCallAddMember: SettingsButton(defaultSettingsButton) {
 
 	ripple: groupCallRipple;
 }
-groupCallAddMemberIcon: icon {{ "info/info_add_member", groupCallMemberInactiveIcon, point(0px, 3px) }};
-groupCallShareLinkIcon: icon {{ "menu/links_profile", groupCallMemberInactiveIcon, point(4px, 3px) }};
+groupCallAddMemberIcon: icon {{ "info/info_add_member", groupCallActiveFg, point(0px, 3px) }};
+groupCallShareLinkIcon: icon {{ "menu/links_profile", groupCallActiveFg, point(4px, 3px) }};
 groupCallSubtitleLabel: FlatLabel(defaultFlatLabel) {
 	maxHeight: 18px;
 	textFg: groupCallMemberNotJoinedStatus;
@@ -941,13 +944,13 @@ groupCallMenuToggle: IconButton {
 	height: 36px;
 
 	icon: icon {{ "info/edit/dotsmini", groupCallMemberInactiveIcon }};
-	iconOver: icon {{ "info/edit/dotsmini", groupCallMemberInactiveIcon }};
+	iconOver: icon {{ "info/edit/dotsmini", groupCallActiveFg }};
 	iconPosition: point(2px, 2px);
 
 	rippleAreaPosition: point(3px, 3px);
 	rippleAreaSize: 30px;
 	ripple: RippleAnimation(defaultRippleAnimation) {
-		color: groupCallMembersBg;
+		color: groupCallMembersBgOver;
 	}
 }
 groupCallMenuPosition: point(-1px, 29px);
@@ -1108,7 +1111,7 @@ groupCallButtonSkipSmall: 5px;
 groupCallButtonBottomSkip: 113px;
 groupCallButtonBottomSkipWide: 108px;
 groupCallControlsBackMargin: margins(10px, 0px, 10px, 0px);
-groupCallControlsBackRadius: 12px;
+groupCallControlsBackRadius: 18px;
 groupCallMuteBottomSkip: 116px;
 
 groupCallMembersMargin: margins(16px, 16px, 16px, 60px);
@@ -1127,12 +1130,14 @@ groupCallTopBarUserpics: GroupCallUserpics {
 groupCallTopBarJoin: RoundButton(defaultActiveButton) {
 	width: -26px;
 	height: 26px;
+	radius: 12px;
 	textTop: 4px;
 }
 groupCallTopBarOpen: RoundButton(groupCallTopBarJoin) {
 	ripple: universalRippleAnimation;
 }
 groupCallBoxButton: RoundButton(defaultBoxButton) {
+	radius: 16px;
 	textFg: groupCallActiveFg;
 	textFgOver: groupCallActiveFg;
 	numbersTextFg: groupCallActiveFg;
@@ -1175,7 +1180,7 @@ groupCallLevelMeter: LevelMeter(defaultLevelMeter) {
 	activeFg: groupCallActiveFg;
 	inactiveFg: groupCallMembersBgRipple;
 }
-groupCallCheckboxIcon: icon {{ "default_checkbox_check", groupCallMembersFg, point(4px, 7px) }};
+groupCallCheckboxIcon: icon {{ "default_checkbox_check", callIconFgActive, point(4px, 7px) }};
 groupCallCheck: Check(defaultCheck) {
 	untoggledFg: groupCallMemberNotJoinedStatus;
 	toggledFg: groupCallActiveFg;
@@ -1212,8 +1217,8 @@ groupCallSettingsButton: SettingsButton(defaultSettingsButton) {
 	ripple: groupCallRipple;
 }
 groupCallSettingsAttentionButton: SettingsButton(groupCallSettingsButton) {
-	textFg: attentionButtonFg;
-	textFgOver: attentionButtonFgOver;
+	textFg: groupCallMemberMutedIcon;
+	textFgOver: groupCallMemberMutedIcon;
 }
 groupCallBoxLabel: FlatLabel(boxLabel) {
 	minWidth: 200px;
@@ -1238,6 +1243,7 @@ groupCallDelayLabel: LabelSimple(defaultLabelSimple) {
 }
 groupCallDelayLabelMargin: margins(22px, 10px, 20px, 5px);
 groupCallDelaySlider: MediaSlider(defaultContinuousSlider) {
+	width: 5px;
 	seekSize: size(15px, 15px);
 	activeFg: groupCallActiveFg;
 	inactiveFg: groupCallMemberNotJoinedStatus;
@@ -1390,9 +1396,9 @@ groupCallMenuSpeakerArcsSkip: 1px;
 groupCallMenuVolumePadding: margins(17px, 6px, 17px, 5px);
 groupCallMenuVolumeMargin: margins(55px, 0px, 15px, 0px);
 groupCallMenuVolumeSlider: MediaSlider(defaultContinuousSlider) {
-	activeFg: groupCallMembersFg;
+	activeFg: groupCallActiveFg;
 	inactiveFg: groupCallMembersBgOver;
-	activeFgOver: groupCallMembersFg;
+	activeFgOver: groupCallActiveFg;
 	inactiveFgOver: groupCallMembersBgOver;
 	activeFgDisabled: groupCallMembersBgOver;
 	receivedTillFg: groupCallMembersBgOver;
@@ -1462,6 +1468,7 @@ desktopCaptureLabel: FlatLabel(defaultFlatLabel) {
 	style: semiboldTextStyle;
 }
 desktopCaptureCancel: RoundButton(defaultBoxButton) {
+	radius: 16px;
 	textFg: groupCallActiveFg;
 	textFgOver: groupCallActiveFg;
 	numbersTextFg: groupCallActiveFg;
@@ -1476,12 +1483,12 @@ desktopCaptureFinish: RoundButton(desktopCaptureCancel) {
 	textFgOver: groupCallMemberMutedIcon;
 }
 desktopCaptureSubmit: RoundButton(desktopCaptureCancel) {
-	textFg: groupCallIconFg;
-	textFgOver: groupCallIconFg;
-	numbersTextFg: groupCallIconFg;
-	numbersTextFgOver: groupCallIconFg;
-	textBg: groupCallMuted1;
-	textBgOver: groupCallMuted1;
+	textFg: callIconFgActive;
+	textFgOver: callIconFgActive;
+	numbersTextFg: callIconFgActive;
+	numbersTextFgOver: callIconFgActive;
+	textBg: groupCallActiveFg;
+	textBgOver: mediaviewTextLinkFg;
 
 	ripple: universalRippleAnimation;
 }
@@ -1566,7 +1573,7 @@ groupCallTooltip: Tooltip(defaultTooltip) {
 groupCallNiceTooltip: ImportantTooltip(defaultImportantTooltip) {
 	bg: importantTooltipBg;
 	padding: margins(10px, 3px, 10px, 5px);
-	radius: 4px;
+	radius: 8px;
 	arrow: 4px;
 }
 groupCallNiceTooltipLabel: defaultImportantTooltipLabel;
@@ -1597,6 +1604,7 @@ groupCallRecordingInfoHeight: 204px;
 
 groupCallRtmpCopyButton: RoundButton(defaultActiveButton) {
 	height: 32px;
+	radius: 15px;
 	width: -26px;
 
 	textTop: 7px;
@@ -1617,14 +1625,16 @@ groupCallRtmpShowButton: IconButton(defaultIconButton) {
 	ripple: defaultRippleAnimationBgOver;
 }
 groupCallSettingsRtmpShowButton: IconButton(groupCallRtmpShowButton) {
+	icon: icon {{ "menu/show_in_chat", groupCallMemberInactiveIcon }};
+	iconOver: icon {{ "menu/show_in_chat", groupCallActiveFg }};
 	ripple: groupCallRipple;
 }
 groupCallSubsectionTitle: FlatLabel(defaultSubsectionTitle) {
 	textFg: groupCallActiveFg;
 }
 groupCallAttentionBoxButton: RoundButton(groupCallBoxButton) {
-	textFg: attentionButtonFg;
-	textFgOver: attentionButtonFgOver;
+	textFg: groupCallMemberMutedIcon;
+	textFgOver: groupCallMemberMutedIcon;
 }
 
 groupCallRtmpUrlSkip: 1px;
@@ -1726,6 +1736,7 @@ createCallAudioMargins: margins(0px, 0px, 4px, 0px);
 
 confcallLinkButton: RoundButton(defaultActiveButton) {
 	height: 42px;
+	radius: 20px;
 	textTop: 12px;
 	style: semiboldTextStyle;
 }
@@ -1871,7 +1882,7 @@ groupCallTopReactorBadge: RoundCheckbox(defaultRoundCheckbox) {
 
 groupCallLinkMenu: IconButton(boxTitleMenu) {
 	icon: icon {{ "title_menu_dots", groupCallMemberInactiveIcon }};
-	iconOver: icon {{ "title_menu_dots", groupCallMemberInactiveIcon }};
+	iconOver: icon {{ "title_menu_dots", groupCallActiveFg }};
 	ripple: RippleAnimation(defaultRippleAnimation) {
 		color: groupCallMembersBgOver;
 	}
@@ -1885,7 +1896,8 @@ groupCallUnlockField: InputField(settingLocalPasscodeInputField) {
 	textFg: groupCallMembersFg;
 	placeholderFg: groupCallMemberNotJoinedStatus;
 	placeholderFgActive: groupCallMemberInactiveStatus;
-	placeholderFgError: activeLineFgError;
+	placeholderFgError: groupCallMemberMutedIcon;
+	borderFgError: groupCallMemberMutedIcon;
 	borderFg: groupCallMemberNotJoinedStatus;
 	borderFgActive: groupCallMemberInactiveStatus;
 	menu: groupCallPopupMenu;
@@ -1894,7 +1906,7 @@ groupCallUnlockDescription: FlatLabel(groupCallLinkCenteredText) {
 	textFg: groupCallVideoSubTextFg;
 }
 groupCallUnlockError: FlatLabel(groupCallUnlockDescription) {
-	textFg: boxTextFgError;
+	textFg: groupCallMemberMutedIcon;
 }
 
 confcallFingerprintBottomSkip: 8px;

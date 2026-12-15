@@ -76,103 +76,118 @@ infoForumTopicIcon: ForumTopicIcon {
 }
 
 dialogsUnreadFont: font(12px bold);
-dialogsUnreadHeight: 19px;
-dialogsUnreadPadding: 5px;
+dialogsUnreadHeight: 20px;
+dialogsUnreadPadding: 6px;
 
 dialogsRipple: RippleAnimation(defaultRippleAnimation) {
 	color: dialogsRippleBg;
 }
+dialogsRowSurfacePadding: margins(6px, 3px, 6px, 3px);
+dialogsRowActiveRadius: 24px;
+dialogsRowHoverRadius: 16px;
 
 dialogsTextFont: normalFont;
 dialogsTextStyle: defaultTextStyle;
-dialogsDateFont: font(13px);
-dialogsDateSkip: 5px;
+dialogsDateFont: font(12px);
+dialogsDateSkip: 6px;
 
-dialogsRowHeight: 62px;
-dialogsFilterPadding: point(7px, 7px);
+// Keep the narrow avatar strip and the two-line list on the same grid.
+dialogsRowHeight: 72px;
+dialogsRowInset: 12px;
+dialogsPhotoSize: 48px;
+dialogsRowTextLeft: 72px;
+dialogsRowNameTop: 14px;
+dialogsRowTextTop: 40px;
+dialogsControlSize: 44px;
+dialogsFilterPadding: point(8px, 10px);
 dialogsFilterSkip: 4px;
 
 defaultDialogRow: DialogRow {
 	height: dialogsRowHeight;
-	padding: margins(10px, 8px, 10px, 8px);
-	photoSize: 46px;
-	nameLeft: 68px;
-	nameTop: 10px;
-	textLeft: 68px;
-	textTop: 34px;
+	padding: margins(dialogsRowInset, dialogsRowInset, 16px, dialogsRowInset);
+	photoSize: dialogsPhotoSize;
+	nameLeft: dialogsRowTextLeft;
+	nameTop: dialogsRowNameTop;
+	textLeft: dialogsRowTextLeft;
+	textTop: dialogsRowTextTop;
 }
 communityRequestableListItem: PeerListItem(defaultPeerListItem) {
-	height: dialogsRowHeight;            // == st::defaultDialogRow.height (62px)
-	photoSize: 46px;                     // == st::defaultDialogRow.photoSize
-	photoPosition: point(10px, 8px);     // == st::defaultDialogRow.padding left/top (10,8)
-	namePosition: point(68px, 10px);     // == st::defaultDialogRow.nameLeft / nameTop
-	statusPosition: point(68px, 34px);   // == st::defaultDialogRow.textLeft / textTop
+	height: dialogsRowHeight;
+	photoSize: dialogsPhotoSize;
+	photoPosition: point(dialogsRowInset, dialogsRowInset);
+	namePosition: point(dialogsRowTextLeft, dialogsRowNameTop);
+	statusPosition: point(dialogsRowTextLeft, dialogsRowTextTop);
 }
 communityRequestableList: PeerList(defaultPeerList) {
 	item: communityRequestableListItem;
 }
 taggedDialogRow: DialogRow(defaultDialogRow) {
-	height: 72px;
-	textTop: 30px;
-	tagTop: 52px;
+	height: 84px;
+	textTop: 36px;
+	tagTop: 58px;
 }
 forumDialogRow: DialogRow(defaultDialogRow) {
-	height: 80px;
-	textTop: 32px;
+	height: 88px;
+	textTop: 36px;
 	topicsSkip: 8px;
 	topicsSkipBig: 14px;
-	topicsHeight: 21px;
+	topicsHeight: 22px;
 }
 taggedForumDialogRow: DialogRow(forumDialogRow) {
-	height: 96px;
-	tagTop: 77px;
+	height: 108px;
+	tagTop: 80px;
 }
+communityInfoDialogInset: 24px;
+communityInfoDialogTextLeft: 84px;
+communityInfoDialogPadding: margins(communityInfoDialogInset, dialogsRowInset, 20px, dialogsRowInset);
 communityInfoDialogRow: DialogRow(defaultDialogRow) {
-	padding: margins(22px, 8px, 18px, 8px);
-	nameLeft: 80px;
-	textLeft: 80px;
+	padding: communityInfoDialogPadding;
+	nameLeft: communityInfoDialogTextLeft;
+	textLeft: communityInfoDialogTextLeft;
 }
 communityInfoTaggedDialogRow: DialogRow(taggedDialogRow) {
-	padding: margins(22px, 8px, 18px, 8px);
-	nameLeft: 80px;
-	textLeft: 80px;
+	padding: communityInfoDialogPadding;
+	nameLeft: communityInfoDialogTextLeft;
+	textLeft: communityInfoDialogTextLeft;
 }
 communityInfoForumDialogRow: DialogRow(forumDialogRow) {
-	padding: margins(22px, 8px, 18px, 8px);
-	nameLeft: 80px;
-	textLeft: 80px;
+	padding: communityInfoDialogPadding;
+	nameLeft: communityInfoDialogTextLeft;
+	textLeft: communityInfoDialogTextLeft;
 }
 communityInfoTaggedForumDialogRow: DialogRow(taggedForumDialogRow) {
-	padding: margins(22px, 8px, 18px, 8px);
-	nameLeft: 80px;
-	textLeft: 80px;
+	padding: communityInfoDialogPadding;
+	nameLeft: communityInfoDialogTextLeft;
+	textLeft: communityInfoDialogTextLeft;
 }
 communityInfoRequestableListItem: PeerListItem(communityRequestableListItem) {
-	photoPosition: point(22px, 8px);     // == st::communityInfoDialogRow.padding left/top (22,8)
-	namePosition: point(80px, 10px);     // == st::communityInfoDialogRow.nameLeft / nameTop
-	statusPosition: point(80px, 34px);   // == st::communityInfoDialogRow.textLeft / textTop
+	photoPosition: point(communityInfoDialogInset, dialogsRowInset);
+	namePosition: point(communityInfoDialogTextLeft, dialogsRowNameTop);
+	statusPosition: point(communityInfoDialogTextLeft, dialogsRowTextTop);
 }
 communityInfoRequestableList: PeerList(defaultPeerList) {
 	item: communityInfoRequestableListItem;
 }
 dialogRowFilterTagSkip: 4px;
 dialogRowFilterTagStyle: TextStyle(defaultTextStyle) {
-	font: font(10px);
+	font: font(11px semibold);
 }
 dialogRowOpenBot: DialogRightButton {
 	button: RoundButton(defaultActiveButton) {
-		height: 20px;
-		textTop: 1px;
+		height: 24px;
+		textTop: 3px;
+		fullRadius: true;
 	}
-	margin: margins(0px, 32px, 10px, 0px);
+	margin: margins(0px, 36px, 16px, 0px);
 }
 dialogRowOpenBotRecent: DialogRightButton(dialogRowOpenBot) {
-	margin: margins(0px, 32px, 16px, 0px);
+	margin: margins(0px, 34px, 16px, 0px);
 }
 dialogsTopBarRightButton: RoundButton(defaultActiveButton) {
 	width: -16px;
-	height: 22px;
-	textTop: 2px;
+	height: 28px;
+	textTop: 5px;
+	fullRadius: true;
 }
 
 forumDialogJumpArrow: icon{{ "dialogs/dialogs_topic_arrow", dialogsTextFg }};
@@ -183,7 +198,7 @@ forumDialogJumpPadding: margins(8px, 3px, 8px, 3px);
 forumDialogJumpRadius: 11px;
 
 dialogsOnlineBadgeStroke: 2px;
-dialogsOnlineBadgeSize: 10px;
+dialogsOnlineBadgeSize: 12px;
 dialogsOnlineBadgeSkip: point(0px, 2px);
 dialogsOnlineBadgeDuration: 150;
 
@@ -213,7 +228,7 @@ dialogsCommunityRequestableIcon: icon{{ "community/requests_hidden-22x22", windo
 dialogsSpeakingStrokeNumerator: 16px;
 dialogsSpeakingDenominator: 8.;
 
-dialogsImportantBarHeight: 37px;
+dialogsImportantBarHeight: 44px;
 
 dialogsWidthDuration: universalDuration;
 dialogsFilterSlideDuration: 200;
@@ -286,28 +301,28 @@ dialogEmptyButtonLabel: FlatLabel(defaultFlatLabel) {
 }
 
 dialogsMenuToggle: IconButton {
-	width: 40px;
-	height: 40px;
+	width: dialogsControlSize;
+	height: dialogsControlSize;
 
 	icon: icon {{ "dialogs/dialogs_menu", dialogsMenuIconFg }};
 	iconOver: icon {{ "dialogs/dialogs_menu", dialogsMenuIconFgOver }};
 	iconPosition: point(-1px, -1px);
 
-	rippleAreaPosition: point(0px, 0px);
+	rippleAreaPosition: point(2px, 2px);
 	rippleAreaSize: 40px;
 	ripple: defaultRippleAnimationBgOver;
 }
 
 dialogsCalendar: IconButton {
-	width: 32px;
-	height: 35px;
+	width: 40px;
+	height: dialogsControlSize;
 
 	icon: icon {{ "dialogs/dialogs_calendar", dialogsMenuIconFg }};
 	iconOver: icon {{ "dialogs/dialogs_calendar", dialogsMenuIconFgOver }};
-	iconPosition: point(1px, 6px);
+	iconPosition: point(-1px, -1px);
 }
 dialogsSearchFrom: IconButton(dialogsCalendar) {
-	width: 29px;
+	width: 36px;
 	icon: icon {{ "dialogs/dialogs_search_from", dialogsMenuIconFg }};
 	iconOver: icon {{ "dialogs/dialogs_search_from", dialogsMenuIconFgOver }};
 }
@@ -315,49 +330,49 @@ dialogsSearchFrom: IconButton(dialogsCalendar) {
 dialogsFilter: InputField(defaultInputField) {
 	textBg: filterInputInactiveBg;
 	textBgActive: filterInputActiveBg;
-	textMargins: margins(12px, 8px, 30px, 5px);
+	textMargins: margins(16px, 12px, dialogsControlSize, 10px);
 
 	placeholderFg: placeholderFg;
 	placeholderFgActive: placeholderFgActive;
 	placeholderFgError: placeholderFgActive;
-	placeholderMargins: margins(5px, 0px, 2px, 0px);
+	placeholderMargins: margins(0px, 0px, 2px, 0px);
 	placeholderScale: 0.;
 	placeholderShift: -50px;
 	placeholderFont: normalFont;
 
 	borderFg: filterInputInactiveBg;
-	borderFgActive: windowBgRipple;
+	borderFgActive: activeLineFg;
 	borderFgError: activeLineFgError;
 
 	border: 3px;
 	borderActive: 2px;
-	borderRadius: 18px;
+	borderRadius: 22px;
 	borderDenominator: 2;
 
 	style: defaultTextStyle;
 
-	heightMin: 35px;
+	heightMin: dialogsControlSize;
 }
 dialogsCancelSearchInPeer: IconButton(dialogsMenuToggle) {
 	icon: icon {{ "dialogs/dialogs_cancel_search", dialogsMenuIconFg }};
 	iconOver: icon {{ "dialogs/dialogs_cancel_search", dialogsMenuIconFgOver }};
-	iconPosition: point(11px, 11px);
-	rippleAreaPosition: point(3px, 3px);
-	rippleAreaSize: 34px;
+	iconPosition: point(-1px, -1px);
+	rippleAreaPosition: point(2px, 2px);
+	rippleAreaSize: 40px;
 }
 dialogsCancelSearch: CrossButton {
-	width: 35px;
-	height: 35px;
+	width: dialogsControlSize;
+	height: dialogsControlSize;
 
 	cross: CrossAnimation {
-		size: 35px;
-		skip: 12px;
+		size: 40px;
+		skip: 14px;
 		stroke: 1.5;
 		minScale: 0.3;
 	}
 	crossFg: dialogsMenuIconFg;
 	crossFgOver: dialogsMenuIconFgOver;
-	crossPosition: point(0px, 0px);
+	crossPosition: point(2px, 2px);
 
 	duration: 150;
 	loadingPeriod: 1000;
@@ -365,24 +380,21 @@ dialogsCancelSearch: CrossButton {
 }
 
 dialogsCalendarTopBar: IconButton(dialogsCalendar) {
-	width: 26px;
+	width: 36px;
 }
 dialogsSearchFromTopBar: IconButton(dialogsSearchFrom) {
-	width: 26px;
+	width: 36px;
 }
 
 dialogCalendar: IconButton(dialogsMenuToggle) {
 	icon: icon {{ "dialogs/dialogs_calendar", lightButtonFg }};
 	iconOver: icon {{ "dialogs/dialogs_calendar", lightButtonFgOver }};
-	iconPosition: point(8px, 9px);
-
-	rippleAreaPosition: point(3px, 3px);
-	rippleAreaSize: 34px;
+	iconPosition: point(-1px, -1px);
 }
 dialogSearchFrom: IconButton(dialogCalendar) {
 	icon: icon {{ "dialogs/dialogs_search_from", lightButtonFg }};
 	iconOver: icon {{ "dialogs/dialogs_search_from", lightButtonFgOver }};
-	iconPosition: point(9px, 8px);
+	iconPosition: point(-1px, -1px);
 }
 
 dialogsChatTypeSkip: 3px;
@@ -472,17 +484,17 @@ dialogsUpdateButton: FlatButton {
 }
 
 
-dialogsSearchInHeight: 38px;
-dialogsSearchInPhotoSize: 28px;
-dialogsSearchInPhotoPadding: 10px;
-dialogsSearchInSkip: 10px;
-dialogsSearchInNameTop: 9px;
-dialogsSearchInDownTop: 15px;
+dialogsSearchInHeight: dialogsControlSize;
+dialogsSearchInPhotoSize: 32px;
+dialogsSearchInPhotoPadding: 12px;
+dialogsSearchInSkip: 12px;
+dialogsSearchInNameTop: 12px;
+dialogsSearchInDownTop: 18px;
 dialogsSearchInDown: icon {{ "intro_country_dropdown", windowBoldFg }};
 dialogsSearchInDownSkip: 4px;
 dialogsSearchInMenu: PopupMenu(defaultPopupMenu) {
-	scrollPadding: margins(0px, 0px, 0px, 0px);
-	radius: 8px;
+	scrollPadding: margins(0px, 6px, 0px, 6px);
+	radius: 16px;
 	menu: menuWithIcons;
 }
 dialogsSearchInCheck: icon {{ "player/player_check", mediaPlayerActiveFg }};
@@ -496,14 +508,14 @@ dialogsScamRadius: 2px;
 
 dialogsMiniPreviewTop: 1px;
 dialogsMiniPreview: 16px;
-dialogsMiniPreviewRadius: 2px;
-dialogsMiniPreviewSkip: 2px;
-dialogsMiniPreviewRight: 3px;
+dialogsMiniPreviewRadius: 5px;
+dialogsMiniPreviewSkip: 3px;
+dialogsMiniPreviewRight: 4px;
 dialogsMiniPlay: icon{{ "dialogs/dialogs_mini_play", videoPlayIconFg }};
 
-newsRowPadding: margins(10px, 8px, 10px, 8px);
-newsRowHeaderSkip: 7px;
-newsRowTextSkip: 4px;
+newsRowPadding: margins(16px, 12px, 16px, 12px);
+newsRowHeaderSkip: 8px;
+newsRowTextSkip: 6px;
 newsRowThumbSkip: 22px;
 newsRowFadeWidth: 18px;
 newsRowSpoilerBlurBaseRadius: 3px;
@@ -520,10 +532,10 @@ newsRowForwardIcon: IconEmoji {
 newsRowTranslateIcon: icon {{ "menu/translate-16x16", dialogsDateFg }};
 newsRowTranslateIconSkip: 3px;
 newsInterestsHeadingFont: semiboldFont;
-newsInterestsPillHeight: 28px;
-newsInterestsPillPadding: margins(10px, 0px, 12px, 0px);
+newsInterestsPillHeight: 32px;
+newsInterestsPillPadding: margins(12px, 0px, 14px, 0px);
 newsInterestsPillEmojiSkip: 6px;
-newsInterestsPillSkip: 6px;
+newsInterestsPillSkip: 8px;
 newsInterestsPillFont: semiboldFont;
 newsInterestsPillBg: lightButtonBgOver;
 newsInterestsPillFg: lightButtonFg;
@@ -533,8 +545,8 @@ newsInterestsPillRipple: RippleAnimation(defaultRippleAnimation) {
 	color: lightButtonBgRipple;
 }
 newsInterestsPillRippleActive: activeButtonBgRipple;
-newsInterestsSaveHeight: 34px;
-newsInterestsSavePadding: 17px;
+newsInterestsSaveHeight: 40px;
+newsInterestsSavePadding: 20px;
 newsInterestsSaveFont: semiboldFont;
 newsInterestsSaveBg: activeButtonBg;
 newsInterestsSaveBgOver: activeButtonBgOver;
@@ -550,7 +562,7 @@ newsInterestsSaveBottom: 19px;
 newsTranslateOfferAccept: RoundButton(defaultActiveButton) {
 	width: -24px;
 	height: newsInterestsPillHeight;
-	textTop: 5px;
+	textTop: 7px;
 	fullRadius: true;
 }
 newsTranslateOfferNotNow: RoundButton(newsTranslateOfferAccept) {
@@ -569,7 +581,7 @@ newsTranslateOfferHeading: FlatLabel(defaultFlatLabel) {
 newsSourcesYes: RoundButton(defaultActiveButton) {
 	width: 68px;
 	height: newsInterestsPillHeight;
-	textTop: 5px;
+	textTop: 7px;
 	fullRadius: true;
 }
 newsSourcesNo: RoundButton(newsSourcesYes) {
@@ -580,8 +592,8 @@ newsSourcesNo: RoundButton(newsSourcesYes) {
 	ripple: newsInterestsPillRipple;
 }
 newsSourcesButtonSkip: 9px;
-newsHiddenCardPadding: margins(10px, 10px, 10px, 10px);
-newsHiddenCardRadius: 16px;
+newsHiddenCardPadding: margins(12px, 12px, 12px, 12px);
+newsHiddenCardRadius: 20px;
 newsHiddenCardBg: windowBgOver;
 newsHiddenCardIcon: icon {{ "menu/stealth", windowSubTextFg }};
 newsHiddenCardIconSkip: newsRowHeaderSkip;
@@ -591,8 +603,8 @@ newsHiddenCardUndo: RoundButton(stickersUndoRemove) {
 	radius: roundRadiusLarge;
 }
 newsHiddenCardSkip: 6px;
-newsHiddenCardOptionPadding: margins(10px, 5px, 10px, 5px);
-newsHiddenCardOptionRadius: roundRadiusLarge;
+newsHiddenCardOptionPadding: margins(12px, 8px, 12px, 8px);
+newsHiddenCardOptionRadius: 12px;
 newsHiddenCardOptionSkip: newsRowHeaderSkip;
 newsHiddenCardOptionBg: windowBg;
 newsHiddenCardOptionBgOver: lightButtonBgOver;
@@ -724,17 +736,17 @@ dialogsUnreadReactionMuted: ThreeStateIcon {
 }
 
 
-downloadBarHeight: 46px;
+downloadBarHeight: 52px;
 downloadArrow: icon{{ "fast_to_original", menuIconFg }};
 downloadArrowOver: icon{{ "fast_to_original", menuIconFgOver }};
 downloadArrowRight: 10px;
 downloadTitleLeft: 57px;
-downloadTitleTop: 4px;
+downloadTitleTop: 7px;
 downloadInfoStyle: TextStyle(defaultTextStyle) {
 	font: font(12px);
 }
 downloadInfoLeft: 57px;
-downloadInfoTop: 23px;
+downloadInfoTop: 26px;
 downloadLoadingLeft: 15px;
 downloadLoadingSize: 24px;
 downloadLoadingLine: 2px;
@@ -743,13 +755,13 @@ downloadIconSize: 16px;
 downloadIconSizeDone: 20px;
 
 forumTopicRow: DialogRow(defaultDialogRow) {
-	height: 54px;
-	padding: margins(8px, 7px, 10px, 7px);
+	height: 60px;
+	padding: margins(12px, 10px, 16px, 10px);
 	photoSize: 20px;
-	nameLeft: 39px;
-	nameTop: 7px;
-	textLeft: 39px;
-	textTop: 29px;
+	nameLeft: 44px;
+	nameTop: 10px;
+	textLeft: 44px;
+	textTop: 32px;
 	unreadMarkDiameter: 8px;
 }
 forumTopicIconPosition: point(2px, 0px);
@@ -809,38 +821,38 @@ dialogsStories: DialogsStories {
 
 dialogsStoriesFull: DialogsStories {
 	left: 4px;
-	height: 77px;
-	photo: 42px;
-	photoLeft: 10px;
-	photoTop: 9px;
+	height: 84px;
+	photo: 44px;
+	photoLeft: 12px;
+	photoTop: 10px;
 	lineTwice: 4px;
 	lineReadTwice: 2px;
 	nameLeft: 0px;
 	nameRight: 0px;
-	nameTop: 56px;
+	nameTop: 60px;
 	nameStyle: TextStyle(defaultTextStyle) {
-		font: font(11px);
+		font: font(12px);
 	}
 }
 topPeers: DialogsStories(dialogsStoriesFull) {
-	photo: 46px;
-	photoLeft: 10px;
+	photo: dialogsPhotoSize;
+	photoLeft: dialogsRowInset;
 	photoTop: 8px;
 	nameLeft: 6px;
 }
-topPeersRadius: 4px;
-topPeersMargin: margins(3px, 3px, 3px, 4px);
+topPeersRadius: 16px;
+topPeersMargin: margins(4px, 4px, 4px, 4px);
 
 recentPeersEmptySize: 100px;
 recentPeersEmptyMargin: margins(10px, 10px, 10px, 10px);
 recentPeersEmptySkip: 10px;
 recentPeersEmptyHeightMin: 220px;
 recentPeersItem: PeerListItem(defaultPeerListItem) {
-	height: 56px;
-	photoSize: 42px;
-	photoPosition: point(10px, 7px);
-	namePosition: point(64px, 9px);
-	statusPosition: point(64px, 30px);
+	height: 64px;
+	photoSize: 44px;
+	photoPosition: point(12px, 10px);
+	namePosition: point(68px, 11px);
+	statusPosition: point(68px, 34px);
 	button: OutlineButton(defaultPeerListButton) {
 		textBg: contactsBg;
 		textBgOver: contactsBgOver;
@@ -869,23 +881,23 @@ recentPeersItemActive: PeerListItem(recentPeersItem) {
 	statusFgActive: dialogsTextFgActive;
 }
 recentPeersSpecialName: PeerListItem(recentPeersItem) {
-	namePosition: point(64px, 19px);
+	namePosition: point(68px, 23px);
 }
 
 dialogsTabsScroll: ScrollArea(defaultScrollArea) {
 	barHidden: true;
 }
 dialogsSearchTabs: SettingsSlider(defaultSettingsSlider) {
-	padding: 9px;
-	height: 33px;
-	barTop: 30px;
+	padding: 12px;
+	height: dialogsControlSize;
+	barTop: 40px;
 	barSkip: 0px;
-	barStroke: 6px;
-	barRadius: 2px;
+	barStroke: 8px;
+	barRadius: 4px;
 	barFg: transparent;
 	barSnapToLabel: true;
 	strictSkip: 18px;
-	labelTop: 7px;
+	labelTop: 12px;
 	labelStyle: semiboldTextStyle;
 	labelFg: windowSubTextFg;
 	labelFgActive: lightButtonFg;
@@ -923,21 +935,22 @@ dialogsStoriesTooltip: ImportantTooltip(defaultImportantTooltip) {
 }
 dialogsStoriesTooltipLabel: defaultImportantTooltipLabel;
 dialogsStoriesTooltipMaxWidth: 200px;
-searchedBarHeight: 28px;
-searchedBarFont: normalFont;
-searchedBarPosition: point(14px, 5px);
+searchedBarHeight: 36px;
+searchedBarFont: semiboldFont;
+searchedBarPosition: point(16px, 9px);
 searchedBarLabel: FlatLabel(defaultFlatLabel) {
+	style: semiboldTextStyle;
 	textFg: searchedBarFg;
-	margin: margins(14px, 5px, 14px, 5px);
+	margin: margins(16px, 9px, 16px, 9px);
 }
 searchedBarLink: LinkButton(defaultLinkButton) {
 	color: searchedBarFg;
 	overColor: searchedBarFg;
-	padding: margins(14px, 5px, 14px, 5px);
+	padding: margins(16px, 9px, 16px, 9px);
 }
 
-dialogsSearchTagSkip: point(8px, 4px);
-dialogsSearchTagBottom: 10px;
+dialogsSearchTagSkip: point(8px, 6px);
+dialogsSearchTagBottom: 12px;
 dialogsSearchTagLocked: icon{{ "dialogs/mini_tag_lock", lightButtonFgOver }};
 dialogsSearchTagPromo: defaultTextStyle;
 dialogsSearchTagArrow: IconEmoji {
@@ -962,13 +975,14 @@ dialogsSponsoredButton: DialogRightButton(dialogRowOpenBot) {
 		textFgOver: windowActiveTextFg;
 		textBg: lightButtonBgOver;
 		textBgOver: lightButtonBgOver;
-		height: 20px;
-		textTop: 1px;
+		height: 24px;
+		textTop: 3px;
+		fullRadius: true;
 	}
-	margin: margins(0px, 9px, 10px, 0px);
+	margin: margins(0px, 11px, 16px, 0px);
 }
 
-dialogsTopBarLeftPadding: 18px;
+dialogsTopBarLeftPadding: 16px;
 dialogsTopBarSuggestionTitleStyle: TextStyle(defaultTextStyle) {
 	font: font(semibold 12px);
 }
@@ -989,7 +1003,7 @@ dialogsTopBarSuggestionShadow: BoxShadow {
 	opacity: 0.09;
 }
 dialogsRequestsBubbleIconSize: 26px;
-dialogsRequestsBubbleIconRadius: 6px;
+dialogsRequestsBubbleIconRadius: 10px;
 dialogsRequestsBubbleIconBg: dialogsBgActive;
 dialogsRequestsBubbleIcon: icon{{ "chat/filled_requests-20x20", dialogsNameFgActive }};
 dialogsSuggestionDeniedAuthLottie: size(70px, 70px);

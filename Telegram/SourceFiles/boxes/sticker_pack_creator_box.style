@@ -13,14 +13,14 @@ stickerPackCreatorBox: Box(defaultBox) {
 	buttonHeight: 0px;
 }
 stickerPackActionMargins: margins(24px, 0px, 24px, 0px);
-stickerPackActionSkip: 10px;
+stickerPackActionSkip: 12px;
 
 stickerPackBoxMaxHeight: 566px;
 stickerPackTileSize: 102px;
 stickerPackTileMargins: margins(5px, 5px, 5px, 5px);
 stickerPackTileImageMargins: margins(12px, 10px, 12px, 32px);
 stickerPackTileEmojiMargins: margins(8px, 0px, 8px, 11px);
-stickerPackTileRadius: 12px;
+stickerPackTileRadius: 20px;
 stickerPackTileSlide: 9px;
 stickerPackDragScrollEdge: 28px;
 stickerPackDragScrollStep: 7px;
@@ -32,7 +32,7 @@ stickerPackEmptyCardsTop: 60px;
 stickerPackEmptyCardSpread: 24px;
 stickerPackEmptyCardHoverSpread: 19px;
 stickerPackEmptyCenterLift: 7px;
-stickerPackEmptyTitle: font(14px semibold);
+stickerPackEmptyTitle: font(16px semibold);
 stickerPackEmptyTitleMargins: margins(12px, 0px, 12px, 17px);
 stickerPackNameMargins: margins(24px, 4px, 24px, 10px);
 stickerPackLinkErrorPadding: margins(0px, 6px, 0px, 2px);

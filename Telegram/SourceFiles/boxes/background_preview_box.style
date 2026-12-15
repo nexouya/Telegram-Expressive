@@ -33,7 +33,7 @@ backgroundCheck: ServiceCheck {
 	duration: 200;
 }
 backgroundConfirmPadding: margins(24px, 16px, 24px, 16px);
-backgroundConfirm: RoundButton(defaultActiveButton) {
+backgroundConfirm: RoundButton(boxActionButton) {
 	height: 44px;
 	textTop: 12px;
 	style: semiboldTextStyle;

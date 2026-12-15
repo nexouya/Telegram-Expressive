@@ -49,6 +49,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_session_controller.h"
 
 #include "styles/style_dialogs.h" // ChildSkip().x() for new child windows.
+#include "styles/style_widgets.h"
 #include "styles/style_window.h"
 
 #ifdef Q_OS_MACOS
@@ -577,6 +578,10 @@ QRect MainWindow::desktopRect() const {
 
 void MainWindow::init() {
 	initHook();
+	const auto titleStyle = lifetime().make_state<style::WindowTitle>(
+		st::defaultWindowTitle);
+	titleStyle->shadow = false;
+	setTitleStyle(*titleStyle);
 
 	updatePalette();
 

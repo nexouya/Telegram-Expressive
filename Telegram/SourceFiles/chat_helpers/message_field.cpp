@@ -823,11 +823,18 @@ void InitMessageFieldFade(
 
 	field->sizeValue(
 	) | rpl::on_next_done([=](const QSize &size) {
-		topFade->resizeToWidth(size.width());
-		bottomFade->resizeToWidth(size.width());
+		// Only cover the scrolling text, not a rounded field's focus ring.
+		const auto margins = field->st().borderRadius
+			? field->st().textMargins
+			: QMargins();
+		const auto inner = QRect(QPoint(), size).marginsRemoved(margins);
+		const auto width = std::max(0, inner.width());
+		topFade->resizeToWidth(width);
+		topFade->move(inner.topLeft());
+		bottomFade->resizeToWidth(width);
 		bottomFade->move(
-			0,
-			size.height() - st::historyComposeFieldFadeHeight);
+			inner.x(),
+			inner.y() + inner.height() - st::historyComposeFieldFadeHeight);
 	}, [t = base::make_weak(topFade), b = base::make_weak(bottomFade)] {
 		Ui::DestroyChild(t.get());
 		Ui::DestroyChild(b.get());

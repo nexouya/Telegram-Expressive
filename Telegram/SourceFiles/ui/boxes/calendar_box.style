@@ -7,14 +7,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "boxes/boxes.style";
 
-calendarTitleFont: boxTitleFont;
+calendarTitleFont: font(18px semibold);
 calendarDaysFont: normalFont;
 calendarDaysFontOver: semiboldFont;
-calendarDaysFg: boxTitleAdditionalFg;
+calendarDaysFg: windowActiveTextFg;
 calendarScroll: ScrollArea(defaultSolidScroll) {
-	deltat: 3px;
-	deltab: 3px;
-	round: 1px;
+	deltat: 8px;
+	deltab: 8px;
+	round: 4px;
 	width: 8px;
 	deltax: 3px;
 	hiding: 1000;

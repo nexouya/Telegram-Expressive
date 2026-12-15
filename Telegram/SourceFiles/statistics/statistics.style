@@ -65,6 +65,7 @@ statisticsHeaderDatesTextStyle: TextStyle(defaultTextStyle) {
 	font: font(11px);
 }
 statisticsHeaderButton: RoundButton(defaultLightButton) {
+	fullRadius: true;
 	width: -14px;
 	height: 20px;
 	textTop: 2px;

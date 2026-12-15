@@ -10,10 +10,26 @@ using "ui/widgets/widgets.style";
 using "info/info.style";
 using "boxes/boxes.style";
 
+settingsRowInsets: margins(12px, 2px, 12px, 2px);
+settingsRowRadius: 16px;
+settingsRowIconInsets: margins(4px, 4px, 4px, 4px);
+settingsRowIconRadius: 12px;
+settingsSectionGap: 12px;
+settingsSectionTitlePadding: margins(4px, 4px, 8px, 2px);
+settingsSectionTitle: FlatLabel(defaultSubsectionTitle) {
+	style: TextStyle(semiboldTextStyle) {
+		font: font(15px semibold);
+	}
+}
+
 settingsButton: SettingsButton(infoProfileButton) {
 	style: boxTextStyle;
-	padding: margins(60px, 10px, 22px, 10px);
-	iconLeft: 20px;
+	padding: margins(68px, 16px, 28px, 16px);
+	iconLeft: 28px;
+	toggleSkip: 26px;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: lightButtonBgRipple;
+	}
 }
 settingsButtonRightLabelSpoiler: SettingsButton(settingsButton) {
 	rightLabel: FlatLabel(defaultSettingsRightLabel) {
@@ -23,7 +39,7 @@ settingsButtonRightLabelSpoiler: SettingsButton(settingsButton) {
 	}
 }
 settingsButtonNoIcon: SettingsButton(settingsButton) {
-	padding: margins(22px, 10px, 22px, 8px);
+	padding: margins(28px, 14px, 28px, 14px);
 }
 settingsButtonLight: SettingsButton(settingsButton) {
 	textFg: lightButtonFg;
@@ -94,15 +110,27 @@ settingsButtonDisabledWithIcon: SettingsButton(settingsButton) {
 	textFgOver: windowSubTextFg;
 }
 settingsButtonRightSkip: 23px;
-settingsScalePadding: margins(60px, 7px, 22px, 4px);
-settingsBigScalePadding: margins(21px, 7px, 21px, 4px);
+settingsScalePadding: margins(68px, 8px, 28px, 8px);
+settingsBigScalePadding: margins(24px, 8px, 24px, 8px);
 settingsSlider: SettingsSlider(defaultSettingsSlider) {
+	height: 48px;
+	barTop: 8px;
+	barSkip: 4px;
+	barStroke: 8px;
+	barRadius: 4px;
 	barFg: windowBgOver;
+	barFgActive: windowBgActive;
+	labelTop: 24px;
 	labelFg: windowSubTextFg;
 	labelFgActive: windowActiveTextFg;
 }
 settingsScale: MediaSlider(defaultContinuousSlider) {
-	seekSize: size(15px, 15px);
+	width: 6px;
+	activeFg: windowBgActive;
+	activeFgOver: windowActiveTextFg;
+	inactiveFg: windowBgOver;
+	inactiveFgOver: lightButtonBgOver;
+	seekSize: size(20px, 20px);
 }
 settingsScaleLabel: FlatLabel(defaultFlatLabel) {
 	textFg: windowActiveTextFg;
@@ -295,9 +323,13 @@ settingsBioCountdown: FlatLabel(defaultFlatLabel) {
 
 settingsCoverName: FlatLabel(defaultFlatLabel) {
 	maxHeight: 24px;
+	textFg: windowBoldFg;
 	style: TextStyle(defaultTextStyle) {
 		font: font(17px semibold);
 	}
+}
+settingsCoverPhone: FlatLabel(defaultFlatLabel) {
+	maxHeight: 20px;
 }
 settingsCoverStatus: FlatLabel(defaultFlatLabel) {
 	textFg: windowSubTextFg;
@@ -321,10 +353,10 @@ settingsTheme: Checkbox(defaultCheckbox) {
 }
 
 settingsThemePreviewSize: size(80px, 92px);
-settingsThemeBubbleSize: size(40px, 14px);
-settingsThemeBubbleRadius: 2px;
-settingsThemeBubblePosition: point(6px, 8px);
-settingsThemeBubbleSkip: 6px;
+settingsThemeBubbleSize: size(42px, 16px);
+settingsThemeBubbleRadius: 8px;
+settingsThemeBubblePosition: point(8px, 10px);
+settingsThemeBubbleSkip: 4px;
 settingsThemeRadioBottom: 12px;
 settingsThemeOutlineWidth: 2px;
 settingsThemeMinSkip: 4px;
@@ -433,13 +465,13 @@ sessionListItem: PeerListItem(defaultPeerListItem) {
 		font: normalFont;
 		padding: margins(11px, 5px, 11px, 5px);
 	}
-	height: 84px;
-	photoPosition: point(21px, 10px);
+	height: 92px;
+	photoPosition: point(24px, 14px);
 	nameStyle: TextStyle(defaultTextStyle) {
 		font: msgNameFont;
 	}
-	namePosition: point(78px, 11px);
-	statusPosition: point(78px, 32px);
+	namePosition: point(80px, 14px);
+	statusPosition: point(80px, 36px);
 	photoSize: 42px;
 	statusFg: boxTextFg;
 	statusFgOver: boxTextFg;
@@ -449,34 +481,39 @@ sessionList: PeerList(defaultPeerList) {
 	padding: margins(0px, 4px, 0px, 0px);
 }
 websiteListItem: PeerListItem(sessionListItem) {
-	height: 72px;
-	photoPosition: point(18px, 10px);
-	namePosition: point(64px, 6px);
-	statusPosition: point(64px, 26px);
+	height: 80px;
+	photoPosition: point(24px, 12px);
+	namePosition: point(72px, 10px);
+	statusPosition: point(72px, 30px);
 	photoSize: 32px;
 }
 websiteList: PeerList(sessionList) {
 	item: websiteListItem;
 }
-websiteLocationTop: 46px;
+websiteLocationTop: 50px;
 websiteBigUserpic: UserpicButton(defaultUserpicButton) {
 	size: size(70px, 70px);
 	photoSize: 70px;
 }
 
-settingsPhotoLeft: 22px;
-settingsPhotoTop: 8px;
-settingsPhotoBottom: 16px;
+settingsCoverInsets: margins(12px, 8px, 12px, 8px);
+settingsCoverRadius: 28px;
+settingsCoverRing: margins(3px, 3px, 3px, 3px);
+settingsCoverQrSkip: 24px;
+settingsCoverTextGap: 8px;
+settingsPhotoLeft: 28px;
+settingsPhotoTop: 24px;
+settingsPhotoBottom: 24px;
 settingsPhotoHighlightMargin: margins(-4px, -4px, -4px, -4px);
-settingsNameLeft: 112px;
-settingsNameTop: 12px;
+settingsNameLeft: 116px;
+settingsNameTop: 24px;
 settingsPhoneLeft: settingsNameLeft;
-settingsPhoneTop: 37px;
+settingsPhoneTop: 50px;
 settingsUsernameLeft: settingsNameLeft;
-settingsUsernameTop: 58px;
+settingsUsernameTop: 72px;
 settingsPeerToPeerSkip: 9px;
 
-settingsIconRadius: 6px;
+settingsIconRadius: 8px;
 
 settingsReactionRightIcon: 20px;
 settingsReactionsIslandPadding: margins(12px, 12px, 12px, 4px);
@@ -565,7 +602,7 @@ settingsBlockedHeightMin: 240px;
 
 settingsNotificationType: SettingsButton(settingsButton) {
 	height: 40px;
-	padding: margins(60px, 4px, 22px, 4px);
+	padding: margins(68px, 10px, 28px, 10px);
 }
 settingsNotificationToggleTextSkip: 6px;
 settingsNotificationTypeDetails: FlatLabel(defaultFlatLabel) {
@@ -574,10 +611,10 @@ settingsNotificationTypeDetails: FlatLabel(defaultFlatLabel) {
 
 settingsSearchResult: SettingsButton(settingsButton) {
 	height: 40px;
-	padding: margins(60px, 4px, 22px, 4px);
+	padding: margins(68px, 10px, 28px, 10px);
 }
 settingsSearchResultNoIcon: SettingsButton(settingsSearchResult) {
-	padding: margins(22px, 4px, 22px, 4px);
+	padding: margins(28px, 10px, 28px, 10px);
 }
 settingsSearchResultDetails: FlatLabel(settingsNotificationTypeDetails) {
 	maxHeight: 20px;
@@ -802,20 +839,18 @@ DetailedSettingsButtonStyle {
 
 detailedSettingsButtonStyle: DetailedSettingsButtonStyle {
 	button: SettingsButton(settingsButtonNoIconLocked) {
-		style: defaultTextStyle;
-		textBg: transparent;
-		textBgOver: transparent;
-		padding: margins(68px, 8px, 22px, 8px);
-		iconLeft: 17px;
+		style: semiboldTextStyle;
+		padding: margins(72px, 12px, 28px, 12px);
+		iconLeft: 20px;
 	}
 	description: FlatLabel(defaultFlatLabel) {
 		textFg: windowSubTextFg;
 	}
-	iconRadius: 10px;
-	iconPadding: 6px;
+	iconRadius: 12px;
+	iconPadding: 4px;
 	iconForegroundPadding: 3px;
-	descriptionTopSkip: 0px;
-	descriptionBottomSkip: 8px;
+	descriptionTopSkip: 2px;
+	descriptionBottomSkip: 12px;
 	descriptionRightSkip: 4px;
 }
 

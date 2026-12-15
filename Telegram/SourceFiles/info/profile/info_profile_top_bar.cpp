@@ -113,6 +113,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_chat.h"
 #include "styles/style_chat_helpers.h"
 #include "styles/style_info.h"
+#include "styles/style_info_levels.h"
 #include "styles/style_info_profile_top_bar.h"
 #include "styles/style_layers.h"
 #include "styles/style_menu_icons.h"
@@ -788,14 +789,27 @@ void TopBar::adjustColors(const std::optional<QColor> &edgeColor) {
 		: nullptr);
 
 	if (_starsRating) {
-		const auto shouldOverrideRating = shouldOverride(st::windowBgActive);
-		_starsRating->setCustomColors(
-			shouldOverrideRating
-				? edgeColor
-				: std::nullopt,
-			shouldOverrideRating
-				? std::make_optional<QColor>(st::windowFgActive->c)
-				: std::nullopt);
+		if (shouldOverride(st::levelShapeBg)) {
+			const auto text = QColor::fromRgb(edgeColor->rgb());
+			const auto contrast = [&](const QColor &plate) {
+				return Ui::CountContrast(text, plate);
+			};
+			// Keep the palette's on-primary color where possible. In a
+			// custom profile, the edge color can be any RGB value.
+			constexpr auto kBadgeTextContrast = 4.5;
+			auto plate = st::windowFgActive->c;
+			if (contrast(plate) < kBadgeTextContrast) {
+				plate = st::windowBgActive->c;
+				if (contrast(plate) < kBadgeTextContrast) {
+					plate = (contrast(Qt::white) >= contrast(Qt::black))
+						? QColor(Qt::white)
+						: QColor(Qt::black);
+				}
+			}
+			_starsRating->setCustomColors(text, plate);
+		} else {
+			_starsRating->setCustomColors(std::nullopt, std::nullopt);
+		}
 	}
 
 	_edgeColor = edgeColor;
@@ -918,7 +932,11 @@ void TopBar::finalizeActions(
 			const auto buttonRect = button->geometry().translated(
 				extend.left(),
 				extend.top());
-			shadow->paint(p, buttonRect, st::boxRadius, opacity);
+			shadow->paint(
+				p,
+				buttonRect,
+				st::infoProfileTopBarActionButtonRadius,
+				opacity);
 		}
 	}, shadowRaw->lifetime());
 

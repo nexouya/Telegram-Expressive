@@ -7,8 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "settings/settings.style";
 
-sessionLocationTop: 54px;
-sessionCurrentSkip: 8px;
+sessionLocationTop: 58px;
+sessionCurrentSkip: 12px;
 sessionIconWindows: icon{{ "settings/devices/device_desktop_win", historyPeerUserpicFg }};
 sessionIconMac: icon{{ "settings/devices/device_desktop_mac", historyPeerUserpicFg }};
 sessionIconUbuntu: icon{{ "settings/devices/device_linux_ubuntu", historyPeerUserpicFg }};
@@ -20,11 +20,11 @@ sessionIconEdge: icon{{ "settings/devices/device_web_edge", historyPeerUserpicFg
 sessionIconFirefox: icon{{ "settings/devices/device_web_firefox", historyPeerUserpicFg }};
 sessionIconSafari: icon{{ "settings/devices/device_web_safari", historyPeerUserpicFg }};
 sessionIconOther: icon{{ "settings/devices/device_other", historyPeerUserpicFg }};
-sessionBigUserpicSize: 70px;
-sessionBigLottieSize: 52px;
+sessionBigUserpicSize: 80px;
+sessionBigLottieSize: 56px;
 sessionBigIconOther: icon{{ "settings/devices/device_other_large", historyPeerUserpicFg }};
 sessionBigIconWeb: icon{{ "settings/devices/device_web_other_large", historyPeerUserpicFg }};
 sessionValueLabel: FlatLabel(defaultFlatLabel) {
 	textFg: windowSubTextFg;
 }
-sessionValueIconPosition: point(20px, 9px);
+sessionValueIconPosition: point(24px, 12px);

@@ -87,6 +87,7 @@ exportProgressFg: mediaPlayerActiveFg;
 exportProgressBg: mediaPlayerInactiveFg;
 
 exportCancelButton: RoundButton(attentionBoxButton) {
+	fullRadius: true;
 	width: 200px;
 	height: 44px;
 	textTop: 12px;

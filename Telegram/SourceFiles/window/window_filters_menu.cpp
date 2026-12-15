@@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/wrap/vertical_layout_reorder.h"
 #include "ui/filter_icons.h"
 #include "ui/filter_title_icon.h"
+#include "ui/painter.h"
 #include "ui/power_saving.h"
 #include "ui/screen_reader_mode.h"
 #include "ui/ui_utility.h"
@@ -620,6 +621,21 @@ base::unique_qptr<Ui::SideBarButton> FiltersMenu::prepareButton(
 				paused));
 	}
 	if (id >= 0) {
+		// Paint beneath the native icon, count, lock and ripple. Keep the
+		// full rectangular target for clicks, drag and keyboard navigation.
+		raw->paintOn([=](QPainter &p) {
+			if (id != _activeFilterId) {
+				return;
+			}
+			auto hq = PainterHighQualityEnabler(p);
+			p.fillRect(raw->rect(), st::sideBarBg);
+			p.setPen(Qt::NoPen);
+			p.setBrush(st::sideBarBgActive);
+			p.drawRoundedRect(
+				raw->rect().marginsRemoved(st::windowFiltersActiveInset),
+				st::windowFiltersActiveRadius,
+				st::windowFiltersActiveRadius);
+		});
 		if (locked) {
 			// Surface a locked folder's premium-gated status and what pressing
 			// it does, which the visual lock glyph alone can't convey to a

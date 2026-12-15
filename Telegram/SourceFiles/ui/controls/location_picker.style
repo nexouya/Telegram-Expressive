@@ -12,8 +12,10 @@ pickLocationMapHeight: 220px;
 pickLocationButton: FlatButton {
 	height: pickLocationRowHeight;
 	bgColor: contactsBg;
-	overBgColor: contactsBgOver;
-	ripple: defaultRippleAnimation;
+	overBgColor: lightButtonBgOver;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: lightButtonBgRipple;
+	}
 }
 pickLocationButtonText: FlatLabel(defaultFlatLabel) {
 	minWidth: 128px;
@@ -30,15 +32,15 @@ pickLocationButtonSkip: 6px;
 pickLocationSendIcon: icon{{ "chat/filled_location", windowFgActive }};
 pickLocationVenueItem: PeerListItem(defaultPeerListItem) {
 	height: pickLocationRowHeight;
-	photoSize: 42px;
-	photoPosition: point(18px, 5px);
-	namePosition: point(70px, 7px);
-	statusPosition: point(70px, 27px);
+	photoSize: 40px;
+	photoPosition: point(16px, 6px);
+	namePosition: point(68px, 7px);
+	statusPosition: point(68px, 27px);
 	button: OutlineButton(defaultPeerListButton) {
 		textBg: contactsBg;
-		textBgOver: contactsBgOver;
-		font: normalFont;
-		padding: margins(11px, 5px, 11px, 5px);
+		textBgOver: lightButtonBgOver;
+		font: semiboldFont;
+		padding: margins(13px, 5px, 13px, 5px);
 		ripple: defaultRippleAnimation;
 	}
 	statusFg: contactsStatusFg;
@@ -46,12 +48,13 @@ pickLocationVenueItem: PeerListItem(defaultPeerListItem) {
 	statusFgActive: contactsStatusFgOnline;
 }
 pickLocationLoading: InfiniteRadialAnimation(defaultInfiniteRadialAnimation) {
-	size: size(56px, 56px);
-	color: windowSubTextFg;
-	thickness: 4px;
+	size: size(48px, 48px);
+	color: windowActiveTextFg;
+	thickness: 3px;
 }
 pickLocationChooseOnMap: RoundButton(defaultActiveButton) {
 	height: 44px;
+	radius: 22px;
 	textTop: 11px;
 	width: -96px;
 	style: TextStyle(semiboldTextStyle) {

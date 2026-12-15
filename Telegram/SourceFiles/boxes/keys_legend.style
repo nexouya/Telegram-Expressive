@@ -9,11 +9,13 @@ using "boxes/boxes.style";
 
 keysLegendMenuSkip: 6px;
 keysLegendMenu: PopupMenu(defaultPopupMenu) {
-	scrollPadding: margins(0px, 4px, 0px, 4px);
+	radius: 20px;
+	scrollPadding: margins(0px, 12px, 0px, 12px);
 	menu: Menu(defaultMenu) {
 		widthMin: 220px;
 		widthMax: 600px;
-		itemPadding: margins(14px, 8px, 14px, 8px);
+		itemPadding: margins(20px, 12px, 20px, 12px);
+		itemBgOver: lightButtonBgOver;
 	}
 }
 keysLegendPanelPadding: 24px;
@@ -22,30 +24,30 @@ keysLegendCompactWidth: 520px;
 keysLegendColumnMin: 320px;
 keysLegendColumnMax: 440px;
 keysLegendColumnGap: 32px;
-keysLegendSectionSkip: 18px;
+keysLegendSectionSkip: 20px;
 keysLegendHeaderHeight: 56px;
 keysLegendCloseSkip: 12px;
 keysLegendHeaderStyle: TextStyle(semiboldTextStyle) {
-	font: font(16px semibold);
+	font: font(18px semibold);
 }
 keysLegendTitleSkip: 6px;
 keysLegendTitleStyle: TextStyle(semiboldTextStyle) {
 	font: font(12px semibold);
 }
 keysLegendTitleFg: windowActiveTextFg;
-keysLegendRowSkip: 6px;
+keysLegendRowSkip: 8px;
 keysLegendCapStyle: TextStyle(semiboldTextStyle) {
 	font: font(12px semibold);
 }
-keysLegendCapHeight: 20px;
-keysLegendCapMinWidth: 22px;
+keysLegendCapHeight: 24px;
+keysLegendCapMinWidth: 26px;
 keysLegendCapMaxWidth: 120px;
 keysLegendCapPadding: 6px;
-keysLegendCapRadius: 4px;
+keysLegendCapRadius: 8px;
 keysLegendCapSkip: 4px;
-keysLegendCapBg: windowBgOver;
-keysLegendCapBorder: windowSubTextFg;
-keysLegendCapFg: windowFg;
+keysLegendCapBg: lightButtonBgOver;
+keysLegendCapBorder: lightButtonBgRipple;
+keysLegendCapFg: windowActiveTextFg;
 keysLegendTextSkip: 12px;
 keysLegendTextWidth: 360px;
 keysLegendTextMinWidth: 100px;

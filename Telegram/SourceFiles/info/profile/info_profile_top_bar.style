@@ -67,7 +67,7 @@ infoProfileTopBarActionButtonShadow: BoxShadow {
 	offset: point(0px, 0px);
 	opacity: 0.25;
 }
-infoProfileTopBarActionButtonsSpace: 10px;
+infoProfileTopBarActionButtonsSpace: 8px;
 infoProfileTopBarActionMenuSkip: 10px;
 infoProfileTopBarActionMessage: icon{{ "profile/message-23x23", windowBoldFg }};
 infoProfileTopBarActionMute: icon{{ "profile/mute-23x23", windowBoldFg }};
@@ -85,7 +85,7 @@ infoProfileTopBarActionStory: icon{{ "profile/add_story-23x23", windowBoldFg }};
 infoProfileTopBarActionSetPhoto: icon{{ "photo_editor/camera-24x24", windowBoldFg }};
 infoProfileTopBarActionEditInfo: icon{{ "profile/edit_info-23x23", windowBoldFg }};
 infoProfileTopBarTopicStatusButton: RoundButton(defaultTableSmallButton) {
-	radius: 4px;
+	fullRadius: true;
 }
 infoProfileTopBarShowLastSeen: RoundButton(defaultActiveButton) {
 	textFg: windowBoldFg;

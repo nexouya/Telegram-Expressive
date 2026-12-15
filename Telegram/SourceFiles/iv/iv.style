@@ -16,7 +16,7 @@ ivMenuToggle: IconButton(defaultIconButton) {
 	height: 48px;
 
 	icon: icon {{ "title_menu_dots", menuIconColor }};
-	iconOver: icon {{ "title_menu_dots", menuIconColor }};
+	iconOver: icon {{ "title_menu_dots", windowActiveTextFg }};
 
 	rippleAreaPosition: point(6px, 6px);
 	rippleAreaSize: 36px;
@@ -25,23 +25,26 @@ ivMenuToggle: IconButton(defaultIconButton) {
 ivMenuPosition: point(-2px, 40px);
 ivZoomDropdownPosition: point(-2px, 0px);
 ivBackIcon: icon {{ "box_button_back", menuIconColor }};
+ivBackIconOver: icon {{ "box_button_back", windowActiveTextFg }};
 ivBack: IconButton(ivMenuToggle) {
 	width: 60px;
 	icon: ivBackIcon;
-	iconOver: ivBackIcon;
+	iconOver: ivBackIconOver;
 	rippleAreaPosition: point(12px, 6px);
 }
 ivZoomButtonsSize: 26px;
 ivResetZoomStyle: TextStyle(defaultTextStyle) {
-	font: font(12px);
+	font: font(12px semibold);
 }
 ivResetZoom: RoundButton(defaultActiveButton) {
 	textFg: windowFg;
-	textFgOver: windowFgOver;
+	textFgOver: windowActiveTextFg;
 	textBg: windowBg;
 	textBgOver: windowBgOver;
 
 	height: ivZoomButtonsSize;
+	radius: 12px;
+	textTop: 5px;
 	padding: margins(0px, 0px, 0px, 0px);
 
 	style: ivResetZoomStyle;
@@ -55,11 +58,12 @@ ivResetZoomLabel: FlatLabel(defaultFlatLabel) {
 ivResetZoomInnerPadding: 20px;
 ivBackIconDisabled: icon {{ "box_button_back", menuIconFg }};
 ivForwardIcon: icon {{ "box_button_back-flip_horizontal", menuIconColor }};
+ivForwardIconOver: icon {{ "box_button_back-flip_horizontal", windowActiveTextFg }};
 ivForwardIconDisabled: icon {{ "box_button_back-flip_horizontal", menuIconFg }};
 ivForward: IconButton(ivBack) {
 	width: 48px;
 	icon: ivForwardIcon;
-	iconOver: ivForwardIcon;
+	iconOver: ivForwardIconOver;
 	rippleAreaPosition: point(6px, 6px);
 }
 ivSubtitleFont: font(16px semibold);
@@ -77,12 +81,12 @@ ivSubtitleSkip: 0px;
 ivSearchBarHeight: ivSubtitleHeight;
 ivSearchBarCounterSkip: 10px;
 ivSearchCounterLabel: FlatLabel(defaultSettingsRightLabel) {
-	textFg: windowFg;
+	textFg: windowActiveTextFg;
 }
 ivWrongLayoutBarHeight: 32px;
 ivWrongLayoutLink: LinkButton(defaultLinkButton) {
 	color: windowSubTextFg;
-	overColor: windowSubTextFg;
+	overColor: windowActiveTextFg;
 	padding: margins(5px, 5px, 5px, 5px);
 }
 ivEditorWindowMinSize: size(384px, 480px);
@@ -118,8 +122,8 @@ ivEditorSuggestionsSkip: 4px;
 ivEditorSuggestionsShortcutSkip: 12px;
 ivEditorSuggestionsPadding: margins(0px, 5px, 0px, 5px);
 ivEditorSuggestionsQueryPadding: margins(4px, 2px, 4px, 2px);
-ivEditorSuggestionsQueryRadius: 4px;
-ivEditorSuggestionsRadius: 8px;
+ivEditorSuggestionsQueryRadius: 7px;
+ivEditorSuggestionsRadius: 14px;
 ivEditorSuggestionsScroll: ScrollArea(defaultSolidScroll) {
 	deltax: 3px;
 	deltat: 4px;
@@ -164,9 +168,11 @@ ivEditorSearchMultiSelect: MultiSelect(searchInChatMultiSelect) {
 }
 ivEditorSearchPrevious: IconButton(ivEditorToolbarButton) {
 	icon: icon {{ "calendar_down-flip_vertical", boxTitleFg }};
+	iconOver: icon {{ "calendar_down-flip_vertical", windowActiveTextFg }};
 }
 ivEditorSearchNext: IconButton(ivEditorSearchPrevious) {
 	icon: icon {{ "calendar_down", boxTitleFg }};
+	iconOver: icon {{ "calendar_down", windowActiveTextFg }};
 }
 ivEditorSearchCancel: CrossButton(defaultMultiSelectSearchCancel) {
 	width: ivEditorToolbarButtonSize;
@@ -175,11 +181,11 @@ ivEditorSearchCancel: CrossButton(defaultMultiSelectSearchCancel) {
 }
 ivEditorBottomDiscardButton: IconButton(ivEditorToolbarButton) {
 	icon: ivEditorBottomDiscardIcon;
-	iconOver: ivEditorBottomDiscardIcon;
+	iconOver: icon {{ "menu/rich/discard-24x24", attentionButtonFg }};
 }
 ivEditorBottomCancelButton: IconButton(ivEditorToolbarButton) {
 	icon: ivEditorBottomCancelIcon;
-	iconOver: ivEditorBottomCancelIcon;
+	iconOver: icon {{ "menu/rich/cancel-24x24", windowActiveTextFg }};
 }
 ivEditorBottomAiIcon: icon {{ "chat/ai_letters-24x24", menuIconColor }};
 ivEditorBottomAiStar1: icon {{ "chat/ai_star1-24x24", menuIconColor }};
@@ -217,7 +223,7 @@ ivEditorBottomSaveSend: SendButton(historySend) {
 	sendIconFg: windowFgActive;
 }
 ivEditorEmojiColumnCloseIcon: icon {{ "simple_close", menuIconColor }};
-ivEditorEmojiColumnCloseIconOver: icon {{ "simple_close", menuIconColor }};
+ivEditorEmojiColumnCloseIconOver: icon {{ "simple_close", windowActiveTextFg }};
 ivEditorEmojiColumnClose: IconButton(ivEditorToolbarButton) {
 	width: ivEditorEmojiColumnCloseSize;
 	height: ivEditorEmojiColumnCloseSize;
@@ -733,7 +739,7 @@ ivFormulaPreviewLabelMargin: margins(22px, 4px, 22px, 4px);
 ivFormulaPreviewMargin: margins(22px, 0px, 22px, 10px);
 ivFormulaPreviewPadding: margins(10px, 10px, 10px, 10px);
 ivFormulaPreviewMinHeight: 72px;
-ivFormulaPreviewRadius: 8px;
+ivFormulaPreviewRadius: 14px;
 ivFormulaPreviewBg: windowBgOver;
 ivFormulaPreviewFg: windowFg;
 ivFormulaSourceField: InputField(defaultInputField) {
@@ -781,7 +787,7 @@ defaultMarkdownDetails: MarkdownDetails {
 	headerBg: windowBgOver;
 	bodyBg: windowBg;
 	summaryFg: windowFg;
-	radius: 6px;
+	radius: 12px;
 	summaryStyle: defaultMarkdownDetailsSummaryStyle;
 	icon: icon {{ "history_down_arrow", windowSubTextFg }};
 	iconSkip: 8px;
@@ -849,7 +855,7 @@ defaultMarkdownAudio: MarkdownAudio {
 	border: 1px;
 	borderFg: inputBorderFg;
 	bg: windowBgOver;
-	radius: 6px;
+	radius: 12px;
 	titleStyle: defaultMarkdownAudioTitleStyle;
 	titleFg: windowFg;
 	subtitleStyle: defaultMarkdownAudioSubtitleStyle;
@@ -866,17 +872,17 @@ defaultMarkdownChannelButton: MarkdownChannelButton {
 	padding: defaultMarkdownSidesMargin;
 	border: 0px;
 	borderFg: windowActiveTextFg;
-	bg: windowBgOver;
-	radius: 0px;
+	bg: activeButtonBg;
+	radius: 16px;
 	textStyle: defaultMarkdownChannelButtonStyle;
-	textFg: windowActiveTextFg;
+	textFg: activeButtonFg;
 }
 defaultMarkdownChannel: MarkdownChannel {
 	padding: margins(18px, 8px, 18px, 8px);
 	border: 0px;
 	borderFg: inputBorderFg;
 	bg: windowBgOver;
-	radius: 0px;
+	radius: 16px;
 	textSkip: 8px;
 	buttonSkip: 18px;
 	titleStyle: defaultMarkdownChannelTitleStyle;
@@ -909,7 +915,7 @@ defaultMarkdownRelatedArticle: MarkdownRelatedArticle {
 	footerSkip: 8px;
 	thumbnailSize: 87px;
 	thumbnailSkip: 12px;
-	thumbnailRadius: 0px;
+	thumbnailRadius: 14px;
 	titleLines: 2;
 	subtitleLines: 3;
 	footerLines: 1;
@@ -924,7 +930,7 @@ defaultMarkdownGroupedMedia: MarkdownGroupedMedia {
 	padding: margins(0px, 0px, 0px, 0px);
 	captionSkip: 12px;
 	itemSkip: 3px;
-	radius: 0px;
+	radius: 16px;
 	slideshowMinHeight: 200px;
 	overlayOpacity: 0.2;
 	fallbackBg: windowBgOver;
@@ -934,9 +940,9 @@ defaultMarkdownGroupedMedia: MarkdownGroupedMedia {
 	navButtonBg: windowBg;
 	navButtonBgOver: windowBgOver;
 	navPreviousIcon: ivBackIcon;
-	navPreviousIconOver: ivBackIcon;
+	navPreviousIconOver: ivBackIconOver;
 	navNextIcon: ivForwardIcon;
-	navNextIconOver: ivForwardIcon;
+	navNextIconOver: ivForwardIconOver;
 	dotSize: 6px;
 	dotSkip: 14px;
 	dotsBottomSkip: 12px;

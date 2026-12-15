@@ -22,10 +22,10 @@ PasscodeStrengthMeter {
 }
 
 defaultPasscodeStrengthMeter: PasscodeStrengthMeter {
-	height: 4px;
-	segmentSpacing: 4px;
-	segmentRadius: 2px;
-	labelSkip: 6px;
+	height: 6px;
+	segmentSpacing: 5px;
+	segmentRadius: 3px;
+	labelSkip: 8px;
 	label: FlatLabel(defaultFlatLabel) {
 		// A zero minWidth makes FlatLabel build its Text::String with
 		// minResizeWidth == kQFixedMax, and Text::String::enumerateLines
@@ -34,6 +34,9 @@ defaultPasscodeStrengthMeter: PasscodeStrengthMeter {
 		// line and loses its tail. Any small non-zero value restores the
 		// wrap at the width the meter actually has.
 		minWidth: 10px;
+		style: TextStyle(defaultTextStyle) {
+			font: font(12px semibold);
+		}
 		textFg: windowSubTextFg;
 	}
 	emptyFg: windowBgOver;

@@ -7,10 +7,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 using "window/window.style";
 
-mainMenuWidth: 274px;
-mainMenuCoverHeight: 134px;
-mainMenuUserpicLeft: 24px;
-mainMenuUserpicTop: 20px;
+mainMenuWidth: 320px;
+mainMenuCoverHeight: 156px;
+mainMenuCoverInset: margins(12px, 10px, 12px, 10px);
+mainMenuCoverRadius: 26px;
+mainMenuUserpicLeft: 32px;
+mainMenuUserpicTop: 26px;
+mainMenuUserpicHalo: 5px;
 mainMenuCloudButton: IconButton {
 	width: 48px;
 	height: 48px;
@@ -26,11 +29,17 @@ mainMenuResetScaleLeft: 36px;
 mainMenuResetScaleRight: 12px;
 mainMenuResetScaleTop: 2px;
 mainMenuResetScaleIconLeft: 5px;
-mainMenuCoverNameLeft: 26px;
-mainMenuCoverNameTop: 84px;
+mainMenuCoverNameLeft: 32px;
+mainMenuCoverNameTop: 88px;
 mainMenuCoverStatusLeft: mainMenuCoverNameLeft;
-mainMenuCoverStatusTop: 103px;
-mainMenuSkip: 6px;
+mainMenuCoverStatusTop: 110px;
+mainMenuActionInset: margins(12px, 2px, 12px, 2px);
+mainMenuActionRadius: 22px;
+mainMenuActionButton: SettingsButton(mainMenuButton) {
+	textBg: mainMenuBg;
+	textBgOver: transparent;
+}
+mainMenuSkip: 8px;
 mainMenuFooterHeightMin: 80px;
 mainMenu: Menu(defaultMenu) {
 	itemFg: windowBoldFg;
@@ -46,8 +55,9 @@ mainMenu: Menu(defaultMenu) {
 	}
 	itemToggleShift: 11px;
 }
-mainMenuFooterLeft: 25px;
+mainMenuFooterLeft: 32px;
 mainMenuTelegramBottom: 38px;
 mainMenuVersionBottom: 17px;
-mainMenuToggleSize: 6px;
-mainMenuTogglePosition: point(30px, 30px);
+mainMenuToggleSize: 7px;
+mainMenuToggleRadius: 14px;
+mainMenuTogglePosition: point(42px, 47px);

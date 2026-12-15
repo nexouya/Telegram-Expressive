@@ -1436,7 +1436,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 				if (xadd || yadd) {
 					p.translate(xadd, yadd);
 				}
+				context.reordering = reorderingPinned || yadd;
 				paintRow(row, (row->key() == selected), true);
+				context.reordering = false;
 				if (xadd || yadd) {
 					p.translate(-xadd, -yadd);
 				}
@@ -2082,17 +2084,12 @@ void InnerWidget::paintPeerSearchResult(
 		QPainter &p,
 		not_null<const PeerSearchResult*> result,
 		const Ui::PaintContext &context) {
-	QRect fullRect(0, 0, context.width, st::dialogsRowHeight);
-	p.fillRect(
-		fullRect,
-		(context.active
-			? st::dialogsBgActive
-			: context.selected
-			? st::dialogsBgOver
-			: currentBg()));
-	if (!context.active) {
-		result->row.paintRipple(p, 0, 0, context.width);
-	}
+	Ui::RowPainter::PaintBackground(
+		p,
+		result->row,
+		QRect(0, 0, context.width, st::dialogsRowHeight),
+		context,
+		!context.active);
 
 	auto peer = result->peer;
 	auto userpicPeer = (peer->migrateTo() ? peer->migrateTo() : peer);

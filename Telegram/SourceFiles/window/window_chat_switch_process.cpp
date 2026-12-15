@@ -191,10 +191,12 @@ void Button::paintEvent(QPaintEvent *e) {
 
 	auto p = QPainter(this);
 	auto hq = PainterHighQualityEnabler(p);
-	const auto radius = st::boxRadius;
+	const auto radius = st::chatSwitchSelectRadius;
 	const auto line = st::chatSwitchSelectLine;
-	auto pen = st::defaultRoundCheckbox.bgActive->p;
-	pen.setWidthF(line * selection);
+	auto pen = st::windowBgActive->p;
+	pen.setWidthF(line);
+	p.setOpacity(selection);
+	p.setBrush(st::windowBgOver);
 	p.setPen(pen);
 	const auto r = QRectF(rect()).marginsRemoved(
 		{ line / 2., line / 2., line / 2., line / 2. });

@@ -11,25 +11,25 @@ historySettingsPreviewOpen: icon {{ "menu/settings_preview", boxTitleCloseFg }};
 historySettingsPreviewOpenOver: icon {{ "menu/settings_preview", boxTitleCloseFgOver }};
 
 historySettingsPreviewShadow: BoxShadow(defaultBoxShadow) {
-	blurRadius: 14px;
-	offset: point(0px, 1px);
+	blurRadius: 16px;
+	offset: point(0px, 2px);
 }
 
 historyPreviewTooltipPaddingY: 5px;
 historyPreviewTooltipArrowSize: 7px;
 historyPreviewRevealShift: 5px;
 historySettingsPreviewButton: IconButton(boxTitleClose) {
-	width: 24px;
-	height: 24px;
+	width: 32px;
+	height: 32px;
 	rippleAreaPosition: point(0px, 0px);
-	rippleAreaSize: 24px;
+	rippleAreaSize: 32px;
 }
 historySettingsPreviewTitle: FlatLabel(defaultSubsectionTitle) {
 	minWidth: 0px;
 	maxHeight: 20px;
 }
-historySettingsPreviewMaxWidth: 248px;
-historySettingsPreviewRowTopSkip: 4px;
+historySettingsPreviewMaxWidth: 280px;
+historySettingsPreviewRowTopSkip: 8px;
 historySettingsPreviewInset: 8px;
 historySettingsPreviewActionsGap: 4px;
 historySettingsPreviewTitleOffset: 2px;
